@@ -13,11 +13,9 @@ Public repo: https://github.com/harshit4558/ground-truth-lab (main).
    - Round 2 was started (`scripts/p0_e0b0_estimator_validation.py round2 6`, about 6 min). It may or may not have finished before the laptop died.
 
 ## Exact next step
-1. Check whether `reports/p0/estimator_validation_round2.md` exists. If not, re-run: `.venv/bin/python scripts/p0_e0b0_estimator_validation.py round2 6` (from repo root, about 6 min).
-2. Paste the round-2 table into `reports/p0/estimator_validation.md` as "## 3. Round 2 results" with an honest conclusion. Per pre-registration: **no further revision rounds**. An estimator that still fails S1 is not used for E0b verdicts. If both fail, report it and ask the owner how to proceed (don't invent round 3).
-3. Add findings to `reports/p0/findings_log.md` (F-16: CI method in doc 18 §3.2 would give overconfident verdicts, now bias-margin widened; F-17: joint-only rule fix). Update doc 18 §3.3 / D-136 notes accordingly.
-4. Run the full tests and ruff, commit, push.
-5. Then continue Phase 0 in owner priority: E0a fidelity study (with fixed friction instrument and rest CIs), then E0b identifiability, E0c ambiguity, R-CF counterfactual replay with adaptive K (S2), remaining shapes, lab video.
+1. **E0b-0 round 2 finished** (`reports/p0/estimator_validation.md` §3). Strict S1: both estimators FAIL, only on calibration. CI coverage and bias are now fine, and there were no wrong definite verdicts. **Owner must choose** option (a), (b) or (c) in §3.1 before E0b uses any verdicts. Present this to the owner first.
+2. Add findings to `reports/p0/findings_log.md` (F-16: doc 18 §3.2 CI method gave overconfident verdicts → bias-margin widening; F-17: joint-only rule fix; F-18: E0b-0 outcome). Update doc 18 §3.3 and D-136 notes.
+3. Meanwhile (not blocked): E0a fidelity study with a fixed friction instrument and rest CIs; R-CF counterfactual replay with adaptive K (S2); remaining shapes; lab video.
 
 ## Owner decisions pending
 - D-116 licence (repo currently has none). D-136 thresholds (after E0b-0).
