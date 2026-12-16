@@ -130,10 +130,19 @@ def _obj_top_z(sim: LabSim, name: str) -> float:
 
 
 def _approach(sim: LabSim, xy: np.ndarray, z: float) -> Ctrl:
+    """Travel at safe height, then descend; the descent is *guarded*.
+
+    If the probe touches any object while descending (e.g. something stacked on
+    the target), the primitive fails with a clear reason instead of pressing on.
+    """
     p = sim.probe_target()
     yield from move_to(sim, np.array([p[0], p[1], SAFE_Z_M]), TRAVEL_SPEED_MPS)
     yield from move_to(sim, np.array([xy[0], xy[1], SAFE_Z_M]), TRAVEL_SPEED_MPS)
-    yield from move_to(sim, np.array([xy[0], xy[1], z]), TRAVEL_SPEED_MPS / 2)
+    for _ in move_to(sim, np.array([xy[0], xy[1], z]), TRAVEL_SPEED_MPS / 2):
+        touching = sim.probe_touching()
+        if touching:
+            raise SafetyViolation(f"approach obstructed: touching {', '.join(sorted(touching))}")
+        yield
 
 
 def _retract(sim: LabSim) -> Ctrl:
@@ -199,6 +208,28 @@ def strike(
     yield from _retract(sim)
 
 
+def _descend_until_contact(sim: LabSim, obj: str, primitive: str) -> Ctrl:
+    """Lower the probe slowly until it touches something; fail clearly if it isn't ``obj``.
+
+    Stops at the first contact with *any* object or a rising wrist force, so a
+    probe aimed at an object that has something stacked on it doesn't press on
+    the obstruction until the force limit trips.
+    """
+    p = sim.probe_target()
+    for _ in range(int(0.06 / (0.03 * sim.dt))):
+        touching = sim.probe_touching()
+        if touching or sim.probe_force()[2] > 2.0:
+            break
+        p = p - np.array([0, 0, 0.03 * sim.dt])
+        _check_point(p)
+        sim.set_probe_target(p)
+        yield
+    touching = sim.probe_touching()
+    if obj not in touching:
+        other = ", ".join(sorted(touching)) or "nothing"
+        raise SafetyViolation(f"{primitive}: no contact with {obj} (touching {other}; obstructed?)")
+
+
 def lift(sim: LabSim, obj: str, height_m: float = 0.05, hold_s: float = 0.8, events: list | None = None) -> Ctrl:
     """Descend onto the object's top centre, grip (suction), lift, hold, place back."""
     if not (0.0 < height_m <= 0.12):
@@ -207,16 +238,7 @@ def lift(sim: LabSim, obj: str, height_m: float = 0.05, hold_s: float = 0.8, eve
     top = _obj_top_z(sim, obj)
     yield from _approach(sim, pos[:2], top + PROBE_RADIUS_M + 0.02)
     # descend slowly until touching
-    p = sim.probe_target()
-    for _ in range(int(0.06 / (0.03 * sim.dt))):
-        if obj in sim.probe_touching():
-            break
-        p = p - np.array([0, 0, 0.03 * sim.dt])
-        _check_point(p)
-        sim.set_probe_target(p)
-        yield
-    if obj not in sim.probe_touching():
-        raise SafetyViolation(f"lift: no contact with {obj}")
+    yield from _descend_until_contact(sim, obj, "lift")
     sim.set_weld_here(f"grip_{obj}", True)
     if events is not None:
         events.append(Event(sim.step_count, f"grip_{obj}", True))
@@ -238,15 +260,7 @@ def drop(sim: LabSim, obj: str, height_m: float = 0.08, events: list | None = No
     pos, _ = sim.object_pose(obj)
     top = _obj_top_z(sim, obj)
     yield from _approach(sim, pos[:2], top + PROBE_RADIUS_M + 0.02)
-    p = sim.probe_target()
-    for _ in range(int(0.06 / (0.03 * sim.dt))):
-        if obj in sim.probe_touching():
-            break
-        p = p - np.array([0, 0, 0.03 * sim.dt])
-        sim.set_probe_target(p)
-        yield
-    if obj not in sim.probe_touching():
-        raise SafetyViolation(f"drop: no contact with {obj}")
+    yield from _descend_until_contact(sim, obj, "drop")
     sim.set_weld_here(f"grip_{obj}", True)
     if events is not None:
         events.append(Event(sim.step_count, f"grip_{obj}", True))

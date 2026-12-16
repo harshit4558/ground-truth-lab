@@ -188,6 +188,17 @@ def test_safety_rejects_out_of_envelope_parameters():
     assert it.aborted
 
 
+def test_lift_reports_obstruction_instead_of_pressing():
+    """Lifting the base of a stack must stop at the obstruction, not press into it."""
+    base = box("a", pos=(0.0, 0.0, 0.03))
+    top = ObjectSpec("b", "cylinder", (0.02, 0.02), (0.0, 0.0, 0.0801), mass_kg=1.4)
+    r = Runner(world(base, top))
+    r.act("observe", seconds=0.3)
+    it = r.act("lift", obj="a", height_m=0.05)
+    assert it.aborted and "obstructed" in it.abort_reason and "b" in it.abort_reason
+    assert np.abs(np.array(it.force)[:, 2]).max() < 10.0  # stopped early, did not press to the limit
+
+
 def test_safety_rejects_target_outside_workspace():
     sim = LabSim(world(box()))
     with pytest.raises(P.SafetyViolation):

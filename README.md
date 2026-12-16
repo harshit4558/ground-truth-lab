@@ -1,5 +1,128 @@
-# Ground Truth
+# Ground Truth Lab
 
-An experimental world model that builds a structured, uncertainty-aware internal model of a 3-D environment (objects, relations, hidden physical properties) and chooses its own experiments to learn about it.
+**An experimental world model that builds its own understanding of a physical environment by running experiments in it.**
 
-**Status: Phase 0 (simulation laboratory and scientific foundations).** No world model has been built or trained yet. See `docs/planning/00_MASTER_PLAN.md` and `docs/planning/19_PHASE_0_SPECIFICATION.md`.
+<p align="center">
+  <img src="docs/assets/lab_overview.png" alt="A generated Ground Truth Lab world: a tabletop with a ramp, ledge, scale plate, four objects (one stacked on another) and the red-tipped experimenter probe" width="760">
+  <br><em>A procedurally generated lab world (MuJoCo render). Every object has hidden physical properties; some objects are secretly attached or pinned. Nothing here is produced by a learned model yet.</em>
+</p>
+
+> **Status: Phase 0, building the simulation lab and testing the scientific foundations.**
+> No world model has been built or trained yet. Everything below is labelled as *built*, *measured* or *planned*. See [Current status](#current-status).
+
+---
+
+## The idea
+
+Most world models learn by **watching**. Ground Truth asks what happens when a small model can **act like a scientist**:
+
+1. **Observe** a scene of unfamiliar objects.
+2. **Form beliefs, with uncertainty,** about what it can't see: how heavy each object is, how slippery, where its centre of mass is, whether two objects are secretly attached, and how they affect one another.
+3. **Choose the experiment** (push, strike, lift, drop, press…) that it expects to teach it the most.
+4. **Update** its beliefs from the result, **remember** them for next time, and use them to **predict, plan and transfer**.
+
+The internal model is a **belief over a scene graph**: environment-level physics, objects with hidden properties, and relations between objects, each with explicit uncertainty. A simulator with full ground truth lets every belief be checked against reality.
+
+### Research questions (hypotheses, not claims)
+| | Question |
+|---|---|
+| **K1** | Do structured object- and relation-level beliefs beat scene-level "physics descriptors" in multi-object scenes? |
+| **K2** | Does choosing experiments by expected information gain about those beliefs beat curiosity, disagreement and coverage heuristics? |
+| **K3** | Can evaluation score models only on what is actually *knowable*, using a measured identifiability and ambiguity map? |
+| **K4** | Can a model remember physical properties across encounters, and tell a changed object from an identical-looking different one? |
+| **K5** | An open benchmark with ground-truth hidden properties, relations and counterfactuals. |
+| **K6** | A small real-world validation (hidden weights in identical boxes, phone camera, kitchen-scale ground truth). |
+
+The full literature comparison and what is and isn't claimed as new is in [`docs/planning/01_RESEARCH_PROBLEM_AND_NOVELTY.md`](docs/planning/01_RESEARCH_PROBLEM_AND_NOVELTY.md). The nearest work includes PhysiCalWorld (scene-level in-context physics), CEE-US (curious exploration with GNN ensembles), FOCUS (object-centric exploration) and NRI (relational inference).
+
+---
+
+## Current status
+
+### Built (Phase 0, in progress)
+- **Simulation lab** on [MuJoCo](https://mujoco.org) 4.1.0: tabletop, walls, ramp, ledge and scale plate.
+- **Hidden physics per object:** mass, centre-of-mass offset (exact inertia), sliding and rolling friction, contact softness. Environment-level table friction and gravity scale.
+- **Hidden relations:** attached, pinned-to-table and hinged, pre-declared so they can be switched for counterfactuals.
+- **Experimenter probe** with a wrist force sensor and a safety envelope. Primitives: `push`, `strike`, `lift`, `drop`, `press`, `nudge_pair`, `observe`.
+- **Procedural world generator:** stacks, hidden relations, and "appearance predicts properties" world rules, including deliberately misleading ones.
+- **Layered episode logs** with **bitwise-exact replay** from any interaction checkpoint (same machine and build).
+- **Test suite:** 24 tests, including tests that pin MuJoCo behaviours verified during development.
+
+### Measured so far
+Full list with evidence: [`reports/p0/findings_log.md`](reports/p0/findings_log.md).
+- MuJoCo combines two surfaces' friction by taking the maximum. The lab therefore declares every contact explicitly with a documented rule.
+- **Trustworthy resting and sliding contact limits bounciness to about 0–0.25** (planned: 0.05–0.7). Lower contact damping makes resting objects creep by themselves. This is an open design decision, not hidden.
+- Sliding friction is within 4% of μg under the provisional settings. Physics runs at about 40–57k steps/s; 96 px rendering at about 243 fps.
+
+### Next in Phase 0
+Counterfactual replay with adaptive sample sizes. A sensor-noise model. Validation of the identifiability estimators on problems with known answers **before** using them. Then the fidelity, identifiability, ambiguity and replay studies, and the first lab video.
+Spec: [`docs/planning/19_PHASE_0_SPECIFICATION.md`](docs/planning/19_PHASE_0_SPECIFICATION.md).
+
+### Planned (later phases, not started)
+Data engine → structured belief world model on state → experiment selection by expected information gain → memory and transfer → pixel perception → benchmark → interactive browser demo → small real-world validation → report and release.
+Roadmap: [`docs/planning/15_EXECUTION_ROADMAP.md`](docs/planning/15_EXECUTION_ROADMAP.md).
+
+---
+
+## Quick start
+
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/harshit4558/ground-truth-lab.git
+cd ground-truth-lab
+uv sync
+uv run pytest
+```
+
+Run a few experiments and replay them exactly:
+
+```python
+import math
+import numpy as np
+from gt.lab.generator import sample_world
+from gt.lab.runner import Runner, replay_continue
+
+world = sample_world(seed=0)            # hidden properties live in `world` (ground truth)
+runner = Runner(world)
+runner.act("push", obj="obj3", direction_rad=math.pi / 2, distance_m=0.03)
+lift = runner.act("lift", obj="obj3", height_m=0.05, hold_s=1.0)
+fz = np.array(lift.force)[:, 2]
+print("measured weight (N):", -np.median(fz[fz < -0.3]))      # wrist sensor while holding
+print("true weight (N):    ", world.object("obj3").mass_kg * 9.81 * world.env.gravity_scale)
+log = runner.finish()
+
+replayed = replay_continue(log)          # exact re-simulation from the logged checkpoint
+assert np.array_equal(replayed.checkpoint().state, log.final_checkpoint.state)
+```
+
+---
+
+## Principles
+- **Honest labelling.** Facts, measurements, estimates and hypotheses are labelled as such. Phase 0 results describe what is learnable *in principle* in the simulator. They are **not** evidence that a model can learn it.
+- **Ground truth is isolated.** Hidden properties are only readable by evaluation code, never by the agent.
+- **Failures are reported.** Negative results, measurement corrections and deviations from the plan are logged, not removed.
+- **No visual over-claiming.** Demos will show what the model actually does, including failures.
+
+## Repository layout
+```text
+src/gt/lab/        simulation lab: spec, MJCF builder, simulator wrapper, primitives, runner/replay, generator
+src/gt/analysis/   Phase 0 analysis (identifiability, ambiguity): in progress
+tests/             test suite
+scripts/           study scripts (e.g. contact stability sweep)
+reports/p0/        Phase 0 findings and reports
+docs/planning/     full research and engineering plan (20 documents) and decision log
+docs/archive/      superseded plans
+context/           original project vision documents
+```
+
+## Documentation
+- [Master plan](docs/planning/00_MASTER_PLAN.md): vision, architecture, milestones, consistency review
+- [Identifiability & ambiguity](docs/planning/18_IDENTIFIABILITY_AND_AMBIGUITY.md): which experiments can reveal which properties, and when different physics looks the same
+- [Decision log](docs/planning/17_DECISION_LOG.md): every design decision, its options and its status
+
+## Licence
+**Not yet chosen** (open decision D-116). Until a licence file is added, default copyright applies.
+
+## Author
+Harshit Sharma. A research project developed with AI assistance (Claude), with design decisions made and reviewed by the author.

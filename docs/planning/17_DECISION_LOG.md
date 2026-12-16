@@ -26,11 +26,11 @@ Decisions from the archived pushing plan (`docs/archive/2026-12-16_v1_tabletop_p
 | D-114 | ~~Real-data track optional~~ **SUPERSEDED by D-128** | SUPERSEDED | Rev. 1 made reality optional. The owner asked to retain it |
 | D-115 | Pre-registered thresholds (`09_…` §2) | NEEDS APPROVAL | Judgement calls; amend before P2 |
 | D-116 | Licences: code Apache-2.0; data/benchmark/weights CC BY 4.0 | NEEDS APPROVAL | MIT vs Apache-2.0 |
-| D-117 | Public disclosure of the core idea is acceptable (startup paused) | NEEDS APPROVAL | IP consideration (`context/05…` §8) |
+| D-117 | Public disclosure of the core idea is acceptable (startup paused) | **APPROVED (owner, 2026-12-16: public repo now)**. Business-model draft and investor pitch stay out of the repo (owner choice) | IP consideration (`context/05…` §8) |
 | D-118 | Experiment tracking: local only vs W&B (external account) | OPEN | default local |
 | D-119 | Optional paid GPU budget (≤ ~£150) to compress the timeline | OPEN | default none |
 | D-120 | Python env via `uv` (base Anaconda untouched) | PROVISIONALLY APPROVED (owner decision 6) | conda alternative |
-| D-121 | GitHub: local git now; public repo at release (or earlier, owner's choice) | PROVISIONALLY APPROVED (owner decision 6) | — |
+| D-121 | GitHub: local git now; public repo at release (or earlier, owner's choice) | **APPROVED: public repo created 2026-12-16** (github.com/harshit4558/ground-truth-lab) | — |
 | D-122 | Disk: free ≥ 30 GB, external SSD, or cloud-primary storage | OPEN (blocks P1) | — |
 | D-123 | Kaggle as primary free GPU (owner creates the account) | NEEDS APPROVAL | Colab secondary |
 | D-124 | **Full property space kept in the research design**: environment (table friction, gravity scale, world rule), object (mass, sliding & rolling friction, restitution, CoM offset, compliance), relations (attached, pinned, hinged; support/contact as observable relations). Final *claimed* set decided from Phase 0 evidence: variables shown unidentifiable or uncontrollable are merged or kept as nuisance variation, **never silently dropped** | NEEDS APPROVAL (revised) | `18_…`. Owner review point 3 |

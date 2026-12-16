@@ -42,6 +42,12 @@ With trustworthy resting and sliding behaviour (damping ≥ 0.5), effective rest
 | F-09 | Physics: ~40,000–57,000 steps/s single-threaded (`implicitfast`, 1–6 objects); RK4 ~16,000–18,000. Offscreen rendering at 96×96: **243 fps** (below the 300 fps planning estimate, HP0-5); 1280×720 works |
 | F-11 | One 5-interaction episode (12.4 s simulated): L-spec 1.3 KB, L-ckpt 14 KB, **L-ctrl exact float64 stream 148 KB** (largest layer; the primitive-call form is 0.8 KB), L-train 53 KB, L-sensor 74 KB. Whole log compressed: **94 KB**. The exact control stream is larger than the 20–60 KB estimate, so measuring per-episode sizes properly is part of E0e |
 
+## Primitive behaviour
+| ID | Finding |
+|---|---|
+| F-12 | `lift` aimed at the base of a stack pressed on the stacked object until the 40 N safety limit tripped. The safety envelope worked, but the failure reason was uninformative. Fixed: the approach descent and the contact search are guarded and fail with "obstructed by …" at the first unexpected contact (`test_lift_reports_obstruction_instead_of_pressing`) |
+| F-13 | Wrist-sensor weight on a generated world (seed 0, obj3): measured 0.9645 N vs true 0.9645 N while holding. Noise-free simulator value; a sensor-noise model is still to be added (E0b prerequisite) |
+
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.
 - Internal weight fraction set to 0.7 (not 0.5) so that the planned CoM range (≤ 40% of half-extent) is feasible for every shape.
