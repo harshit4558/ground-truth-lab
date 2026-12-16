@@ -46,12 +46,12 @@ The full literature comparison and what is and isn't claimed as new is in [`docs
 - **Experimenter probe** with a wrist force sensor and a safety envelope. Primitives: `push`, `strike`, `lift`, `drop`, `press`, `nudge_pair`, `observe`.
 - **Procedural world generator:** stacks, hidden relations, and "appearance predicts properties" world rules, including deliberately misleading ones.
 - **Layered episode logs** with **bitwise-exact replay** from any interaction checkpoint (same machine and build).
-- **Test suite:** 24 tests, including tests that pin MuJoCo behaviours verified during development.
+- **Test suite:** 25 tests, including tests that pin MuJoCo behaviours verified during development.
 
 ### Measured so far
 Full list with evidence: [`reports/p0/findings_log.md`](reports/p0/findings_log.md).
 - MuJoCo combines two surfaces' friction by taking the maximum. The lab therefore declares every contact explicitly with a documented rule.
-- **Trustworthy resting and sliding contact limits bounciness to about 0–0.25** (planned: 0.05–0.7). Lower contact damping makes resting objects creep by themselves. This is an open design decision, not hidden.
+- **Trustworthy resting contact limits bounciness to about 0–0.18** (planned: 0.05–0.7). Lower contact damping makes resting objects creep by themselves. A [pre-registered, time-boxed comparison](reports/p0/d133_investigation.md) of 7 simulator configurations found no alternative that widens it without losing stability or speed, so this is accepted as a documented limitation (D-133).
 - Sliding friction is within 4% of μg under the provisional settings. Physics runs at about 40–57k steps/s; 96 px rendering at about 243 fps.
 
 ### Next in Phase 0

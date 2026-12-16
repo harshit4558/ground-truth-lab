@@ -42,11 +42,11 @@ class Ranges:
     # log-uniform; PROVISIONAL: >= 5 x timestep (2 ms). The stability sweep (scripts/p0_stability_sweep.py)
     # found resting contact unstable below 0.01 s at dt = 2 ms for low damping. Final choice: D-133 after E0a.
     timeconst_s: tuple[float, float] = (0.01, 0.05)
-    # PROVISIONAL (D-133 pending owner review): damping ratio < 0.5 makes resting objects creep
-    # (up to ~6 cm in 3 s) and distorts sliding deceleration (~17% at 0.3) with implicitfast; RK4 and
-    # solreffriction only partly help (see reports/p0/findings_log.md F-03..F-05). Consequence:
-    # effective restitution is limited to ~0-0.25 instead of the planned 0.05-0.7.
-    dampratio: tuple[float, float] = (0.5, 1.0)
+    # D-133 (owner, 2026-12-16): Option 1 fallback after the time-boxed investigation
+    # (reports/p0/d133_investigation.md). Damping < ~0.6 makes resting objects creep; this
+    # limits effective restitution to ~0-0.18. PROVISIONAL bounds until E0a re-measures with
+    # validated instruments (friction method, rest CIs).
+    dampratio: tuple[float, float] = (0.6, 1.0)
     mu_roll_m: tuple[float, float] = (2e-4, 2e-3)  # rolling resistance of round objects, log-uniform; provisional
     table_mu_scale: tuple[float, float] = (0.8, 1.2)
     gravity_scale: tuple[float, float] = (1.0, 1.0)

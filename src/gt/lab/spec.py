@@ -80,6 +80,8 @@ class EnvSpec:
     table_mu_scale: float = 1.0  # multiplies object-table friction
     gravity_scale: float = 1.0
     timestep_s: float = 0.002
+    # Simulator setting (not hidden physics), stored here so replay rebuilds the same simulator.
+    integrator: str = "implicitfast"
 
 
 @dataclass(frozen=True)

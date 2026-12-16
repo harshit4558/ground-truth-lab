@@ -178,7 +178,10 @@ def build_mjcf(world: WorldSpec) -> str:
     a = lines.append
     a('<mujoco model="ground_truth_lab">')
     a('  <compiler angle="radian" autolimits="true"/>')
-    a(f'  <option timestep="{env.timestep_s:.6g}" gravity="0 0 {-g:.6g}" integrator="implicitfast" cone="elliptic"/>')
+    a(
+        f'  <option timestep="{env.timestep_s:.6g}" gravity="0 0 {-g:.6g}"'
+        f' integrator="{env.integrator}" cone="elliptic"/>'
+    )
     a('  <visual><global offwidth="1280" offheight="720"/><quality shadowsize="4096"/></visual>')
     a("  <asset>")
     a(

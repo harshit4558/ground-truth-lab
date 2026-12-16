@@ -36,6 +36,12 @@ With trustworthy resting and sliding behaviour (damping ≥ 0.5), effective rest
 3. Further investigation within Phase 0: dt = 1 ms + RK4, `solimp` shape, state-dependent tricks, or a newer MuJoCo contact option. Time-boxed.
 4. Model bounciness as a contact-*event* property only (e.g. restitution applied only at impacts via a custom callback). More engineering; breaks pure-MJCF browser parity.
 
+### D-133 investigation outcome (2026-12-16)
+Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `reports/p0/d133_investigation.md`.
+- **No alternative qualifies**; Option 1 is adopted. Closest: RK4 at 1 ms reaches e = 0.43 with all physical criteria met, but is ≈ 7× slower than the threshold allows.
+- Under reliable-rest settings, restitution is ≈ 0–0.18, narrower than the "0–0.25" first estimated, and coupled to contact stiffness.
+- **F-14 (instrument):** the short-slide friction metric is unreliable at μ ≥ 0.6 (velocity-kick transient makes the box hop; tilt is < 1°, so my tipping hypothesis was wrong). **F-15 (instrument):** rest p99 near 1 mm cannot be resolved with 150 worlds without CIs. Both get fixed in E0a.
+
 ## Throughput and storage (measured)
 | ID | Finding |
 |---|---|
