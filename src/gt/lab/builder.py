@@ -34,16 +34,15 @@ from gt.lab.spec import ContactParams, ObjectSpec, WorldSpec
 # Lab geometry (metres). The table top is the plane z = 0.
 TABLE_HALF_M = 0.35
 WALL_HEIGHT_M = 0.03
-WEIGHT_FRACTION = 0.5  # fraction of mass in the internal point weight when CoM is offset
+# Fraction of mass in the internal point weight when the CoM is offset; 0.7 makes a 40% offset feasible for spheres.
+WEIGHT_FRACTION = 0.7
 PROBE_RADIUS_M = 0.008
 PROBE_MASS_KG = 0.05
 PROBE_MU = 0.5  # known instrument property (probe-object friction)
 TABLE_BASE_MU = 1.0  # objects' mu_slide is defined against a table with scale 1
 
 # Fixtures: name -> (pos, size(half extents), euler) ; all static, all contactable.
-FIXTURES: dict[
-    str, tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]
-] = {
+FIXTURES: dict[str, tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]] = {
     "scale_plate": ((0.22, 0.22, 0.002), (0.06, 0.06, 0.002), (0.0, 0.0, 0.0)),
     "ledge": ((-0.24, 0.22, 0.02), (0.08, 0.06, 0.02), (0.0, 0.0, 0.0)),
     "ramp": ((0.22, -0.22, 0.015), (0.08, 0.06, 0.004), (0.0, 0.25, 0.0)),
@@ -120,9 +119,7 @@ def object_inertial(o: ObjectSpec) -> tuple[np.ndarray, float, np.ndarray]:
     return c, m, i_body + i_weight
 
 
-def pair_params(
-    a: ObjectSpec | None, b: ObjectSpec | None, world: WorldSpec, kind: str
-) -> PairParams:
+def pair_params(a: ObjectSpec | None, b: ObjectSpec | None, world: WorldSpec, kind: str) -> PairParams:
     """Contact parameters for a declared pair (our documented mixing rule).
 
     * object-table/fixture: mu = mu_obj * table_mu_scale; object's contact params.
@@ -181,10 +178,7 @@ def build_mjcf(world: WorldSpec) -> str:
     a = lines.append
     a('<mujoco model="ground_truth_lab">')
     a('  <compiler angle="radian" autolimits="true"/>')
-    a(
-        f'  <option timestep="{env.timestep_s:.6g}" gravity="0 0 {-g:.6g}" '
-        'integrator="implicitfast" cone="elliptic"/>'
-    )
+    a(f'  <option timestep="{env.timestep_s:.6g}" gravity="0 0 {-g:.6g}" integrator="implicitfast" cone="elliptic"/>')
     a('  <visual><global offwidth="1280" offheight="720"/><quality shadowsize="4096"/></visual>')
     a("  <asset>")
     a(
@@ -201,9 +195,7 @@ def build_mjcf(world: WorldSpec) -> str:
     a('    <light pos="0.3 -0.3 1.2" dir="-0.25 0.25 -1" diffuse=".8 .8 .8" castshadow="true"/>')
     a('    <light pos="-0.4 0.4 1.0" dir="0.3 -0.3 -1" diffuse=".35 .35 .35" castshadow="false"/>')
     a('    <camera name="cam_top" pos="0 0 1.05" xyaxes="1 0 0 0 1 0" fovy="45"/>')
-    a(
-        '    <camera name="cam_persp" pos="0.62 -0.62 0.55" xyaxes="0.707 0.707 0 -0.36 0.36 0.86" fovy="45"/>'
-    )
+    a('    <camera name="cam_persp" pos="0.62 -0.62 0.55" xyaxes="0.707 0.707 0 -0.36 0.36 0.86" fovy="45"/>')
     t = TABLE_HALF_M
     a(
         f'    <geom name="table" type="box" pos="0 0 -0.01" size="{t} {t} 0.01" material="table" '
@@ -277,21 +269,15 @@ def build_mjcf(world: WorldSpec) -> str:
     for o in objs:
         p = pair_params(o, None, world, "probe")
         a(_pair_xml("probe_tip", f"{o.name}_geom", p))
-    a(
-        '    <pair geom1="probe_tip" geom2="table" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>'
-    )
+    a('    <pair geom1="probe_tip" geom2="table" condim="3" friction="0.3 0.3 0.005 0.0001 0.0001"/>')
     a("  </contact>")
 
     # Equality constraints: probe drive, suction (per object), relations.
     a("  <equality>")
     a('    <weld name="probe_drive" body1="probe" body2="probe_target" solref="0.005 1"/>')
     for o in objs:
-        a(
-            f'    <weld name="grip_{o.name}" body1="probe" body2="{o.name}" active="false" solref="0.005 1"/>'
-        )
-    true_attached = {
-        frozenset((r.a, r.b)) for r in world.relations if r.kind == "attached" and r.b is not None
-    }
+        a(f'    <weld name="grip_{o.name}" body1="probe" body2="{o.name}" active="false" solref="0.005 1"/>')
+    true_attached = {frozenset((r.a, r.b)) for r in world.relations if r.kind == "attached" and r.b is not None}
     for oa, ob in itertools.combinations(objs, 2):
         active = "true" if frozenset((oa.name, ob.name)) in true_attached else "false"
         a(
@@ -300,9 +286,7 @@ def build_mjcf(world: WorldSpec) -> str:
         )
     for i, r in enumerate(world.relations):
         if r.kind == "pinned":
-            a(
-                f'    <connect name="pin_{r.a}_{i}" body1="{r.a}" anchor="{_fmt(r.anchor_m)}" solref="0.004 1"/>'
-            )
+            a(f'    <connect name="pin_{r.a}_{i}" body1="{r.a}" anchor="{_fmt(r.anchor_m)}" solref="0.004 1"/>')
         elif r.kind == "hinged":
             a(
                 f'    <connect name="hinge_{r.a}_{r.b}_{i}" body1="{r.a}" body2="{r.b}" '

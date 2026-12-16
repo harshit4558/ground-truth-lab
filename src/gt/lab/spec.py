@@ -112,16 +112,12 @@ class WorldSpec:
                     "pos_m": tuple(o["pos_m"]),
                     "rgba": tuple(o["rgba"]),
                     "com_offset_m": tuple(o["com_offset_m"]),
-                    "contact": ContactParams(
-                        **{**o["contact"], "impedance": tuple(o["contact"]["impedance"])}
-                    ),
+                    "contact": ContactParams(**{**o["contact"], "impedance": tuple(o["contact"]["impedance"])}),
                 }
             )
             for o in d["objects"]
         )
-        relations = tuple(
-            RelationSpec(**{**r, "anchor_m": tuple(r["anchor_m"])}) for r in d["relations"]
-        )
+        relations = tuple(RelationSpec(**{**r, "anchor_m": tuple(r["anchor_m"])}) for r in d["relations"])
         return WorldSpec(
             seed=d["seed"],
             objects=objects,

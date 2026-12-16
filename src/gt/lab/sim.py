@@ -63,10 +63,7 @@ class LabSim:
         self.object_names = [o.name for o in world.objects]
         self.probe_geom = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "probe_tip")
         self.mocap_id = int(m.body("probe_target").mocapid[0])
-        self.obj_geom = {
-            n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{n}_geom")
-            for n in self.object_names
-        }
+        self.obj_geom = {n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"{n}_geom") for n in self.object_names}
         self.geom_to_obj = {g: n for n, g in self.obj_geom.items()}
         self.obj_body = {n: m.body(n).id for n in self.object_names}
         mujoco.mj_forward(m, self.data)
@@ -114,8 +111,7 @@ class LabSim:
             self._drive_rows = [
                 r
                 for r in range(d.nefc)
-                if d.efc_type[r] == mujoco.mjtConstraint.mjCNSTR_EQUALITY
-                and d.efc_id[r] == self._drive_eq
+                if d.efc_type[r] == mujoco.mjtConstraint.mjCNSTR_EQUALITY and d.efc_id[r] == self._drive_eq
             ]
             self._drive_rows_step = self.step_count
         if len(self._drive_rows) < 3:
@@ -212,9 +208,7 @@ class LabSim:
     def object_vel(self, name: str) -> np.ndarray:
         """6-D velocity (angular, linear) of the object body in world frame."""
         v = np.zeros(6)
-        mujoco.mj_objectVelocity(
-            self.model, self.data, mujoco.mjtObj.mjOBJ_BODY, self.obj_body[name], v, 0
-        )
+        mujoco.mj_objectVelocity(self.model, self.data, mujoco.mjtObj.mjOBJ_BODY, self.obj_body[name], v, 0)
         return v
 
     def contact_pairs(self) -> list[tuple[str, str, float]]:

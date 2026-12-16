@@ -144,9 +144,7 @@ class Runner:
                 while n_seen < len(events):
                     e = events[n_seen]
                     i = sim.eq_id(e.eq_name)
-                    it.events.append(
-                        EventRecord(e.step, e.eq_name, e.active, sim.model.eq_data[i].copy())
-                    )
+                    it.events.append(EventRecord(e.step, e.eq_name, e.active, sim.model.eq_data[i].copy()))
                     n_seen += 1
                 it.ctrl_mocap.append(sim.probe_target())
                 sim.step()
@@ -174,9 +172,7 @@ class Runner:
             i = sim.eq_id(f"grip_{name}")
             if sim.data.eq_active[i]:
                 sim.set_weld_here(f"grip_{name}", False)
-                it.events.append(
-                    EventRecord(sim.step_count, f"grip_{name}", False, sim.model.eq_data[i].copy())
-                )
+                it.events.append(EventRecord(sim.step_count, f"grip_{name}", False, sim.model.eq_data[i].copy()))
         for _ in P._retract(sim):
             it.ctrl_mocap.append(sim.probe_target())
             sim.step()
@@ -190,9 +186,7 @@ class Runner:
 
 
 # ------------------------------------------------------------------ replay
-def replay_continue(
-    log: EpisodeLog, from_interaction: int = 0, to_interaction: int | None = None
-) -> LabSim:
+def replay_continue(log: EpisodeLog, from_interaction: int = 0, to_interaction: int | None = None) -> LabSim:
     """R-CONT: rebuild the model from L-spec, restore an L-ckpt, apply L-ctrl.
 
     Returns the simulator positioned at the end of ``to_interaction`` (inclusive;

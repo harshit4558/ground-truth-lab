@@ -81,7 +81,7 @@ def test_inertial_com_offset_and_positive_definite():
     assert m == 0.5 and np.allclose(com, [0.012, -0.005, 0.0])
     assert np.all(np.linalg.eigvalsh(inertia) > 0)
     with pytest.raises(ValueError):
-        object_inertial(box(com_offset_m=(0.02, 0.0, 0.0)))  # weight would sit outside the box
+        object_inertial(box(com_offset_m=(0.025, 0.0, 0.0)))  # weight (at c/0.7) would sit outside the box
 
 
 # --------------------------------------------------------------- physics sanity

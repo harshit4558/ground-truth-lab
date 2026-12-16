@@ -1,0 +1,50 @@
+# Phase 0 findings log (running)
+
+> **Scope (safeguard S4).** These results describe the simulation laboratory and what is learnable **in principle** under stated conditions. They are **not** evidence that the Ground Truth model can learn these properties: no model exists yet.
+
+Environment for all measurements: Apple M1, macOS 26.0, Python 3.12.7, MuJoCo 4.1.0, numpy 2.5.5, single thread. Dates: 2026-12-16.
+Status labels: **VERIFIED** (measured/tested here) · **PROVISIONAL** (setting chosen to proceed; final decision pending) · **OPEN**.
+
+---
+
+## Simulator behaviour (verified)
+
+| ID | Finding | Evidence | Consequence |
+|---|---|---|---|
+| F-01 | MuJoCo's default friction combination takes the **maximum** of the two geoms' coefficients. With `priority`, the higher-priority geom's value is used. Neither allows independent object and table friction | `tests/lab/test_lab.py::test_mujoco_default_friction_is_max_documented_reason_for_pairs` | All collisions use explicit `<pair>` contacts with our documented mixing rule (`gt/lab/builder.py::pair_params`) |
+| F-02 | `mj_contactForce` rotated by the contact frame is the force **geom1 exerts on geom2**. A weld's `relpose` is **body2's pose in body1's frame** (the opposite convention caused a 49 N jump on activation) | `test_contact_force_sign_convention`, `test_grip_activation_does_not_jump` | Encoded in `LabSim`; pinned by tests so a MuJoCo upgrade that changes them fails loudly |
+| F-03 | A contact-only force sensor **misses loads carried through a grip**: 0.09 N measured while holding a 0.40 kg object (3.92 N expected). Measuring the force in the probe's drive constraint gives 3.924 N | `test_wrist_sensor_reads_weight_when_lifting` | Wrist sensor = drive-constraint force (like a real F/T sensor). Contact-only force kept separately |
+| F-10 | **R-CONT exact replay is bitwise** from every interaction checkpoint (same machine, build, single thread), using the full integration state + runtime `eq_data` + logged probe targets and constraint events | `test_r_cont_bitwise_from_every_checkpoint`, `test_r_cont_intermediate_checkpoints_match` | D-137 replay design works as specified on this machine. Cross-platform tolerance is still untested (E0g) |
+
+## Contact physics and stability (verified; drives D-133)
+
+| ID | Finding | Evidence |
+|---|---|---|
+| F-04 | **Resting contact is numerically unstable when the contact time constant is below ~5× the timestep** at low damping. dt = 2 ms: 32/216 configurations unstable, none at timeconst ≥ 0.01 s. dt = 1 ms: 3/216 unstable, including a **non-monotonic pocket** (timeconst 0.005 s, damping 0.2) that is stable at 0.004 s. Unexplained | `scripts/p0_stability_sweep.py` (CSV in `reports/p0/_work/`) |
+| F-05 | **Low contact damping (ratio < 0.5) makes resting objects creep** with the default `implicitfast` integrator: up to 59 mm in 3 s; 51/776 objects > 2 mm over 300 worlds. `impratio` and no-slip iterations did not help. **RK4** reduced it (19/776 > 2 mm, max 27 mm) at ~2.7× the cost. A stiffer `solreffriction` reduced creep but **broke sliding friction** (deceleration 0 at μ = 0.6) | ad-hoc runs this session (to be scripted in E0a) |
+| F-06 | Effective restitution e = √(rebound/drop) is controlled mainly by the damping ratio: ≈ 0.66 (0.15), 0.57 (0.2), 0.42 (0.3), 0.21 (0.5), 0.02–0.11 (0.7), 0 (1.0), nearly independent of shape. **At damping 0.1 with timeconst 0.01 s, e ≈ 1.6: the simulator creates energy** (invalid region) | ad-hoc, sphere and box, 8 cm drop |
+| F-07 | **Sliding friction is accurate** when measured properly: fitted deceleration within 0–4% of μg for damping 0.5–1.0, timeconst 0.02 s, μ = 0.1–0.8. Deviations: soft contact (timeconst 0.05 s) reads 8–14% low at μ ≥ 0.6. Very low damping (≤ 0.2) reads up to 24% off at μ ≥ 0.6 | robust linear fit over the sliding phase |
+| F-07a | **Measurement-method correction.** My first friction check (short window right after an instantaneous velocity kick) reported 7–26% errors that were artefacts of the impact transient and of objects stopping inside the window. It is superseded by F-07. Recorded because it shows why S1-style validation of measurement methods is needed | — |
+| F-08 | A sphere with an off-centre CoM rolls until the CoM is below its centre (physically correct). A generator that starts it otherwise produces worlds not at rest | settling test over 300 worlds |
+
+### Consequence: the restitution/compliance conflict (risk R-23 has materialised)
+With trustworthy resting and sliding behaviour (damping ≥ 0.5), effective restitution is limited to **≈ 0–0.25**, instead of the planned 0.05–0.7. **PROVISIONAL setting** used to continue Phase 0: dt = 2 ms, `implicitfast`, timeconst ∈ [0.01, 0.05] s, damping ∈ [0.5, 1.0]. With it, 400 generated worlds (300 train + 100 OOD, 1,321 objects) rest with p99 drift 0.74 mm and max 5.4 mm over 3 s.
+
+**Options for D-133 (owner decision at the Phase 0 review; not decided here):**
+1. Accept the narrower restitution range (simple, trustworthy; weakens the bounciness property).
+2. RK4 + low damping (wider restitution; ~2.7× slower; creep reduced, not eliminated).
+3. Further investigation within Phase 0: dt = 1 ms + RK4, `solimp` shape, state-dependent tricks, or a newer MuJoCo contact option. Time-boxed.
+4. Model bounciness as a contact-*event* property only (e.g. restitution applied only at impacts via a custom callback). More engineering; breaks pure-MJCF browser parity.
+
+## Throughput and storage (measured)
+| ID | Finding |
+|---|---|
+| F-09 | Physics: ~40,000–57,000 steps/s single-threaded (`implicitfast`, 1–6 objects); RK4 ~16,000–18,000. Offscreen rendering at 96×96: **243 fps** (below the 300 fps planning estimate, HP0-5); 1280×720 works |
+| F-11 | One 5-interaction episode (12.4 s simulated): L-spec 1.3 KB, L-ckpt 14 KB, **L-ctrl exact float64 stream 148 KB** (largest layer; the primitive-call form is 0.8 KB), L-train 53 KB, L-sensor 74 KB. Whole log compressed: **94 KB**. The exact control stream is larger than the 20–60 KB estimate, so measuring per-episode sizes properly is part of E0e |
+
+## Deviations from the Phase 0 spec (so far)
+- Four walls instead of three (keeps objects in the arena). Cosmetic.
+- Internal weight fraction set to 0.7 (not 0.5) so that the planned CoM range (≤ 40% of half-extent) is feasible for every shape.
+- For spheres only the CoM **eccentricity** is a property (F-08); its direction is fixed by the resting pose.
+- Shapes implemented: box, cylinder, sphere. **Outstanding:** capsule, triangular prism, L/T composites; held-out hexagonal prism, wedge, torus-like composite (need multi-geom objects).
+- Rolling resistance of round objects is sampled (2e-4 to 2e-3 m, provisional) so near-neutral balls don't roll away from tiny disturbances.

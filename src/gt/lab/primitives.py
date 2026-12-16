@@ -100,9 +100,7 @@ def _obj_xy_extent(sim: LabSim, name: str) -> float:
     gtype = sim.model.geom_type[g]
     if gtype == 6:  # box: exact footprint corner radius
         local = np.array([size[0], size[1], size[2]])
-        corners = (
-            np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * local
-        )
+        corners = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]) * local
         world = corners @ mat.T
         return float(np.max(np.hypot(world[:, 0], world[:, 1])))
     if gtype == 2:  # sphere
@@ -165,11 +163,7 @@ def push(
     u = np.array([math.cos(direction_rad), math.sin(direction_rad), 0.0])
     perp = np.array([-u[1], u[0], 0.0])
     r = _obj_xy_extent(sim, obj) + PROBE_RADIUS_M + 0.01
-    z = (
-        height_m
-        if height_m is not None
-        else max(PROBE_RADIUS_M + 0.002, 0.5 * _obj_top_z(sim, obj))
-    )
+    z = height_m if height_m is not None else max(PROBE_RADIUS_M + 0.002, 0.5 * _obj_top_z(sim, obj))
     start = pos + perp * offset_m - u * r
     start[2] = z
     yield from _approach(sim, start[:2], z)
@@ -205,9 +199,7 @@ def strike(
     yield from _retract(sim)
 
 
-def lift(
-    sim: LabSim, obj: str, height_m: float = 0.05, hold_s: float = 0.8, events: list | None = None
-) -> Ctrl:
+def lift(sim: LabSim, obj: str, height_m: float = 0.05, hold_s: float = 0.8, events: list | None = None) -> Ctrl:
     """Descend onto the object's top centre, grip (suction), lift, hold, place back."""
     if not (0.0 < height_m <= 0.12):
         raise SafetyViolation("lift height must be in (0, 0.12] m")
