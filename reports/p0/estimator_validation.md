@@ -148,10 +148,10 @@ Best-combination contraction (mean over replicates):
 - P2 ABC-reg: c = 0.998, |direction| ≈ [0.71, 0.71]
 
 ### 3.1 Conclusion
-- **Strict S1 outcome: both estimators FAIL** (MDN passes 7 of 10 variable cells, ABC-reg 8 of 10). Per S1, **neither estimator's verdicts may be used in E0b as things stand.**
+- **Strict S1 outcome: both estimators FAIL** (MDN passes 5 of 8 variable cells, ABC-reg 6 of 8). Per S1, **neither estimator's verdicts may be used in E0b as things stand.**
 - **The fixes worked where they were aimed.** CI coverage (V3) is now 10/10 in every cell, every bias is within ±0.05 (V4), and ABC-reg categorical bias fell from −0.05/−0.10 to −0.02/−0.05.
 - **Every remaining failure is calibration (V2), and every wrong verdict is "inconclusive" because of it** (V1 count = V2 count in every failing cell). No replicate produced a *wrong* definite verdict.
   - MDN: P1 θ1 (8/10), P2 (8/10).
   - ABC-reg: P2 (6/10). It is slightly too narrow on the correlated product posterior.
-- Because the criterion is ≥ 9/10 for V1, a single calibration miss can fail a cell. With SBC at p ≥ 0.01 plus the coverage window, about 1 in 10 misses can happen by chance. That is a property of my pre-registered criteria, recorded, not changed.
+- **These calibration misses are not chance.** Under perfect calibration, the SBC test (p ≥ 0.01) fails in about 1% of replicates, and the coverage window (±4 binomial SDs at N = 1,000) almost never. Observing 2/10 (MDN) and 4/10 (ABC-reg) misses therefore indicates **real but mild miscalibration**, concentrated in the strongly identified (P1 θ1) and strongly correlated (P2) posteriors. Likely causes: diagonal MDN components approximate a correlated posterior poorly, and ABC-reg is too narrow there. *(Corrected 2026-12-16: an earlier version of this paragraph wrongly attributed the misses to chance, at about 1 in 10.)*
 - **Open for the owner (do not decide unilaterally):** (a) accept the estimators with the documented limitation, i.e. inconclusive cells are reported as inconclusive; (b) authorise a further revision round, e.g. full-covariance MDN components and an ABC-reg correlation fix, with new pre-registration; or (c) use only cells where both agree and are calibrated (already the E0b rule).
