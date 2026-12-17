@@ -155,3 +155,15 @@ Best-combination contraction (mean over replicates):
   - ABC-reg: P2 (6/10). It is slightly too narrow on the correlated product posterior.
 - **These calibration misses are not chance.** Under perfect calibration, the SBC test (p ≥ 0.01) fails in about 1% of replicates, and the coverage window (±4 binomial SDs at N = 1,000) almost never. Observing 2/10 (MDN) and 4/10 (ABC-reg) misses therefore indicates **real but mild miscalibration**, concentrated in the strongly identified (P1 θ1) and strongly correlated (P2) posteriors. Likely causes: diagonal MDN components approximate a correlated posterior poorly, and ABC-reg is too narrow there. *(Corrected 2026-12-16: an earlier version of this paragraph wrongly attributed the misses to chance, at about 1 in 10.)*
 - **Open for the owner (do not decide unilaterally):** (a) accept the estimators with the documented limitation, i.e. inconclusive cells are reported as inconclusive; (b) authorise a further revision round, e.g. full-covariance MDN components and an ABC-reg correlation fix, with new pre-registration; or (c) use only cells where both agree and are calibrated (already the E0b rule).
+
+### 3.2 Owner decision (2026-12-17): option (c), with (a)'s documentation (D-139)
+- **Both estimators are used in E0b, under a per-cell rule.** A cell gets a definite verdict only if **both** estimators are calibrated **in that cell** and give the **same** verdict. Otherwise the cell is reported as **inconclusive** (`18_…` §3.3, revised).
+- **This is an owner-approved exception to strict S1** ("if an estimator fails validation, its verdicts are not used in E0b").
+  - *Reason:* every round-2 failure was a calibration miss that became "inconclusive". No replicate gave a wrong definite verdict, so the per-cell rule already contains the failure mode.
+  - *Cost:* statistical power, not correctness.
+- **Documented limitation, stated in every E0b report:**
+  - **Inconclusive rates will be higher in some cells.** Posteriors that are strongly identified (c ≈ 0.95) or strongly correlated (|corr| > 0.8, e.g. m·μ) are mildly miscalibrated. In E0b-0 such cells came out inconclusive in 2/10 replicates (MDN) and 4/10 (ABC-reg). An inconclusive verdict in such a cell is **not** evidence of non-identifiability.
+  - **ABC-reg contraction runs low** by 0.03–0.05 on correlated and categorical posteriors. This is still within the validated ±0.05.
+  - **E0b reports give the inconclusive count for every cell**, with its reason: calibration, estimator disagreement, or CI straddling a threshold.
+- **The estimator configuration is frozen as in round 2** (R2-a..d, δ = 0.05). Any change needs a new pre-registered validation round.
+- **Option (b) stays in reserve:** full-covariance MDN components and an ABC-reg correlation fix. It would be a new owner decision, taken only if key E0b cells (e.g. m·μ joint-only) are inconclusive too often to answer the HP0 hypotheses.

@@ -2,7 +2,7 @@
 
 > **Scope (safeguard S4).** These results describe the simulation laboratory and what is learnable **in principle** under stated conditions. They are **not** evidence that the Ground Truth model can learn these properties: no model exists yet.
 
-Environment for all measurements: Apple M1, macOS 26.0, Python 3.12.7, MuJoCo 4.1.0, numpy 2.5.5, single thread. Dates: 2026-12-16.
+Environment for all measurements: Apple M1, macOS 26.0, Python 3.12.7, MuJoCo 4.1.0, numpy 2.5.5, single thread. Dates: 2026-12-16 to 2026-12-17.
 Status labels: **VERIFIED** (measured/tested here) · **PROVISIONAL** (setting chosen to proceed; final decision pending) · **OPEN**.
 
 ---
@@ -53,6 +53,13 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
 |---|---|
 | F-12 | `lift` aimed at the base of a stack pressed on the stacked object until the 40 N safety limit tripped. The safety envelope worked, but the failure reason was uninformative. Fixed: the approach descent and the contact search are guarded and fail with "obstructed by …" at the first unexpected contact (`test_lift_reports_obstruction_instead_of_pressing`) |
 | F-13 | Wrist-sensor weight on a generated world (seed 0, obj3): measured 0.9645 N vs true 0.9645 N while holding. Noise-free simulator value; a sensor-noise model is still to be added (E0b prerequisite) |
+
+## Estimator validation (E0b-0, verified; drives D-139)
+| ID | Finding | Evidence | Consequence |
+|---|---|---|---|
+| F-16 | **The CI method in `18_…` §3.2 gave overconfident verdicts.** Bootstrapping over held-out observations gives CIs 0.001–0.03 wide, but estimator approximation bias is 0.01–0.10. In round 1 the CI contained the true c in only 0–7 of 10 replicates | `estimator_validation.md` §2.1 item 2 | Verdict interval = bootstrap CI widened by δ = 0.05 on each side (R2-b). Round 2: coverage 10/10 in every cell. `18_…` §3.2–3.3 updated |
+| F-17 | **The planned joint-only rule could never fire for a perfect product ambiguity.** With uniform priors, y ∝ log m + log μ gives marginal contraction 0.50, not ≤ 0.25 | exact answer, `validation_problems.py` P2 | Rule revised before running (`estimator_validation.md` §1.4). It fired correctly in round 2 |
+| F-18 | **E0b-0 outcome.** After the one pre-registered revision round, both estimators fail strict S1, on calibration (V2) only: MDN on P1 θ1 and P2 (8/10 each), ABC-reg on P2 (6/10). Coverage is 10/10 and bias ≤ 0.05 everywhere, with no wrong definite verdicts. The miss rates are well above the ≈ 1% expected by chance, so the miscalibration is real but mild, on strongly identified or correlated posteriors | `estimator_validation.md` §3 | D-139: both estimators used in E0b, with a definite verdict only where both are calibrated in the cell and agree. Expect more inconclusive verdicts on correlated pairs |
 
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.

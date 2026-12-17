@@ -68,22 +68,24 @@ For each primitive (and primitive set) P and each shape class:
 1. Draw M ≈ 2,000–10,000 samples θ ~ prior (incl. nuisances) and simulate noisy observations y. Observation y is a **fixed, pre-declared summary**: pose trajectory at 10 Hz plus a force-trace summary. Sensitivity to the summary choice is reported with one alternative summary.
 2. Fit a posterior estimator q(θ | y). Two independent estimators are used so conclusions don't hinge on one:
    - (a) a small neural posterior estimator (mixture density network), trained on M − holdout;
-   - (b) a non-parametric k-nearest-neighbour / rejection posterior.
-3. Validate the estimators with **simulation-based calibration** (rank statistics of the true θ under q, ○ Talts et al. 2018, to verify before citing). An uncalibrated estimator invalidates the cell.
+   - (b) a non-parametric k-nearest-neighbour / rejection posterior. *Implemented as ABC with local-linear regression adjustment, a degrees-of-freedom residual correction, and k chosen by held-out log score (E0b-0, R2-c/d).*
+3. Validate the estimators with **simulation-based calibration** (rank statistics of the true θ under q, ○ Talts et al. 2018, to verify before citing). An uncalibrated estimator invalidates the cell. *Calibration is checked per cell, using the criteria validated in E0b-0 (`reports/p0/estimator_validation.md` §1.3 and R2-a).*
 4. Per variable θ_j report:
    - **posterior contraction** c_j = 1 − Var_post / Var_prior (averaged over held-out samples);
    - an estimate of the **mutual information** I(θ_j; y);
-   - **bootstrap 95% confidence intervals** for both.
+   - **bootstrap 95% confidence intervals** for both. *For contraction, the verdict interval is the bootstrap CI **widened by δ = 0.05 on each side** to cover estimator approximation bias. The bootstrap alone gave overconfident verdicts in E0b-0 (F-16).*
 5. Detect **joint-only** identifiability from the posterior correlation structure: strongly correlated pairs (|corr| > 0.8) with low marginal contraction but high joint contraction (e.g. log m and log μ_s under slow push + force).
 
-### 3.3 Decision rule per cell (pre-registered; three-way verdict)
+### 3.3 Decision rule per cell (pre-registered; three-way verdict; revised 2026-12-17 after E0b-0)
 | Verdict | Rule (PROP thresholds; owner approves with D-136) |
 |---|---|
-| **Identifiable** | lower 95% CI of c_j ≥ 0.75 at the *expected* noise level, with both estimators agreeing |
+| **Identifiable** | lower 95% CI of c_j ≥ 0.75 at the *expected* noise level, with both estimators calibrated in the cell and agreeing |
 | **Not identifiable** | upper 95% CI of c_j ≤ 0.25 |
-| **Joint only** | marginal not identifiable, but a combination (from §3.2 step 5) has contraction ≥ 0.75 |
+| **Joint only** | marginal lower CI < 0.75; best linear combination lower CI ≥ 0.75; the variable loads ≥ 0.3 on it together with at least one other variable; mean posterior \|corr\| > 0.8 with another variable. *Revised in E0b-0 (F-17): a perfect product ambiguity gives marginal c = 0.50, so the original rule ("marginal not identifiable") could never fire* |
 | **Partial** | between the thresholds, CIs not overlapping either |
 | **Inconclusive** | CIs straddle a threshold, or the estimators disagree, or calibration fails. Reported as such, never rounded up |
+
+*All CIs above are the δ-widened intervals (§3.2 step 4). Every definite verdict requires both estimators to be calibrated in the cell and to agree (D-139). Order of checks: calibration → identifiable → joint only → not identifiable → partial → inconclusive. Each report gives the inconclusive count per cell and its reason, and states the D-139 limitation: higher inconclusive rates are expected on strongly identified or correlated posteriors.*
 
 Comparison with theory (§2) is reported cell by cell: agree / disagree / inconclusive. Every disagreement gets an explanation, and there is **no single aggregate pass percentage**.
 
