@@ -2,7 +2,7 @@
 
 > **Scope (safeguard S4).** These results describe the simulation laboratory and what is learnable **in principle** under stated conditions. They are **not** evidence that the Ground Truth model can learn these properties: no model exists yet.
 
-Environment for all measurements: Apple M1, macOS 26.0, Python 3.12.7, MuJoCo 4.1.0, numpy 2.5.5, single thread. Dates: 2026-12-16 to 2026-12-17.
+Environment for all measurements: Apple M1, macOS 26.0, Python 3.12.7, MuJoCo 4.1.0, numpy 2.5.5, single thread. Dates: 2026-12-16 to 2026-12-18.
 Status labels: **VERIFIED** (measured/tested here) · **PROVISIONAL** (setting chosen to proceed; final decision pending) · **OPEN**.
 
 ---
@@ -60,6 +60,22 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
 | F-16 | **The CI method in `18_…` §3.2 gave overconfident verdicts.** Bootstrapping over held-out observations gives CIs 0.001–0.03 wide, but estimator approximation bias is 0.01–0.10. In round 1 the CI contained the true c in only 0–7 of 10 replicates | `estimator_validation.md` §2.1 item 2 | Verdict interval = bootstrap CI widened by δ = 0.05 on each side (R2-b). Round 2: coverage 10/10 in every cell. `18_…` §3.2–3.3 updated |
 | F-17 | **The planned joint-only rule could never fire for a perfect product ambiguity.** With uniform priors, y ∝ log m + log μ gives marginal contraction 0.50, not ≤ 0.25 | exact answer, `validation_problems.py` P2 | Rule revised before running (`estimator_validation.md` §1.4). It fired correctly in round 2 |
 | F-18 | **E0b-0 outcome.** After the one pre-registered revision round, both estimators fail strict S1, on calibration (V2) only: MDN on P1 θ1 and P2 (8/10 each), ABC-reg on P2 (6/10). Coverage is 10/10 and bias ≤ 0.05 everywhere, with no wrong definite verdicts. The miss rates are well above the ≈ 1% expected by chance, so the miscalibration is real but mild, on strongly identified or correlated posteriors | `estimator_validation.md` §3 | D-139: both estimators used in E0b, with a definite verdict only where both are calibrated in the cell and agree. Expect more inconclusive verdicts on correlated pairs |
+
+## Identifiability matrix (E0b, verified 2026-12-18; drives D-140)
+| ID | Finding | Evidence | Consequence |
+|---|---|---|---|
+| F-19 | **HP0-2 failed as pre-registered.** 11/188 cells are definite (criterion ≥ 80%). (b) is met only for μ_s (lenient) and pinned. 166 of the 177 inconclusive cells are inconclusive on calibration. Of the definite cells, 5 agree with theory and 6 disagree, each explained | `identifiability_matrix.md` §2.2 | Failure path `19_…` §4. Only **pinned** is certified (✓ from push, lift, nudge) |
+| F-20 | **MDN SBC fails on uniform-prior coordinates the data barely inform** (2% calibrated at c < 0.1). The rank histogram shows mass spilling past the prior bounds, and the failure reproduces on pure-noise data. E0b-0 had no such problem, and the Gaussian s_null sentinel cannot detect it. Exploratory probit-space fit: 29/30 real coordinates calibrated | §2.3–2.4 | Validation gap. D-140 proposes E0b-0 round 3 (probit MDN, uniform s_null) |
+| F-21 | **ABC-reg is overconfident when a coordinate is strongly identified** in E0b's dimensions (12% calibrated at c 0.75–0.95, 2% at ≥ 0.95; coverage90 0.82). The probit transform does not fix it. The two estimators therefore fail in complementary regimes, and the D-139 rule leaves almost nothing definite | §2.4 | D-140 round 3 must revise or replace ABC-reg at high c |
+| F-22 | **Summary defect: the body-frame CoM is not observable from the E0b summaries.** Object yaw is random, and only relative motion is summarised. The physics carries the signal (noise-free: c_y ±0.4 → ±12.6° under push at yaw 0, 0° at yaw 90°) | §2.4, noise-free check | The c columns for box and cylinder are **not measured**. Fix: add the initial yaw relative to the action; re-simulate E0b-A (≈ 3 h) |
+| F-23 | **Exploratory point-estimate patterns** (the two estimators agree to ≤ 0.10 in 172/188 cells; not verdicts): m ≈ 0.96–0.99; τ ≤ 0.87 (press F); μ_s 0.44 → 0.84 with pairs; ζ ≤ 0.45; μ_T and g ≈ 0 (narrow priors plus product structure, like F-17); press gives no information on pinned; the crossed relation design caps attached at about 0.5–0.75 | §2.5 | Theory-table corrections proposed for E0b v2 (D-140) |
+
+## Estimator validation round 3 (verified 2026-12-20; drives D-142's use in E0b v2)
+- **F-24.** The guessing test (a regression lower bound on contraction) passed validity H1 in all 37 known-answer cells. With the judges as upper-side support, the hybrid gave 0 wrong definite verdicts in 351 and definite verdicts in 99% / 90% of non-null / null variable-replicates (`estimator_validation.md` §5).
+- **F-25.** Physics-formula guessers recover strong coordinates with no fitting: P6 log(F/g) 0.981 against a truth of 0.984; P5 read-off 0.986 against 0.986.
+- **F-26.** SBC-calibrated is not the same as accurate contraction. MDN on P8 log μ_s was calibrated in 10/10 replicates, yet its CI covered the truth in 0/10 (c 0.81 against 0.91).
+- **F-27.** ABC-reg is badly biased on a binary relation target (P9: 0.275 against 0.558).
+- **F-28.** The judges' widened upper CIs can fall below the truth at E0b scale (by up to −0.06). Hybrid "partial" verdicts for truths of 0.76–0.85 are untested.
 
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.

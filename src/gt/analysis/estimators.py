@@ -59,8 +59,11 @@ class _MLP:
                 g = (g @ self.W[i].T) * (1 - self._acts[i] ** 2)
         return [*gW, *gb]
 
-    def adam(self, grads: list[np.ndarray], lr: float, b1=0.9, b2=0.999, eps=1e-8) -> None:
+    def adam(self, grads: list[np.ndarray], lr: float, b1=0.9, b2=0.999, eps=1e-8, wd: float = 0.0) -> None:
         self.t += 1
+        if wd:  # decoupled weight decay (AdamW) on weight matrices only; wd = 0 reproduces round 2
+            for W in self.W:
+                W *= 1 - lr * wd
         for p, g, m, v in zip(self.params, grads, self.m, self.v, strict=True):
             m *= b1
             m += (1 - b1) * g
@@ -90,9 +93,10 @@ class MDN:
     """Mixture-density network q(θ|y) (continuous) or softmax classifier (categorical)."""
 
     def __init__(self, n_components=8, hidden=64, lr=2e-3, batch=256, max_epochs=400, patience=25, seed=0,
-                 categorical=False):  # fmt: skip
+                 categorical=False, weight_decay=0.0):  # fmt: skip
         self.K, self.H, self.lr, self.batch = n_components, hidden, lr, batch
         self.max_epochs, self.patience, self.seed, self.categorical = max_epochs, patience, seed, categorical
+        self.wd = weight_decay
 
     # -- parameter heads
     def _split(self, out):
@@ -143,15 +147,17 @@ class MDN:
         nv = max(1, len(Y) // 10)
         va, tr = idx[:nv], idx[nv:]
         best, best_state, bad = np.inf, self.net.state(), 0
-        for _ in range(self.max_epochs):
+        self.best_epoch = 0
+        for ep in range(self.max_epochs):
             perm = rng.permutation(tr)
             for s in range(0, len(perm), self.batch):
                 bi = perm[s : s + self.batch]
                 _, g = self._loss_grad(self.net.forward(Yn[bi]), Tn[bi])
-                self.net.adam(self.net.backward(g), self.lr)
+                self.net.adam(self.net.backward(g), self.lr, wd=self.wd)
             vl, _ = self._loss_grad(self.net.forward(Yn[va]), Tn[va])
             if vl < best - 1e-4:
                 best, best_state, bad = vl, self.net.state(), 0
+                self.best_epoch = ep + 1
             else:
                 bad += 1
                 if bad >= self.patience:
@@ -194,10 +200,16 @@ class ABCReg:
     """kNN rejection ABC with Epanechnikov weights and local-linear regression adjustment."""
 
     K_GRID = (25, 50, 100, 200)
+    PILOT = 0.2  # fraction of the training rows used only to fit the projection
 
-    def __init__(self, k: int | str = "cv", categorical=False, ridge=1e-3, dof_correction=True, seed=0):
+    def __init__(self, k: int | str = "cv", categorical=False, ridge=1e-3, dof_correction=True, seed=0,
+                 projection: str | None = None):  # fmt: skip
+        """``projection`` (round 3): nearest neighbours and the adjustment work in a fitted summary, a ridge
+        regression of θ on [1, y, y²] (semi-automatic ABC, Fearnhead & Prangle 2012), instead of raw y.
+        'quad' standardises the projected summary; 'quad_raw' keeps it in θ units. Default None
+        reproduces round 2 exactly."""
         self.k, self.categorical, self.ridge, self.dof = k, categorical, ridge, dof_correction
-        self.seed = seed
+        self.seed, self.projection = seed, projection
 
     def fit(self, Y: np.ndarray, T: np.ndarray) -> ABCReg:
         if self.k == "cv":  # R2-d: choose k by held-out predictive log score
@@ -207,7 +219,8 @@ class ABCReg:
             va, tr = idx[:nv], idx[nv:]
             scores = {}
             for k in self.K_GRID:
-                sub = ABCReg(k, self.categorical, self.ridge, self.dof)._fit(Y[tr], T[tr])
+                sub = ABCReg(k, self.categorical, self.ridge, self.dof, seed=self.seed, projection=self.projection)
+                sub._fit(Y[tr], T[tr])
                 scores[k] = sub.log_score(Y[va], T[va])
             self.k_scores = scores
             self.k_chosen = max(scores, key=scores.get)
@@ -229,17 +242,43 @@ class ABCReg:
     def _fit(self, Y: np.ndarray, T: np.ndarray) -> ABCReg:
         if not hasattr(self, "k_chosen"):
             self.k_chosen = int(self.k)
-        self.ym, self.ys = Y.mean(0), Y.std(0) + 1e-12
-        self.Yn = (Y - self.ym) / self.ys
+        T = T.astype(int) if self.categorical else T.reshape(len(T), -1)
+        self.B = None
+        if self.projection in ("quad", "quad_raw"):
+            # Fit the projection on a disjoint pilot split (Fearnhead & Prangle 2012), so the reference
+            # table's projected summaries are out-of-sample; the reference table is the remaining rows.
+            perm = np.random.default_rng(self.seed + 7).permutation(len(Y))
+            n_p = int(self.PILOT * len(Y))
+            pil, ref = perm[:n_p], perm[n_p:]
+            self.y_m, self.y_s = Y[pil].mean(0), Y[pil].std(0) + 1e-12
+            F = self._feat((Y[pil] - self.y_m) / self.y_s)
+            tgt = np.eye(int(T.max()) + 1)[T[pil]] if self.categorical else T[pil].astype(float)
+            A = F.T @ F + 1e-3 * len(F) * np.diag(np.r_[0.0, np.ones(F.shape[1] - 1)])
+            self.B = np.linalg.solve(A, F.T @ tgt)
+            Y, T = Y[ref], T[ref]
+        self.T = T
+        Z = self._summ(Y)
+        self.ym, self.ys = Z.mean(0), Z.std(0) + 1e-12
+        if self.projection == "quad_raw":  # keep θ units: weakly informed projections barely move distances
+            self.ys = np.ones_like(self.ys)
+        self.Yn = (Z - self.ym) / self.ys
         self.tree = cKDTree(self.Yn)
-        self.T = T.astype(int) if self.categorical else T.reshape(len(T), -1)
         if self.categorical:
             self.C = int(self.T.max()) + 1
         return self
 
+    @staticmethod
+    def _feat(Yn: np.ndarray) -> np.ndarray:
+        return np.hstack([np.ones((len(Yn), 1)), Yn, Yn**2 - 1])  # squares centred (Yn is standardised)
+
+    def _summ(self, Y: np.ndarray) -> np.ndarray:
+        if self.B is None:
+            return Y
+        return self._feat((Y - self.y_m) / self.y_s) @ self.B
+
     def posterior(self, Y: np.ndarray, T_true=None, n_samples=99, seed=1) -> Posterior:
         rng = np.random.default_rng(seed)
-        Yq = (Y - self.ym) / self.ys
+        Yq = (self._summ(Y) - self.ym) / self.ys
         k = self.k_chosen
         dist, idx = self.tree.query(Yq, k=k)
         h = dist[:, -1:] * 1.0001 + 1e-12
@@ -272,6 +311,80 @@ class ABCReg:
             pick = rng.choice(k, size=n_samples, p=w[i])
             samples[i] = adj[pick]
         return Posterior(means, covs, samples)
+
+
+class Ensemble:
+    """Equal-weight mixture of independently seeded estimators (round 3, R3-d candidate)."""
+
+    def __init__(self, make, n: int = 5, seed: int = 0):
+        self.members = [make(seed * 101 + i) for i in range(n)]
+
+    def fit(self, Y: np.ndarray, T: np.ndarray) -> Ensemble:
+        for m in self.members:
+            m.fit(Y, T)
+        return self
+
+    def posterior(self, Y: np.ndarray, T_true=None, n_samples=99, seed=1) -> Posterior:
+        n = len(self.members)
+        per = -(-n_samples // n)
+        ps = [m.posterior(Y, T_true, n_samples=per, seed=seed + i) for i, m in enumerate(self.members)]
+        S = np.concatenate([p.samples for p in ps], axis=1)[:, :n_samples]
+        mean = np.mean([p.mean for p in ps], axis=0)
+        second = np.mean([p.cov + p.mean[:, :, None] * p.mean[:, None, :] for p in ps], axis=0)
+        cov = second - mean[:, :, None] * mean[:, None, :]
+        logq = None
+        if all(p.logq_true is not None for p in ps):
+            logq = logsumexp(np.stack([p.logq_true for p in ps]), axis=0) - np.log(n)
+        return Posterior(mean, cov, S, logq)
+
+
+class Bounded:
+    """Run an estimator in probit coordinates for uniform-prior coordinates (round 3, R3-a).
+
+    A coordinate uniform on [lo, hi] is mapped to z = Φ⁻¹((θ - lo) / (hi - lo)) ~ N(0, 1). Coordinates with
+    a non-finite bound are left unchanged. The estimator is fitted and queried in z; posterior samples are
+    mapped back, and mean, covariance and contraction are computed from the back-mapped samples, in
+    original units. SBC ranks are invariant under this monotone map. ``logq_true`` gains the log-Jacobian,
+    so the Barber-Agakov MI bound stays in original units.
+    """
+
+    EPS = 1e-6
+
+    def __init__(self, est, lo: np.ndarray, hi: np.ndarray, n_samples: int = 199):
+        self.est, self.lo, self.hi, self.n_samples = est, np.asarray(lo, float), np.asarray(hi, float), n_samples
+        self.b = np.isfinite(self.lo) & np.isfinite(self.hi)
+        self.lo0, self.w = np.where(self.b, self.lo, 0.0), np.where(self.b, self.hi - self.lo, 1.0)
+
+    def _u(self, T):
+        return (T - self.lo0) / self.w
+
+    def to_z(self, T: np.ndarray) -> np.ndarray:
+        return np.where(self.b, stats.norm.ppf(np.clip(self._u(T), self.EPS, 1 - self.EPS)), T)
+
+    def from_z(self, Z: np.ndarray) -> np.ndarray:
+        return np.where(self.b, self.lo0 + self.w * stats.norm.cdf(Z), Z)
+
+    def fit(self, Y: np.ndarray, T: np.ndarray) -> Bounded:
+        self.est.fit(Y, self.to_z(T.reshape(len(T), -1)))
+        return self
+
+    @property
+    def k_chosen(self):
+        return getattr(self.est, "k_chosen", None)
+
+    def posterior(self, Y: np.ndarray, T_true=None, n_samples=None, seed=1) -> Posterior:
+        L = n_samples or self.n_samples
+        zt = None if T_true is None else self.to_z(T_true.reshape(len(T_true), -1))
+        pz = self.est.posterior(Y, zt, n_samples=L, seed=seed)
+        S = self.from_z(pz.samples)
+        mean = S.mean(1)
+        d = S - mean[:, None, :]
+        cov = np.einsum("nld,nle->nde", d, d) / (S.shape[1] - 1)
+        logq = None
+        if pz.logq_true is not None and zt is not None:  # log q(θ) = log q(z) + log |dz/dθ|
+            jac = -np.log(self.w) - stats.norm.logpdf(zt)
+            logq = pz.logq_true + np.where(self.b, jac, 0.0)
+        return Posterior(mean, cov, S, logq)
 
 
 # ---------------------------------------------------------------- statistics

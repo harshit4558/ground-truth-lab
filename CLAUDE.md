@@ -7,6 +7,10 @@ Read `HANDOVER.md` first: it has the current state and the exact next step.
 - Don't make major strategic decisions for the owner; propose and log them in `docs/planning/17_DECISION_LOG.md`.
 - Never fabricate references or present assumptions as facts. Label VERIFIED / ESTIMATE / PROPOSED.
 - **Pre-register** study criteria in the report *before* running. Never change criteria after seeing results; log deviations with reasons.
+- **Independent review at two checkpoints** (owner, 2026-12-20). Use a fresh subagent that sees only the files, not the main conversation's reasoning. Brief it to find what is wrong or missing.
+  - (1) **Before freezing any pre-registration.** Ask: can this design measure what it claims? Check for missing information in summaries, sentinel blind spots, and untested regimes.
+  - (2) **Before reporting results.** Ask: do the numbers support each claim?
+  - Record the review and how each point was handled in the report. Code changes use `/code-review`. No separate planner or builder agents.
 - Every Phase 0 report carries the S4 scope statement (results describe in-principle learnability in the simulator, not evidence the model can learn it).
 - Commit only when asked or when continuing an approved push workflow. Commit author must be the GitHub noreply address (repo-local git config is set). Business docs in `context/*.docx|pdf` stay out of git.
 - Scientific reliability comes before expanding features (owner, 2026-12-16).
