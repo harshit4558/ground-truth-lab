@@ -76,7 +76,18 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
 - **F-26.** SBC-calibrated is not the same as accurate contraction. MDN on P8 log μ_s was calibrated in 10/10 replicates, yet its CI covered the truth in 0/10 (c 0.81 against 0.91).
 - **F-27.** ABC-reg is badly biased on a binary relation target (P9: 0.275 against 0.558).
 - **F-28.** The judges' widened upper CIs can fall below the truth at E0b scale (by up to −0.06). Hybrid "partial" verdicts for truths of 0.76–0.85 are untested.
+- **F-29.** E0b v2 (hybrid rule, pre-registered): HP0-2 **FAIL**: (a) 141/188 = 75% definite (needs 80%); (b) μ_r, μ_T, g and attached not identifiable or joint by any primitive set. The (a) shortfall rests on two fits in which both judges failed their sentinels (13 of 19 calibration inconclusives); with both passing it would be 81.9%. 0 wrong definite verdicts in 1,080 sentinel checks (`identifiability_matrix_v2.md` §2).
+- **F-30.** The CoM fix (F-22) works: lift F CoM contraction 0.78–0.86 at optimistic noise and 0.50–0.65 at expected noise. Mass is read off by formula at 1.00 (0.98 with unknown g). Pinned 0.97–1.00; τ from press 0.85–0.87.
+- **F-31.** "Identifiable vs joint" can depend on prior widths. Mass from push F alone is identifiable for cylinder and sphere (0.81, 0.88) against a theory of joint with μ_s, largely because the μ_s and μ_T priors are narrow relative to the mass prior (O-1).
+- **F-32.** The quadratic ridge guesser breaks down on cylinder drop features (9 of 330 guess fits; sentinel guess as low as −83). The bound stays valid but becomes uninformative. Candidate fix: robust scaling (O-3).
 
+- **F-33.** E0b v2 after the single pre-registered M = 12,000 re-run (D-144):
+  - HP0-2 (a) **PASS** under both replacement rules (164/188 = 87.2%; 162/188 = 86.2%), with no contradictory verdict changes;
+  - (b) **FAIL** on μ_r, μ_T and g; attached is now identifiable from push (guess lower CI ≥ 0.80);
+  - **HP0-2 overall FAIL** (final for E0b v2). μ_T and g become nuisance variables (`identifiability_matrix_v2.md` §4).
+  - F-29's first-run figures are superseded.
+- **F-34.** "Not identifiable" verdicts can be wrong when both the guess and the judges under-learn. K sphere strike F μ_r was ✗ at M = 6,000 but has a guess lower bound of 0.32 at M = 12,000, and the calibrated judges stay below it. So ✗ means "not shown at this sample size" (O-6).
+- **F-35.** At n_train = 10,000, ABC-reg passed its sentinels less often (11/20 against 15/20 in the same fits), and MDN's s_mid upper CI fell below the truth in 7 of 20 fits. The judges are unvalidated at this scale; the guess (a lower bound) is unaffected.
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.
 - Internal weight fraction set to 0.7 (not 0.5) so that the planned CoM range (≤ 40% of half-extent) is feasible for every shape.

@@ -46,22 +46,36 @@ Public repo: https://github.com/harshit4558/ground-truth-lab (main).
   - ABC is unreliable on categorical relation targets (P9).
 - Brainstorm: `brainstorms/round3-estimators/` v1–v3.
 
+- **D-140 (b) and (c) done: E0b v2.**
+  - **CoM fix:** body-frame features; `e0b.py`; `features(body_frame=True)`.
+  - **Re-simulation:** E0b-A v2 (36,000 objects) and E0b-R v2 (6,000 scenes), all 0 errors. Data in `reports/p0/_work/e0b_v2/`; sim freeze `e0b_v2_sim_freeze.txt`.
+  - **Pre-registration** `reports/p0/identifiability_matrix_v2.md` §1: reviewed at checkpoint 1 (review 5), frozen 18:33 (`e0b_v2_analysis_freeze.txt`).
+  - **Analysis:** `scripts/p0_e0b_v2_analyse.py`; results `identifiability_matrix_v2_results.{md,json,csv}`.
+  - **Results:** §2, reviewed at checkpoint 2 (§2.6: 2 blockers and 8 majors, all handled).
+- **HP0-2 FAIL** (F-29):
+  - (a) 75% definite against 80%. This is fragile: two fits with failed sentinels; with both passing it would be 81.9%.
+  - (b) μ_r, μ_T, g and attached not shown identifiable.
+  - 0 wrong definite verdicts on sentinels.
+- **Shown identifiable at expected noise:** mass, τ, pinned, μ_s (box and cylinder, with pairs), sphere eccentricity.
+- **Shown partly learnable:** CoM from lift (0.50–0.65), via the F-22 fix.
+- **Findings** F-29..F-32; deviation D-v2-1 (hash scope, immaterial).
+
+- **D-144 done: the single M = 12,000 re-run** (`identifiability_matrix_v2.md` §3 pre-registered, reviewed (review 6) and frozen; §4 results, reviewed (review 7)).
+  - Scripts: `p0_e0b_v2_extend.py` (data in `_work/e0b_v2_m12/`), `p0_e0b_v2_m12.py`.
+  - **HP0-2 (a) PASS under both rules** (87.2% / 86.2%); **(b) FAIL** on μ_r, μ_T and g; **overall FAIL** (final). Attached is now identifiable.
+  - Findings F-33 to F-35: a first-run ✗ was likely wrong (O-6), so ✗ means "not shown"; ABC sentinel pass rate dropped at the larger scale.
+- D-145 parked (realistic multi-part and mesh objects after Phase 0).
+
 ## Exact next step
-**D-140 (b): CoM summary fix** (record the initial yaw relative to the action in the E0b summaries, F-22), then re-simulate E0b-A (≈ 3 h).
+**Owner decides D-146:**
+1. whether μ_T and g stay nuisance variables or are re-measured with wider priors;
+2. accept reading ✗ as "not shown";
+3. go on to **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3).
 
-Then **(c): E0b v2 pre-registration**, with:
-- the hybrid rule;
-- L = 199;
-- a uniform s_null sentinel;
-- an E0b-scale known-answer sentinel with c ≈ 0.8 (or a stated handling of "partial" verdicts with guess lower CI ≥ 0.6);
-- a check that priors are independent;
-- no ABC reliance for categorical relation targets;
-- formula guessers on unmixed physical features (theory table, `18_…` §2);
-- a decision on the joint-guard loading check, which needs a pre-registered check or an owner-approved deviation.
+D-143 (orientation) is still open.
 
-Review it at checkpoint 1 before freezing.
-
-**Nothing since 31f4d98 is committed. Ask the owner before committing or pushing.**
+**Nothing since d903eca is committed. Ask the owner before committing or pushing.**
 
 ## Owner decisions pending
+- **D-143** orientation assumption; **D-146** after-E0b-v2 choices.
 - D-116 licence (the repo has none yet). D-136 thresholds (the PROP values in `18_…` §3.3 are still awaiting owner approval).

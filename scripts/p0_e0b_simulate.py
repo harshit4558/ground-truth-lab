@@ -3,6 +3,8 @@
 Usage (from the repo root):
     python scripts/p0_e0b_simulate.py pilot [workers]          # engineering pilot only (no estimators)
     python scripts/p0_e0b_simulate.py main [workers] [parts]   # parts: comma list of A-K,A-G,R (default all)
+    python scripts/p0_e0b_simulate.py v2 [workers] [parts]     # E0b v2 (D-140 b): body-frame summaries (F-22
+                                                               # fix), fresh seeds, own folder; default A-K,A-G
 
 Writes reports/p0/_work/e0b/<part>_<shape>.npz (summaries only, no raw simulator logs).
 """
@@ -25,14 +27,17 @@ N_PILOT = 40
 WORK = Path("reports/p0/_work/e0b")
 LEVELS = ("optimistic", "expected", "pessimistic")
 SEED_BASE = {"A-K": 10_000_000, "A-G": 20_000_000, "R": 30_000_000, "pilot": 90_000_000}
+WORK_V2 = Path("reports/p0/_work/e0b_v2")
+SEED_BASE_V2 = {"A-K": 110_000_000, "A-G": 120_000_000, "R": 130_000_000}
 
 
 def job(args):
-    part, shape, seed = args
+    part, shape, seed, body_frame = args
     try:
         if part == "R":
             return e0b.simulate_relation(seed, LEVELS)
-        return e0b.simulate_single(shape, "G" if part.endswith("G") else "K", seed, LEVELS, raw=part == "A-K")
+        cond = "G" if part.endswith("G") else "K"
+        return e0b.simulate_single(shape, cond, seed, LEVELS, raw=part == "A-K", body_frame=body_frame)
     except Exception as exc:  # recorded and counted, never silently dropped (pre-registration §1.7)
         return {"error": f"{type(exc).__name__}: {exc}", "seed": seed}
 
@@ -74,17 +79,20 @@ def pack(part, shape, results):
 def main():
     mode = sys.argv[1]
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 7
-    parts = sys.argv[3].split(",") if len(sys.argv) > 3 else ["A-K", "A-G", "R"]
+    v2 = mode == "v2"
+    parts = sys.argv[3].split(",") if len(sys.argv) > 3 else (["A-K", "A-G"] if v2 else ["A-K", "A-G", "R"])
     n = N_PILOT if mode == "pilot" else N_MAIN
-    WORK.mkdir(parents=True, exist_ok=True)
+    work = WORK_V2 if v2 else WORK
+    work.mkdir(parents=True, exist_ok=True)
     summary = {}
     with Pool(workers) as pool:
         for part, shape in strata(parts):
-            base = SEED_BASE["pilot" if mode == "pilot" else part] + 1_000_000 * (
+            seeds = SEED_BASE_V2 if v2 else SEED_BASE
+            base = seeds["pilot" if mode == "pilot" else part] + 1_000_000 * (
                 e0b.SHAPES.index(shape) if shape in e0b.SHAPES else 3
             )
             t0 = time.perf_counter()
-            results = pool.map(job, [(part, shape, base + i) for i in range(n)], chunksize=4)
+            results = pool.map(job, [(part, shape, base + i, v2) for i in range(n)], chunksize=4)
             wall = time.perf_counter() - t0
             out, errors, reasons = pack(part, shape, results)
             prims = e0b.REL_PRIMS if part == "R" else e0b.PRIMS
@@ -95,9 +103,9 @@ def main():
                                           "n_errors": len(errors), "abort_rate": abort, "abort_reasons": dict(reasons),
                                           "dims": dims, "all_finite": finite, "wall_s": wall}  # fmt: skip
             print(part, shape, json.dumps(summary[f"{part}/{shape}"]), flush=True)
-            if mode == "main":
-                np.savez_compressed(WORK / f"{part}_{shape}.npz", **out)
-    (WORK / f"{mode}_summary.json").write_text(json.dumps(summary, indent=1))
+            if mode in ("main", "v2"):
+                np.savez_compressed(work / f"{part}_{shape}.npz", **out)
+    (work / f"{mode}_summary.json").write_text(json.dumps(summary, indent=1))
 
 
 if __name__ == "__main__":

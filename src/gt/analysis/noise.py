@@ -125,6 +125,45 @@ def resample(t_s: np.ndarray, x: np.ndarray, hz: float) -> tuple[np.ndarray, np.
     return ticks, np.asarray(x)[idx]
 
 
+# ------------------------------------------------------------------ timing offsets (E0b-T, PROPOSED, not default)
+# Episode-constant delays of a sensor stream relative to the agent's own command clock, drawn U(0, max) once per
+# episode and unknown to the agent. Ranges are PROPOSED design values (ESTIMATE), not datasheet figures. They are
+# used only by the timing-sensitivity check (reports/p0/timing_check.md); the default noise model has no delays.
+TIMING: dict[str, dict[str, float]] = {
+    "T1": {"force_s": 0.010, "pose_s": 0.100},  # "expected" timing: wrist force ≤ 10 ms, vision ≤ 100 ms
+    "T2": {"force_s": 0.030, "pose_s": 0.250},  # stress: wrist force ≤ 30 ms, vision ≤ 250 ms
+}
+
+
+def delay_series(t_s: np.ndarray, x: np.ndarray, delay_s: float) -> np.ndarray:
+    """A stream delayed by ``delay_s``: the value reported at time t is the true value at t − delay_s.
+
+    Linear interpolation between samples; before the first sample the first value is held (the scene is at rest
+    before every interaction). ``x`` is (N, ...) sampled at times ``t_s`` (N,).
+    """
+    t_s = np.asarray(t_s, dtype=float)
+    x = np.asarray(x, dtype=float)
+    if delay_s == 0.0:
+        return x.copy()
+    flat = x.reshape(len(t_s), -1)
+    tq = t_s - delay_s
+    out = np.stack([np.interp(tq, t_s, flat[:, k]) for k in range(flat.shape[1])], axis=1)
+    return out.reshape(x.shape)
+
+
+def delay_quat(t_s: np.ndarray, q: np.ndarray, delay_s: float) -> np.ndarray:
+    """Delayed unit quaternions (w, x, y, z), shape (N, ..., 4): sign-continuous linear blend, renormalised."""
+    q = np.asarray(q, dtype=float).copy()
+    if delay_s == 0.0:
+        return q
+    for k in range(1, len(q)):  # make each sample's sign continuous with the previous one (q and −q are equal)
+        flip = np.sum(q[k] * q[k - 1], axis=-1, keepdims=True) < 0
+        q[k] = np.where(flip, -q[k], q[k])
+    out = delay_series(t_s, q, delay_s)
+    out /= np.linalg.norm(out, axis=-1, keepdims=True)
+    return out * np.where(out[..., :1] < 0, -1.0, 1.0)
+
+
 def _linked_groups(world: WorldSpec) -> list[list[str]]:
     parent = {o.name: o.name for o in world.objects}
 

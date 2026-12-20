@@ -112,3 +112,40 @@ def test_sentinel_known_contraction():
     c = widen(contraction(post, np.ones(1))[0])
     assert abs(c[0] - e0b.SENTINEL_C_TRUE) < 0.05
     assert verdict(c, True, None, 0, None) == "identifiable"
+
+
+def test_body_frame_lift_tilt_is_yaw_invariant():
+    """F-22 fix: the body-frame hold tilt reads the CoM offset the same way at every initial yaw (noise-free)."""
+    import dataclasses
+    import math
+
+    base = {v.name: 0.5 * (v.lo + v.hi) for v in e0b.variables("box", "K") if v.kind == "uniform"}
+    base["log_mu_s"] = math.log(0.5)
+    out = []
+    for yaw in (-2.0, 0.0, 1.3):
+        th = dict(base, c_x=0.0, c_y=0.4, c_z=0.0)
+        rng = np.random.default_rng(1)
+        w = e0b.single_object_world("box", th, rng, 1)
+        o = w.object("obj0")
+        w2 = dataclasses.replace(w, objects=(dataclasses.replace(o, yaw_rad=yaw, pos_m=(0.0, 0.0, o.pos_m[2])),))
+        pr = dict(e0b.PRIM_PARAMS["lift"], obj="obj0")
+        tr = e0b.rollout(w2, "lift", pr)
+        ob = e0b.observe(tr, "none", rng)
+        V, _ = e0b.features("lift", ob, e0b.phases(tr, "lift", pr), 0.0, half_h=o.size_m[2], body_frame=True)
+        out.append(V[-2:])
+        assert abs(math.atan2(V[-3], V[-4]) - yaw) < 1e-3  # (cos ψ, sin ψ) recovers the yaw
+    out = np.array(out)
+    assert np.all(np.abs(out[:, 0]) > 0.02) and np.ptp(out[:, 0]) < 1e-3 and np.all(np.abs(out[:, 1]) < 1e-3)
+
+
+def test_body_frame_off_reproduces_v1():
+    """The flag only appends features: the v1 summary is an exact sub-vector (same seed, same simulation)."""
+    a = e0b.simulate_single("box", "K", 123, ("expected",), raw=False)
+    b = e0b.simulate_single("box", "K", 123, ("expected",), raw=False, body_frame=True)
+    k = 3 + 1  # context: 3 box sizes + abort flag, at the end of each vector
+    for prim in e0b.PRIMS:
+        va, vb = a["prims"][prim]["levels"]["expected"]["V"], b["prims"][prim]["levels"]["expected"]["V"]
+        extra = len(vb) - len(va)
+        assert extra in (2, 4)
+        np.testing.assert_array_equal(va[:-k], vb[: len(va) - k])
+        np.testing.assert_array_equal(va[-k:], vb[-k:])

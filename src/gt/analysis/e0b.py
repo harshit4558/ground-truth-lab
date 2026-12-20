@@ -382,7 +382,10 @@ class _Pose:
         q = ob.quat10[pre, j]
         q = q * np.sign(q @ q[0])[:, None]
         q0 = q.mean(0)
-        self.R0inv = Rotation.from_quat(np.r_[q0[1:], q0[0]]).inv()
+        R0 = Rotation.from_quat(np.r_[q0[1:], q0[0]])
+        self.R0inv = R0.inv()
+        bx = R0.apply([1.0, 0.0, 0.0])  # body x-axis in the world: the initial yaw (F-22 fix, E0b v2)
+        self.yaw0 = math.atan2(bx[1], bx[0])
         qa = ob.quat10[:, j]
         rv = (Rotation.from_quat(np.c_[qa[:, 1:], qa[:, :1]]) * self.R0inv).as_rotvec()
         self.dp = (ob.pos10[:, j] - self.p0) @ self.R.T
@@ -433,12 +436,17 @@ def _probe_at(ob: Obs, t: float) -> np.ndarray:
 
 
 def features(primitive: str, ob: Obs, ph: dict[str, float], phi: float, n_obj: int = 1,
-             half_h: float = 0.0) -> tuple[list[float], list[float]]:  # fmt: skip
+             half_h: float = 0.0, body_frame: bool = False) -> tuple[list[float], list[float]]:  # fmt: skip
     """Primary hand-crafted summary: (vision features, force/probe features).
 
     Missing phases (an aborted interaction) fall back to the end of the record; the abort
     indicator is part of the context. All features use only noisy observations, the agent's own
     commands/events and observable geometry (``half_h``).
+
+    ``body_frame`` (E0b v2, F-22 fix): also report the object's initial yaw relative to the action, ψ, as
+    (cos ψ, sin ψ), plus body-frame versions of the CoM-sensitive responses: for push, the final yaw
+    response times (cos ψ, sin ψ); for lift and press, the hold tilt rotated into the body frame. Assumes
+    the object's full orientation is observable (as the pose-noise model already does). E0b v1 used False.
     """
     end = ph["end"]
     t_s = active_start(primitive, ph)
@@ -497,6 +505,15 @@ def features(primitive: str, ob: Obs, ph: dict[str, float], phi: float, n_obj: i
             nb += [e2[0], e2[1], e2[2], e2[5]]
     else:  # pragma: no cover
         raise ValueError(primitive)
+    if body_frame:
+        psi = p.yaw0 - phi
+        c, s = math.cos(psi), math.sin(psi)
+        V += [c, s]
+        if primitive in ("push", "nudge_pair"):
+            V += [fin[5] * c, fin[5] * s]
+        elif primitive in ("lift", "press"):
+            rx, ry = hm[3], hm[4]  # action-frame tilt during the hold
+            V += [c * rx + s * ry, -s * rx + c * ry]  # rotated into the body frame
     return V + nb, F
 
 
@@ -524,7 +541,7 @@ def raw_trajectory(primitive: str, ob: Obs, ph: dict[str, float], phi: float) ->
 
 # --------------------------------------------------------------------- per-sample simulation
 def simulate_single(shape: str, cond: str, seed: int, levels=("optimistic", "expected", "pessimistic"),
-                    raw: bool = True) -> dict:  # fmt: skip
+                    raw: bool = True, body_frame: bool = False) -> dict:  # fmt: skip
     """One E0b-A sample: θ, then every primitive on a fresh simulator, summarised at every level."""
     rng = np.random.default_rng(seed)
     theta = sample_theta(shape, cond, rng)
@@ -542,7 +559,7 @@ def simulate_single(shape: str, cond: str, seed: int, levels=("optimistic", "exp
         rec = {"aborted": tr.aborted, "reason": tr.reason, "levels": {}}
         for lev in levels:
             ob = observe(tr, lev, rng)
-            V, F = features(prim, ob, ph, 0.0, half_h=half_h)
+            V, F = features(prim, ob, ph, 0.0, half_h=half_h, body_frame=body_frame)
             c = ctx + [float(tr.aborted)]
             rec["levels"][lev] = {"V": np.array(V + c), "F": np.array(V + F + c)}
             if raw and lev == "expected":
