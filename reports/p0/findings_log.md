@@ -88,6 +88,16 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
   - F-29's first-run figures are superseded.
 - **F-34.** "Not identifiable" verdicts can be wrong when both the guess and the judges under-learn. K sphere strike F μ_r was ✗ at M = 6,000 but has a guess lower bound of 0.32 at M = 12,000, and the calibrated judges stay below it. So ✗ means "not shown at this sample size" (O-6).
 - **F-35.** At n_train = 10,000, ABC-reg passed its sentinels less often (11/20 against 15/20 in the same fits), and MDN's s_mid upper CI fell below the truth in 7 of 20 fits. The judges are unvalidated at this scale; the guess (a lower bound) is unaffected.
+## Sensor-timing check E0b-T (verified 2026-12-21; `timing_check.md` §2; drives D-148)
+- **F-36.** Realistic sensor timing (T1: force U(0,10 ms), pose U(0,100 ms)) is **SENSITIVE** under the pre-registered rule: E(T1) = 2 against E(T0n) = 0, with 113 tested cells and coverage 15/16 certificates.
+  - The firm event is sphere push V c_ecc. Its certificate is lost (0.78 → 0.72 paired), and no judge confirms an information loss.
+  - sphere drop V τ is borderline.
+  - Mass (push, strike, lift), press τ and the joint cells are unaffected (|Δ| ≤ 0.012). Judge-confirmed information loss appears only under T2.
+- **F-37.** Verdict churn near the thresholds is 2–5× higher than predicted. New noise alone moves 6–9% of definite cells to inconclusive; new objects move 15% (T0 vs the atlas). No cell crossed between identifiable and not identifiable. Benchmark labels need a margin or replication rule.
+- **F-38.** **Sentinel blind spot.** The guessing test fails its own sentinels in box drop fits: s_pos falls to 0.24–0.69 against a truth of 0.92, and s_null reaches −2.6. This worsens with timing. The fit gate checks only the judges, so it cannot see it. The error is conservative (it can only understate c), but box-drop guess results are unreliable. This is related to F-32 (cylinder drop).
+- **F-39.** Under T1, drop-τ guesses rise for box and cylinder (+0.08 to +0.16) and fall for sphere. Under T2 they collapse. Two possible causes: (1) fixed-time summaries of delayed pose sample a different part of the bounce, which is physically possible; (2) the guess switching predictor between conditions. Unresolved; a targeted check is proposed.
+- **F-40.** An estimator trained without timing loses much more on delayed data than one trained with it. Sphere c_ecc −0.17 vs −0.05 at T1; at T2 the gap extends to transient-based mass and μ_s. Timing must be in the training noise model.
+
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.
 - Internal weight fraction set to 0.7 (not 0.5) so that the planned CoM range (≤ 40% of half-extent) is feasible for every shape.

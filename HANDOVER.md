@@ -1,4 +1,4 @@
-# Handover (updated 2026-12-20)
+# Handover (updated 2026-12-21)
 
 Public repo: https://github.com/harshit4558/ground-truth-lab (main).
 
@@ -66,16 +66,22 @@ Public repo: https://github.com/harshit4558/ground-truth-lab (main).
   - Findings F-33 to F-35: a first-run ✗ was likely wrong (O-6), so ✗ means "not shown"; ABC sentinel pass rate dropped at the larger scale.
 - D-145 parked (realistic multi-part and mesh objects after Phase 0).
 
+## Done 2026-12-21
+- **Committed and pushed** 6274458 (everything up to the E0b-T freeze). Owner **approved D-143, D-146 and D-147** (D-147 in the revised form, `brainstorms/strategy-after-e0b/strategy-after-e0b-v2.md` §4: Paper A = certified benchmark + atlas, Paper B = world model).
+- **E0b-T sensor-timing check** (`reports/p0/timing_check.md`):
+  - §1 pre-registered, reviewed twice (reviews 8, 9) and frozen in two stages: code + §1 at 00:51, data at 03:26.
+  - Simulation: 36,000 objects × 4 conditions, 0 errors (`scripts/p0_e0b_timing_simulate.py`, data in `_work/e0b_timing/`). Analysis: `scripts/p0_e0b_timing_analyse.py` → `timing_check_results.{md,json}`.
+  - §2 results, reviewed (review 10: 4 major + 9 minor, all handled). **T1: SENSITIVE.** The firm event is sphere push V c_ecc; sphere drop V τ is borderline. Mass, press τ and the joint cells are unaffected.
+  - Findings F-36..F-40: churn near thresholds 2–5× higher than predicted; a guess-level sentinel blind spot in box drop fits; drop-τ moves oddly under timing; timing must be in the training noise model.
+- **D-148 approved** (owner, 2026-12-21): consequences of E0b-T.
+
 ## Exact next step
-**Owner decides D-146:**
-1. whether μ_T and g stay nuisance variables or are re-measured with wider priors;
-2. accept reading ✗ as "not shown";
-3. go on to **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3).
+**D-148 approved.** In order:
+1. Fix the guess sentinel blind spot (F-38): gate on the guess's sentinels, or robust scaling. Code change → `/code-review`.
+2. Run the small pre-registered drop-τ timing check (F-39), on existing data.
+3. Start **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3) with T1 timing in the noise model and a margin/replication rule for labels.
 
-D-143 (orientation) is still open.
-
-**Nothing since d903eca is committed. Ask the owner before committing or pushing.**
+E0b-T results committed and pushed (owner, 2026-12-21). Ask the owner before the next commit or push.
 
 ## Owner decisions pending
-- **D-143** orientation assumption; **D-146** after-E0b-v2 choices.
 - D-116 licence (the repo has none yet). D-136 thresholds (the PROP values in `18_…` §3.3 are still awaiting owner approval).
