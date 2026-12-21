@@ -98,6 +98,27 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
 - **F-39.** Under T1, drop-τ guesses rise for box and cylinder (+0.08 to +0.16) and fall for sphere. Under T2 they collapse. Two possible causes: (1) fixed-time summaries of delayed pose sample a different part of the bounce, which is physically possible; (2) the guess switching predictor between conditions. Unresolved; a targeted check is proposed.
 - **F-40.** An estimator trained without timing loses much more on delayed data than one trained with it. Sphere c_ecc −0.17 vs −0.05 at T1; at T2 the gap extends to transient-based mass and μ_s. Timing must be in the training noise model.
 
+## Robust guessing test E0b-G (verified 2026-12-21; `guess_robustness.md` §2; drives D-149)
+- **F-41.** The guess's catastrophic sentinel failures (F-38) come from a few test rows far outside the training range. Box-drop features have kurtosis up to about 2,500, and ridge2 extrapolates on those rows. Clamping inputs and clipping outputs to the training range (`robust=True`):
+  - removes them: worst sentinel error 2.56 → 0.12;
+  - keeps the lower bound: H1 37/37 plus a heavy-tailed known answer;
+  - harms no real variable: max |Δ| 0.019, 0 of 351 certificates lost, 0 E0b-T verdict changes.
+
+  It still **FAILED** its pre-registered validation on G3b: one near-miss fit's null sentinel worsened −0.096 → −0.124. Under the pre-registration it is not adopted.
+- **F-42.** A residual null-sentinel bias of about −0.09 to −0.10 exists in several box force fits under both settings, including box lift F, which has no drop features. Cause unknown. A guess-sentinel gate at ±0.10 would demote 78 definite E0b-T verdicts with the default guess (17 fits, including 20 identifiable), or 5 with the robust guess (3 fits). The band was set post hoc.
+  - **F-42 revised (E0b-G2, `guess_robustness_g2.md` §2.4):** mostly a gate artefact. The fixed sentinel draws were compared with the population value, but the achievable c on 2,000 test rows varies (s_null SD ≈ 0.03; −0.092 to +0.072 on the old draws). Against the sample-ideal c, non-catastrophic fits average −0.015 in both settings. The default still has real box-drop failures.
+- **F-43.** On fresh sentinel draws, `robust=True` passes the sample-ideal gate in 240 of 240 fits. The default fails 13 fits in 5 box-drop configurations, 12 of them catastrophic (down to −1.79). The gate is not validated as a signal for real variables or at E0c sizes.
+- **F-44.** JOINT certificates through ζ (P cylinder drop+press F) straddle the D-142 loading cut-off of 0.3: mlp gives 0.295–0.305, ridge2 0.310–0.313. Post hoc, a sentinel redraw alone flips 2 frozen joint-only E0b-T verdicts under the default guess. Robust flipped 1 more, which failed E0b-G2 K3 (DO NOT ADOPT). 14 other E0b-T ζ pairs lie within 0.02 of the cut-off, untested.
+- **F-45.** The D-151 rule (conditional guess) passes every known-answer criterion of E0b-J (`joint_rule.md` §2), with 0 wrong definite verdicts against its owner-chosen definition.
+  - Definition-free evidence: B1 knife-edge power 10/10 (loading rule 7/10); conditional-guess validity 14/14.
+  - Cost: "not identifiable" is unreachable when a cluster certifies (P11 log b 4/10 → 0/10).
+- **F-46.** Re-scored with D-151, the frozen E0b v2, M12 and E0b-T studies change in 6 of 4,433 cells.
+  - log g becomes joint-only with mass in the two M12 A G lift fits (consistent with m·g).
+  - Two E0b v2 cylinder press ζ cells drop to inconclusive (conditional lower CI 0.74, near the bar).
+  - Frozen outcomes, including HP0-2 FAIL and g's nuisance status, are unchanged.
+- **F-47.** With D-151 certificates, `robust=True` passes the E0b-G2 design on fresh draws: gate 240/240; 0 of 343 certificates lost between the settings. The E0b-G2 failure cell is certified in all 4 conditions (conditional lower CI ≥ 0.96).
+- **F-48 (post hoc).** 13 of 1,920 certificates flip between the original and fresh sentinel draws (default guess): 9 JOINT via the cluster gate (|residual corr| > 0.8) and 4 IDENT at the 0.75 bar. The cluster gate is now the main JOINT knife-edge.
+
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.
 - Internal weight fraction set to 0.7 (not 0.5) so that the planned CoM range (≤ 40% of half-extent) is feasible for every shape.

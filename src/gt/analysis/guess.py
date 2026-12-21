@@ -17,6 +17,11 @@ held-out estimate keeps its lower-bound property; sampling error is a bootstrap 
 Predictors: ``ridge2`` (ridge on [1, y, y² − 1]), ``mlp`` (2×64 tanh network, squared loss / softmax), and
 optional **formula guessers**: physics formulas f(y) with no fitted parameters (e.g. log m = log(F / g)),
 clipped to the prior support. Formula results are also reported on their own, for explainability.
+
+``robust=True`` (D-148, F-38) guards the fitted predictors against heavy-tailed summaries: standardised inputs
+are clamped to the per-column range seen in training, and continuous predictions are clipped to the training
+targets' range. Both are fixed functions of the training data, so the lower-bound property is unchanged. The
+default (False) reproduces the frozen E0b v2 / E0b-T results exactly.
 """
 
 from __future__ import annotations
@@ -34,32 +39,48 @@ def _std(Y):
     return Y.mean(0), Y.std(0) + 1e-12
 
 
-class _Ridge2:
-    def __init__(self, lam=1e-3):
-        self.lam = lam
+class _Robust:
+    """Input clamping and output clipping fitted on the training rows (``robust=True``; F-38)."""
+
+    def _fit_bounds(self, Z, T, categorical=False):
+        self.zl, self.zh = (Z.min(0), Z.max(0)) if self.robust else (None, None)
+        self.tl, self.th = (T.min(0), T.max(0)) if self.robust and not categorical else (None, None)
+
+    def _clamp(self, Z):
+        return Z if self.zl is None else np.clip(Z, self.zl, self.zh)
+
+    def _clip_out(self, P):
+        return P if self.tl is None else np.clip(P, self.tl, self.th)
+
+
+class _Ridge2(_Robust):
+    def __init__(self, lam=1e-3, robust=False):
+        self.lam, self.robust, self.zl = lam, robust, None
 
     def _f(self, Y):
-        Z = (Y - self.m) / self.s
+        Z = self._clamp((Y - self.m) / self.s)
         return np.hstack([np.ones((len(Y), 1)), Z, Z**2 - 1])
 
     def fit(self, Y, T):
         self.m, self.s = _std(Y)
+        self._fit_bounds((Y - self.m) / self.s, T)
         F = self._f(Y)
         A = F.T @ F + self.lam * len(F) * np.diag(np.r_[0.0, np.ones(F.shape[1] - 1)])
         self.B = np.linalg.solve(A, F.T @ T)
         return self
 
     def predict(self, Y):
-        return self._f(Y) @ self.B
+        return self._clip_out(self._f(Y) @ self.B)
 
 
-class _MLPReg:
+class _MLPReg(_Robust):
     """2×64 tanh MLP, squared loss (continuous) or softmax cross-entropy (categorical: T is one-hot)."""
 
-    def __init__(self, seed=0, categorical=False, lr=2e-3, max_epochs=400, patience=25, batch=256):
+    def __init__(self, seed=0, categorical=False, lr=2e-3, max_epochs=400, patience=25, batch=256, robust=False):
         self.seed, self.cat, self.lr, self.max_epochs, self.patience, self.batch = (
             seed, categorical, lr, max_epochs, patience, batch,
         )  # fmt: skip
+        self.robust, self.zl = robust, None
 
     def _out(self, X):
         o = self.net.forward(X)
@@ -69,6 +90,7 @@ class _MLPReg:
         rng = np.random.default_rng(self.seed)
         self.ym, self.ys = _std(Y)
         X = (Y - self.ym) / self.ys
+        self._fit_bounds(X, T, categorical=self.cat)
         if self.cat:
             Tn = T
         else:
@@ -98,8 +120,8 @@ class _MLPReg:
         return self
 
     def predict(self, Y):
-        out = self._out((Y - self.ym) / self.ys)
-        return out if self.cat else out * self.ts + self.tm
+        out = self._out(self._clamp((Y - self.ym) / self.ys))
+        return out if self.cat else self._clip_out(out * self.ts + self.tm)
 
 
 # ---------------------------------------------------------------- the test
@@ -118,19 +140,20 @@ class GuessTest:
 
     ``formulas``: {coordinate index: f(Y) -> θ_j guess}, used as extra candidates and reported on their own.
     ``lo``/``hi``: prior support per coordinate (±inf for Gaussian priors); every guess is clipped to it.
+    ``robust``: clamp inputs / clip outputs of the fitted predictors to their training ranges (module docstring).
     """
 
     VAL_FRAC = 0.1
     CORR_THR = 0.8
 
     def __init__(self, prior_var=None, lo=None, hi=None, formulas=None, categorical=False, prior_p=None, seed=0,
-                 predictors=("ridge2", "mlp")):  # fmt: skip
+                 predictors=("ridge2", "mlp"), robust=False):  # fmt: skip
         self.pv = None if prior_var is None else np.atleast_1d(np.asarray(prior_var, float))
         self.prior_p = None if prior_p is None else np.asarray(prior_p, float)
         self.lo = None if lo is None else np.asarray(lo, float)
         self.hi = None if hi is None else np.asarray(hi, float)
         self.formulas = formulas or {}
-        self.cat, self.seed, self.names = categorical, seed, predictors
+        self.cat, self.seed, self.names, self.robust = categorical, seed, predictors, robust
         self.C = None if prior_p is None else len(self.prior_p)
 
     def _clip(self, P):
@@ -144,7 +167,9 @@ class GuessTest:
         )
 
     def _make(self, name):
-        return _Ridge2() if name == "ridge2" else _MLPReg(seed=self.seed, categorical=self.cat)
+        if name == "ridge2":
+            return _Ridge2(robust=self.robust)
+        return _MLPReg(seed=self.seed, categorical=self.cat, robust=self.robust)
 
     def fit(self, Y, T):
         T = np.eye(self.C)[T.astype(int)] if self.cat else T.reshape(len(T), -1)
@@ -269,3 +294,23 @@ def hybrid_verdict(g, pair, judges, hi_thr=0.75, lo_thr=0.25) -> tuple[str, str]
     if g[1] > lo_thr and u < hi_thr:
         return PARTIAL, ""
     return INCONCL, "straddle"
+
+
+# ---------------------------------------------------------------- guess-level sentinel gate (D-148, F-38)
+GUESS_SENTINEL_TOL = 0.05  # |guess − truth| for the observed sentinels
+GUESS_NULL_BAND = 0.10  # |guess| for the unobserved (c = 0) sentinels
+
+
+def guess_sentinels_ok(g_est: dict[str, float], truth: dict[str, float]) -> bool:
+    """The guess's point estimates on the sentinels: observed ones (truth > 0) within ±0.05 of the truth,
+    unobserved ones (truth = 0) within ±0.10 of 0.
+
+    A guess far *below* a known truth means its predictors have broken down (F-38: test rows outside the
+    training range). The bound is still valid then, but uninformative, so the fit's guess-based verdicts
+    should not be read. The judge-based gate (``fit_sentinel_ok``) cannot see this.
+    """
+    for name, c in truth.items():
+        tol = GUESS_NULL_BAND if c == 0 else GUESS_SENTINEL_TOL
+        if abs(g_est[name] - c) > tol:
+            return False
+    return True

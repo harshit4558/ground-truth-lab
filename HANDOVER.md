@@ -75,13 +75,33 @@ Public repo: https://github.com/harshit4558/ground-truth-lab (main).
   - Findings F-36..F-40: churn near thresholds 2–5× higher than predicted; a guess-level sentinel blind spot in box drop fits; drop-τ moves oddly under timing; timing must be in the training noise model.
 - **D-148 approved** (owner, 2026-12-21): consequences of E0b-T.
 
-## Exact next step
-**D-148 approved.** In order:
-1. Fix the guess sentinel blind spot (F-38): gate on the guess's sentinels, or robust scaling. Code change → `/code-review`.
-2. Run the small pre-registered drop-τ timing check (F-39), on existing data.
-3. Start **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3) with T1 timing in the noise model and a margin/replication rule for labels.
+- **D-148 step 1, E0b-G, robust guessing test** (`reports/p0/guess_robustness.md`):
+  - Diagnosed F-38: a few test rows far outside the training range make ridge2 extrapolate.
+  - `GuessTest(robust=True)` and `guess_sentinels_ok` added to `src/gt/analysis/guess.py`. The default is bit-identical to 1fbbf4f (tested against `tests/analysis/_guess_1fbbf4f.py`).
+  - Pre-registered; reviewed twice (reviews 11, 12); frozen 04:37; run (`scripts/p0_guess_robust.py`); `/code-review` (1 finding, logged as deviation §1.10); results reviewed (review 13).
+  - **FAIL on G3b** (one near-miss fit worsened); everything else passes. 0 E0b-T verdict changes. F-41, F-42.
+  - **The frozen E0b v2 / E0b-T `check_freeze()` now fail at HEAD**, because guess.py changed; re-run them at commit 1fbbf4f.
+- **D-149 approved: option E** (investigate the residual null bias, then a new pre-registered round).
+- **E0b-G2** (`reports/p0/guess_robustness_g2.md`):
+  - F-42 was mostly a gate artefact. New `src/gt/analysis/sentinels.py` (sample-ideal c + gate v2, tested); development in `scripts/p0_guess_robust_g2_dev.py`.
+  - Pre-registered; reviewed twice (14, 15); `/code-review` (1 finding, fixed before the freeze); frozen 05:37; run (`scripts/p0_guess_robust_g2.py`, fresh "g2|" sentinels + integrity run); results reviewed (16).
+  - **DO NOT ADOPT**: integrity, K1 and K2 pass (robust 240/240 through the gate); **K3 fails** on 1 knife-edge ζ certificate (loading 0.313 → 0.298 vs the 0.3 cut-off). F-42 revised, F-43, F-44.
+  - **D-150 APPROVED: option B** (fix the loading knife-edge, revalidate D-142, re-test robust).
+- **D-151 approved** (conditional-guess joint rule). **E0b-J** (`reports/p0/joint_rule.md`):
+  - New code: `src/gt/analysis/joint.py` and `validation_joint.py` (P10 joint regimes, P11 narrow partner, exact conditional truths), with tests in `tests/analysis/test_joint.py`. Script: `scripts/p0_joint_rule.py`.
+  - Process: pre-registered; reviews 17 (1 blocker: dev data was M12, not v2, through an import side effect; E0b-G2 erratum added) and 18; `/code-review` (2 findings fixed); frozen 08:48; run (20 min); results review 19.
+  - **Outcome: rule ADOPT; robust ADOPT.** 0 wrong verdicts; robust gate 240/240; 0 certificates lost.
+  - Part E: 6 of 4,433 frozen cells change (g joint with m at M12; two v2 ζ cells near the bar).
+  - F-45..F-48. F-48 (post hoc): the cluster gate is now the main JOINT knife-edge under sentinel redraws.
+  - **D-152 APPROVED** (2026-12-21, as recommended): D-151 rule and robust + gate v2 from E0c; fix the cluster gate first in E0c; keep g excluded (nuisance); keep the ridge2 clip.
 
-E0b-T results committed and pushed (owner, 2026-12-21). Ask the owner before the next commit or push.
+## Exact next step
+**Next (D-152 approved):** (1) write the Part E addendum to the E0b v2, M12 and E0b-T reports; (2) E0c step 1: pre-register and review a cluster-gate fix (conditional guess for every partner above a lower |residual corr| screen, e.g. 0.5; store residual correlations; re-test redraw stability against F-48). Then:
+1. Run the small pre-registered drop-τ timing check (F-39), on existing data (D-148 step 2).
+2. Make T1 timing the default noise model and add a label margin/replication rule (D-148 step 3).
+3. Start **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3).
+
+E0b-G, E0b-G2 and E0b-J work (code, tests, reports, F-41..F-48, D-149..D-152) is **not committed**. Ask the owner before committing or pushing.
 
 ## Owner decisions pending
 - D-116 licence (the repo has none yet). D-136 thresholds (the PROP values in `18_…` §3.3 are still awaiting owner approval).

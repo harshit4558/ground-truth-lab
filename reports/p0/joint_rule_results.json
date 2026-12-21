@@ -1,0 +1,4910 @@
+{
+ "meta": {
+  "date": "2026-12-21 09:08",
+  "wall_s": 1216.1690035830252,
+  "study": true,
+  "prereg_sha": "f08128ff9fc2b8fe461a1d275fd989d17caa876fe1f45deb847af2d6bf88b4c3",
+  "script_sha": "75db77fe1bc686e84293eb21cc12bbc30cdd66e0145d6faa2efe464598f7d941",
+  "overall": "rule ADOPT; robust ADOPT",
+  "rule": "ADOPT",
+  "robust": "ADOPT"
+ },
+ "K": {
+  "integrity_mismatch": [],
+  "validity": [
+   {
+    "problem": "P2",
+    "var": "log m",
+    "cond_true": 0.9967565634052921,
+    "mean": 0.9966417176251197,
+    "sd": 0.00016435648492342398,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P2",
+    "var": "log \u03bc",
+    "cond_true": 0.9967565634052921,
+    "mean": 0.996668039524744,
+    "sd": 0.0001719915968495728,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P7",
+    "var": "log a (wide)",
+    "cond_true": 0.99456827706479,
+    "mean": 0.9943698071119966,
+    "sd": 0.0002864770885420771,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P7",
+    "var": "log b (narrow)",
+    "cond_true": 0.7692274692708831,
+    "mean": 0.7536525048755772,
+    "sd": 0.014710451613064335,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B1 knife-edge: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.8996216059203448,
+    "sd": 0.006036552161137823,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B1 knife-edge: b",
+    "cond_true": 0.9891304347826086,
+    "mean": 0.9891556502025498,
+    "sd": 0.0007326847993246136,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B2 low loading: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.8962604900097038,
+    "sd": 0.003995609806469201,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B2 low loading: b",
+    "cond_true": 0.9974489795918368,
+    "mean": 0.9974454728543078,
+    "sd": 0.00011048458572603326,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B3 cond 0.70: a",
+    "cond_true": 0.7000000000000001,
+    "mean": 0.6934592995918507,
+    "sd": 0.018200297322062898,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B3 cond 0.70: b",
+    "cond_true": 0.95,
+    "mean": 0.9486390389076979,
+    "sd": 0.00226133239494017,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B4 corr 0.80: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.9002155212534471,
+    "sd": 0.004519697399802884,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B4 corr 0.80: b",
+    "cond_true": 0.7111111111111111,
+    "mean": 0.7072829076840794,
+    "sd": 0.014553060715931663,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P11",
+    "var": "log a (wide)",
+    "cond_true": 0.9922251978313309,
+    "mean": 0.9921170423264243,
+    "sd": 0.0003889470338980742,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P11",
+    "var": "log b (narrow)",
+    "cond_true": 0.6959145967927632,
+    "mean": 0.6844906572135697,
+    "sd": 0.012484630019390845,
+    "lo_le_true": 10,
+    "J1": true
+   }
+  ],
+  "hybrid": [
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b81 strong",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b82 weak",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b83 absent",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P2",
+    "var": "log m",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "joint only": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P2",
+    "var": "log \u03bc",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "joint only": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P3a",
+    "var": "z",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P3b",
+    "var": "z",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P4",
+    "var": "\u03bc",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u strong",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u partial",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u nonlinear",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null0",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null1",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null2",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null3",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null4",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "g observed",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "g null",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null5",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null6",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P6",
+    "var": "log m strong",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P6",
+    "var": "log m weak",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P7",
+    "var": "log a (wide)",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P7",
+    "var": "log b (narrow)",
+    "definite": 2,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "joint only",
+    "verdicts": {
+     "inconclusive": 8,
+     "joint only": 2
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "inconclusive": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log m",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log \u03bc_s",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log \u03bc_T (narrow)",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "p (masked by abort)",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "r (stress, c\u22480.67)",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": true,
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null0",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null1",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null2",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null3",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null4",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null5",
+    "definite": 8,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 8,
+     "inconclusive": 2
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 8,
+     "inconclusive": 2
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "g null",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "not identifiable": 10
+    }
+   },
+   {
+    "label": "round3",
+    "problem": "P9",
+    "var": "z (target)",
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "partial",
+    "verdicts": {
+     "partial": 9,
+     "inconclusive": 1
+    },
+    "cluster_formed": 0,
+    "verdicts_old_rule": {
+     "partial": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B1 knife-edge: a",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "joint only": 7,
+     "inconclusive": 3
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B1 knife-edge: b",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B2 low loading: a",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "inconclusive": 10
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B2 low loading: b",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 10,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B3 cond 0.70: a",
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "cluster_formed": 9,
+    "verdicts_old_rule": {
+     "joint only": 9,
+     "inconclusive": 1
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B3 cond 0.70: b",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 9,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B4 corr 0.80: a",
+    "definite": 6,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "joint only/partial",
+    "verdicts": {
+     "joint only": 6,
+     "inconclusive": 4
+    },
+    "cluster_formed": 6,
+    "verdicts_old_rule": {
+     "joint only": 6,
+     "inconclusive": 4
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B4 corr 0.80: b",
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "cluster_formed": 6,
+    "verdicts_old_rule": {
+     "joint only": 6,
+     "inconclusive": 4
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P11",
+    "var": "log a (wide)",
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": false,
+    "stress": false,
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "cluster_formed": 9,
+    "verdicts_old_rule": {
+     "identifiable": 10
+    }
+   },
+   {
+    "label": "joint",
+    "problem": "P11",
+    "var": "log b (narrow)",
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "null": true,
+    "stress": false,
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "cluster_formed": 9,
+    "verdicts_old_rule": {
+     "inconclusive": 6,
+     "not identifiable": 4
+    }
+   }
+  ],
+  "summary_round3": {
+   "all": {
+    "n": 370,
+    "definite": 353,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.008063884741748342
+   },
+   "non-null": {
+    "n": 190,
+    "definite": 189,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.01564336334230715
+   },
+   "non-null excl. stress": {
+    "n": 180,
+    "definite": 179,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.016505228195662733
+   },
+   "C1_pass": true,
+   "replicates_with_wrong": 0,
+   "null": {
+    "n": 180,
+    "definite": 164
+   },
+   "below_floor": [],
+   "C2a": true,
+   "C2b": true,
+   "C2c": true,
+   "C2_pass": true
+  },
+  "power": {
+   "P2 log m": 10,
+   "P2 log \u03bc": 10,
+   "P10 B1 a": 10,
+   "P10 B2 a": 10,
+   "P10 B1 b": 10,
+   "P10 B2 b": 10,
+   "P10 B3 b": 10,
+   "P11 log a": 10
+  },
+  "J1": true,
+  "J2": true,
+  "J2_wrong": 0,
+  "J3": true,
+  "J4": true,
+  "rule_ok": true
+ },
+ "E": {
+  "integrity_mismatch": [],
+  "changes": {
+   "v2": [
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "joint only",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.2999719348400264,
+      0.25487178483559414,
+      0.34773606493028325
+     ],
+     "pair": [
+      0.957007461860205,
+      0.9517461301019619,
+      0.9615828877766732
+     ],
+     "w": [
+      0.35011904618699297,
+      0.9367052116312317
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "joint only",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.2579899330271047,
+      0.21238601322731987,
+      0.3042630679197375
+     ],
+     "pair": [
+      0.9612883099807182,
+      0.9574670907150439,
+      0.9645932619399764
+     ],
+     "w": [
+      0.33671057108907426,
+      0.9416081941640426
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|strike+lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.17299364195689415,
+      0.11779192978436534,
+      0.22626982703995682
+     ],
+     "pair": [
+      0.9933597481246108,
+      0.9925907832226729,
+      0.9940090181894121
+     ],
+     "w": [
+      0.11749001663305578,
+      0.9930740636989591
+     ]
+    }
+   ],
+   "m12": [
+    {
+     "study_cond": "",
+     "key": "A|G|box|lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.2299265594585318,
+      0.1926404030598203,
+      0.26587877402852184
+     ],
+     "pair": [
+      0.9939676399343709,
+      0.9934868390067415,
+      0.9944406156084111
+     ],
+     "w": [
+      0.11889649825318102,
+      0.9929066535697763
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.22739074924858238,
+      0.1882114970083818,
+      0.2675072374863445
+     ],
+     "pair": [
+      0.9942613223762978,
+      0.9937996495319799,
+      0.994655841810076
+     ],
+     "w": [
+      0.11993377354460184,
+      0.9927818944578675
+     ]
+    }
+   ],
+   "T": [
+    {
+     "study_cond": "T0",
+     "key": "P|K|cylinder|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.31245654727981764,
+      0.273614749317377,
+      0.3487168050408435
+     ],
+     "pair": [
+      0.972356628702571,
+      0.9674257583228068,
+      0.975917847153665
+     ],
+     "w": [
+      0.29499026410268253,
+      0.955500258547652
+     ]
+    }
+   ]
+  },
+  "n_cells": {
+   "v2": 2340,
+   "m12": 173,
+   "T": 1920
+  },
+  "cond_values": [
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.861358802614153,
+     0.8507039523002284,
+     0.8719209805031909
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.9039690518250718,
+     0.8955043284951903,
+     0.9121099541368275
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8641588794576007,
+     0.8507264623646371,
+     0.876419899310355
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.977002537821559,
+     0.9723859435871604,
+     0.9809664197903448
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.8831739263776172,
+     0.8718510129821896,
+     0.8936982942646567
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9030038300435759,
+     0.8943162632067243,
+     0.9113083167978563
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9723122309660878,
+     0.965771430996638,
+     0.9777155989049656
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9677480218982577,
+     0.9605001974843099,
+     0.9730469607223949
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8767825703502635,
+     0.8659477793278325,
+     0.8875479064486134
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9526350499109016,
+     0.9466132633002926,
+     0.95817296805356
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9703307855206782,
+     0.9609960216556406,
+     0.9776466091274534
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9688202328621324,
+     0.9610048497955328,
+     0.9749625337977786
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9014333275392004,
+     0.8888420018115062,
+     0.911659429362556
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.938292297397386,
+     0.9300005870067273,
+     0.9452172650832771
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.867873927577634,
+     0.8573328189832129,
+     0.8779719344788066
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.903204397134728,
+     0.895200313031764,
+     0.9108027127354942
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8508734989782094,
+     0.833513742772278,
+     0.8656093928274228
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9703955573170582,
+     0.9632351994958952,
+     0.9758808638412134
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.8831941304276631,
+     0.8687809617740736,
+     0.8959853710387521
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9014097664677796,
+     0.8927746306014954,
+     0.908592552951885
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9103145821084965,
+     0.9014030218194207,
+     0.9190293436173027
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9762949365199144,
+     0.970152609179686,
+     0.9810358332328201
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9706416255899225,
+     0.9650110544435351,
+     0.9747170535587919
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8801353406194532,
+     0.870184821418153,
+     0.890108934195372
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9509845079889753,
+     0.9440473050283198,
+     0.9580752188492984
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9673115656844523,
+     0.9573791587292332,
+     0.9747015987075859
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9684821025109709,
+     0.9623899952220696,
+     0.9733516107498524
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9066136714652906,
+     0.8951087118817548,
+     0.9155891384493196
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T0n",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9385538855853086,
+     0.9294998906030948,
+     0.9463404729986992
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8577890675971872,
+     0.8465551928257494,
+     0.8681928789770433
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.9035638400451181,
+     0.8950936853327894,
+     0.9114598617739927
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8399633215279814,
+     0.8272353477340363,
+     0.8520540314032045
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9779815763354972,
+     0.9731200646317785,
+     0.9816157711435906
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9637793091114264,
+     0.9582022383904516,
+     0.9679880391814814
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.8847879542637557,
+     0.8725592670985668,
+     0.8966297571909508
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8937896461878138,
+     0.8844423032715613,
+     0.901685580176885
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9678776453832827,
+     0.9620224192458234,
+     0.9726886212259189
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9628770321648218,
+     0.9576433577503024,
+     0.9669741736582284
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8715155306017488,
+     0.8621080112505215,
+     0.881703482062932
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9466928060133095,
+     0.9402663049464042,
+     0.9521450833445816
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9632904528819008,
+     0.9558471044442184,
+     0.9695545452672265
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9597073910857423,
+     0.9474514586870426,
+     0.9692211430678036
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.901636026627489,
+     0.8886740167600635,
+     0.9114242798157305
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9330741632307736,
+     0.9204330419789764,
+     0.9436697708111408
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8402246581603808,
+     0.8282615854298709,
+     0.8516576980534687
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.903663779639719,
+     0.8955371883775949,
+     0.9113478438721969
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8207472489467198,
+     0.8071822106545392,
+     0.8324359027894404
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9727906273802726,
+     0.968726406721529,
+     0.9767367545466689
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.8831608999896831,
+     0.8720198948086042,
+     0.8950474272632108
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8767728663760481,
+     0.8678510613580053,
+     0.8854277378822367
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9784127142102174,
+     0.9735950679249397,
+     0.9821580247345774
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.968203388559648,
+     0.9634033913342624,
+     0.9722306460802231
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8447165117154252,
+     0.8339574096008827,
+     0.8563483357437175
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9323513805188497,
+     0.9242374658220958,
+     0.9398621120248587
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9650936797797557,
+     0.9553508909283482,
+     0.9729951743855698
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9687156064172902,
+     0.9635414896172392,
+     0.9730122345585834
+    ]
+   },
+   {
+    "study": "T",
+    "cond": "T2",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9195399985636152,
+     0.9101797966266156,
+     0.9282909427382597
+    ]
+   },
+   {
+    "study": "m12",
+    "cond": null,
+    "key": "A|G|box|lift|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.8556859947216082,
+     0.8375223387222127,
+     0.8717183665999244
+    ]
+   },
+   {
+    "study": "m12",
+    "cond": null,
+    "key": "A|G|cylinder|lift|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.8598325860004048,
+     0.8450670441415017,
+     0.8740830771046109
+    ]
+   },
+   {
+    "study": "m12",
+    "cond": null,
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8688995393530271,
+     0.8583355021176272,
+     0.8791883917841568
+    ]
+   },
+   {
+    "study": "m12",
+    "cond": null,
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.9062645560879563,
+     0.8979294522703781,
+     0.9137143031365581
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|box|lift|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.7554780136096982,
+     0.7228414395311736,
+     0.7860383683932074
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|box|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8400675884184691,
+     0.8238677344403019,
+     0.8543771960876818
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|box|press|F|optimistic|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9535843505319221,
+     0.9475958402455288,
+     0.959491034815039
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|cylinder|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.7618051426381567,
+     0.7369294349952115,
+     0.7834766695140583
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|cylinder|press|F|optimistic|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8668961990932194,
+     0.8499027134717628,
+     0.8825591411599457
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8516982843501553,
+     0.8325315803192026,
+     0.8695986815014434
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|G|sphere|press|F|optimistic|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9487381436389899,
+     0.9372390275724917,
+     0.9576705241425384
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|K|box|press|F|optimistic|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9517499372119627,
+     0.9427969085752158,
+     0.9590920780372372
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|K|box|push|F|optimistic|primary|",
+    "var": "log_mu_s",
+    "cond_c": [
+     0.9378542420181019,
+     0.9324362101603728,
+     0.943427584753379
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|K|cylinder|press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.7665208808797666,
+     0.7405081986357382,
+     0.791672967610793
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "A|K|sphere|press|F|optimistic|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9536883617239682,
+     0.9474842749015446,
+     0.9588922815732597
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|box|lift+press|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.6955254523819736,
+     0.6649758888825607,
+     0.7209559133593009
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|box|push+lift|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.7025640446139618,
+     0.6731975299926746,
+     0.7313308930567326
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8766923386030918,
+     0.8645789992546355,
+     0.8885586575745508
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|box|strike+lift|F|expected|primary|",
+    "var": "log_g",
+    "cond_c": [
+     0.6983151285724001,
+     0.6683041761882803,
+     0.7292760016284794
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8727810798647326,
+     0.8555021706537529,
+     0.889396777870496
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.954851155721718,
+     0.9472427328635803,
+     0.9617286160769003
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9394343444723323,
+     0.9285187890386754,
+     0.9476682839006697
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.8485418853848854,
+     0.8304484886223533,
+     0.8663327334090721
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|G|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9400895770141834,
+     0.9319598124604302,
+     0.947428084212321
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9698761622988756,
+     0.9592285787368424,
+     0.9759468680841437
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9511399674004356,
+     0.9430283608984135,
+     0.958015602157197
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9582940299261461,
+     0.9466316008257426,
+     0.9668486024026907
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9509277865869156,
+     0.9402806135054335,
+     0.9594461316562032
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.865463517885894,
+     0.8522010835538855,
+     0.8797814117894259
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9362187287260376,
+     0.9212871034574135,
+     0.9478088172662869
+    ]
+   },
+   {
+    "study": "v2",
+    "cond": null,
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cond_c": [
+     0.9571761443088221,
+     0.9486366311413204,
+     0.9636722418309901
+    ]
+   }
+  ],
+  "hp02_m12": {
+   "frozen rule, rule i": {
+    "n_definite": 164,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_lenient": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": false,
+     "attached": true,
+     "pinned": true
+    },
+    "joint": 2
+   },
+   "frozen rule, rule ii": {
+    "n_definite": 162,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_lenient": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": false,
+     "attached": true,
+     "pinned": true
+    },
+    "joint": 2
+   },
+   "D-151, rule i": {
+    "n_definite": 165,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_lenient": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    },
+    "joint": 3
+   },
+   "D-151, rule ii": {
+    "n_definite": 164,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_lenient": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    },
+    "joint": 4
+   }
+  }
+ },
+ "R_integrity": [],
+ "R": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "configs_catastrophic_default": [
+   "A|K|box|drop|F|expected|primary|",
+   "A|K|box|drop|V|expected|primary|",
+   "P|K|box|drop+press|F|expected|primary|",
+   "P|K|box|lift+drop|F|expected|primary|",
+   "P|K|box|push+drop|F|expected|primary|"
+  ],
+  "n_catastrophic_default": 10,
+  "n_catastrophic_robust": 0,
+  "configs_gate_fail_robust": [],
+  "n_gate_fail_robust": 0,
+  "configs_gate_fail_default": [
+   "A|K|box|drop|F|expected|primary|",
+   "A|K|box|drop|V|expected|primary|",
+   "P|K|box|drop+press|F|expected|primary|",
+   "P|K|box|lift+drop|F|expected|primary|",
+   "P|K|box|push+drop|F|expected|primary|"
+  ],
+  "n_gate_fail_default": 14,
+  "worst_robust": -0.03309807790202268,
+  "G4_frac": 1.0,
+  "G4_n": 1920,
+  "G4_n_cert": 343,
+  "lost": [],
+  "flips": [],
+  "worst": [
+   {
+    "cond": "T1",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "c_z",
+    "default": [
+     0.043966168172119735,
+     0.004732534796614727,
+     0.08548990425815102
+    ],
+    "robust": [
+     0.034010283686280895,
+     -0.006070013090756848,
+     0.0743779647795973
+    ],
+    "d": -0.00995588448583884,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.2539325502245633,
+     0.2184029848037785,
+     0.288986167807536
+    ],
+    "robust": [
+     0.24511170057806642,
+     0.20656234797700143,
+     0.28130983484535665
+    ],
+    "d": -0.008820849646496876,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9656293963141919,
+     0.9587912631044536,
+     0.9706360513736585
+    ],
+    "cond_robust": [
+     0.965569956683444,
+     0.9587420627208599,
+     0.9706286706672023
+    ],
+    "pair_default": [
+     0.9857190053145503,
+     0.9830413549321552,
+     0.987698817567542
+    ],
+    "pair_robust": [
+     0.9823528621317107,
+     0.9794937442512742,
+     0.9846696929189253
+    ],
+    "chosen": "ridge2 \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "var": "log_mu_T",
+    "default": [
+     0.007249952773553225,
+     -0.031727071538891614,
+     0.0468913153837547
+    ],
+    "robust": [
+     0.0008412226779889176,
+     -0.04053915483777066,
+     0.042106312395900986
+    ],
+    "d": -0.006408730095564308,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "var": "log_mu_T",
+    "default": [
+     0.009065649951738752,
+     -0.029392416405902004,
+     0.048946645641734704
+    ],
+    "robust": [
+     0.0037372530943680093,
+     -0.03775616187492981,
+     0.04552603604574895
+    ],
+    "d": -0.005328396857370743,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "var": "c_z",
+    "default": [
+     0.00954299660898783,
+     -0.03371596874496799,
+     0.05168532271166872
+    ],
+    "robust": [
+     0.004447552565433721,
+     -0.03921040770327079,
+     0.04810254430504605
+    ],
+    "d": -0.005095444043554109,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|cylinder|drop|V|expected|primary|",
+    "var": "log_mu_s",
+    "default": [
+     -0.010943849733845656,
+     -0.05035159427035276,
+     0.027865814893519854
+    ],
+    "robust": [
+     -0.015509990166503673,
+     -0.05608930042283437,
+     0.024121070308196012
+    ],
+    "d": -0.004566140432658017,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|cylinder|drop|V|expected|primary|",
+    "var": "zeta",
+    "default": [
+     -0.01106627735341803,
+     -0.052889487988703486,
+     0.0309951228469546
+    ],
+    "robust": [
+     -0.013766509380282788,
+     -0.051308238566389705,
+     0.027155003483462895
+    ],
+    "d": -0.0027002320268647573,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "mlp \u2192 ridge2"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "var": "c_z",
+    "default": [
+     0.012043650469206968,
+     -0.028902519424960315,
+     0.0542500600967727
+    ],
+    "robust": [
+     0.010397309647356412,
+     -0.03131617967479038,
+     0.05258570963556955
+    ],
+    "d": -0.001646340821850556,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.012194993447750435,
+     -0.03248777114473265,
+     0.05367186020492205
+    ],
+    "robust": [
+     0.010977275090078176,
+     -0.03371710062336033,
+     0.051721477248521275
+    ],
+    "d": -0.0012177183576722594,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0",
+    "key": "A|K|box|drop|V|expected|primary|",
+    "var": "log_mu_T",
+    "default": [
+     0.00912861426742495,
+     -0.02739545783097629,
+     0.04782040379220545
+    ],
+    "robust": [
+     0.007926964515356794,
+     -0.028950867521827104,
+     0.0462039872140353
+    ],
+    "d": -0.0012016497520681568,
+    "cert_default": false,
+    "cert_robust": false,
+    "lost": false,
+    "cond_default": null,
+    "cond_robust": null,
+    "pair_default": null,
+    "pair_robust": null,
+    "chosen": "ridge2 \u2192 ridge2"
+   }
+  ],
+  "joint_certs": [
+   {
+    "cond": "T0",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.46561533264772226,
+     0.4376686724451141,
+     0.494820207155183
+    ],
+    "robust": [
+     0.4669363006061066,
+     0.43975459216482976,
+     0.49572054284255257
+    ],
+    "d": 0.0013209679583843226,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.862263629605164,
+     0.8518904958001292,
+     0.8716939259572316
+    ],
+    "cond_robust": [
+     0.8622727087267321,
+     0.8518911267778597,
+     0.8716960406340125
+    ],
+    "pair_default": [
+     0.9708396876422326,
+     0.9684736574387736,
+     0.9728553936390142
+    ],
+    "pair_robust": [
+     0.9708865283923305,
+     0.9685465495254724,
+     0.9728932337699965
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.40435426640013283,
+     0.37308915921832486,
+     0.43429156510152744
+    ],
+    "robust": [
+     0.4043528017681952,
+     0.3730747930374973,
+     0.4342861450423534
+    ],
+    "d": -1.4646319376199202e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8678925428519578,
+     0.8556838638914677,
+     0.8789763313991029
+    ],
+    "cond_robust": [
+     0.8679007928569797,
+     0.8556889874691205,
+     0.8789902708916939
+    ],
+    "pair_default": [
+     0.9590255411765991,
+     0.9560157929578043,
+     0.9618232013681018
+    ],
+    "pair_robust": [
+     0.959063870611691,
+     0.9560271114388632,
+     0.9618301883956135
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "default": [
+     0.5018665360490047,
+     0.4718759835454363,
+     0.5326079167533523
+    ],
+    "robust": [
+     0.5018432046800163,
+     0.47188162594163197,
+     0.532615957087814
+    ],
+    "d": -2.3331368988355194e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8817246247137643,
+     0.8695885940804324,
+     0.8927334389531056
+    ],
+    "cond_robust": [
+     0.8818591661369899,
+     0.8698491333738448,
+     0.8927470178441528
+    ],
+    "pair_default": [
+     0.940065889696911,
+     0.9347138763207798,
+     0.9454775899524407
+    ],
+    "pair_robust": [
+     0.9400420865630931,
+     0.9346671090936305,
+     0.9454529154356208
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5107334798698658,
+     0.4812429086760296,
+     0.5411028055442179
+    ],
+    "robust": [
+     0.510735820472765,
+     0.4812587330921574,
+     0.5411058535632438
+    ],
+    "d": 2.340602899164601e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9001267807125919,
+     0.8902094785422394,
+     0.9091160130799246
+    ],
+    "cond_robust": [
+     0.9005575107938176,
+     0.891149848127635,
+     0.9091652519126447
+    ],
+    "pair_default": [
+     0.9726173859135488,
+     0.9697504090271476,
+     0.9751278385881684
+    ],
+    "pair_robust": [
+     0.9726556868865556,
+     0.9697922772491466,
+     0.9751965935331843
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.530460549732978,
+     0.5002120195460488,
+     0.5599410392481622
+    ],
+    "robust": [
+     0.5304905200071321,
+     0.5002248933340421,
+     0.5600056572401166
+    ],
+    "d": 2.9970274154189624e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9735725765064164,
+     0.9694388094776007,
+     0.9771144510714432
+    ],
+    "cond_robust": [
+     0.9735565225057019,
+     0.9694432830715118,
+     0.9770925373583741
+    ],
+    "pair_default": [
+     0.9791219248577326,
+     0.9767343915470627,
+     0.9811511845163178
+    ],
+    "pair_robust": [
+     0.9792862011522168,
+     0.9769484510749067,
+     0.9812393859704441
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5403967392879638,
+     0.5116833743724051,
+     0.5685948413973909
+    ],
+    "robust": [
+     0.5408987328828774,
+     0.5129201600917253,
+     0.5692174922996254
+    ],
+    "d": 0.0005019935949135412,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9773181370735362,
+     0.9742746919163288,
+     0.9801534924106797
+    ],
+    "cond_robust": [
+     0.9773605543488475,
+     0.9742692272170665,
+     0.9801934622231216
+    ],
+    "pair_default": [
+     0.9776044284267585,
+     0.9732461370033755,
+     0.9811813494959329
+    ],
+    "pair_robust": [
+     0.977847845075574,
+     0.9734488773748281,
+     0.9813949557809358
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.27587216861898545,
+     0.24036544570480414,
+     0.3105382605253341
+    ],
+    "robust": [
+     0.2769183287233766,
+     0.24145477961236325,
+     0.3110394503108217
+    ],
+    "d": 0.0010461601043911806,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8803470450483686,
+     0.8712839548812689,
+     0.8893301386728537
+    ],
+    "cond_robust": [
+     0.8803169065883436,
+     0.8711537412508001,
+     0.8892533397240447
+    ],
+    "pair_default": [
+     0.9776046819664717,
+     0.974655089024844,
+     0.9800632076138427
+    ],
+    "pair_robust": [
+     0.9777187897876136,
+     0.9748108316102114,
+     0.9800428375767469
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.36141352700061513,
+     0.3276973772632043,
+     0.3966510040439195
+    ],
+    "robust": [
+     0.36136468880852535,
+     0.32770465747559874,
+     0.3965411905128623
+    ],
+    "d": -4.8838192089784016e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9544564125793564,
+     0.9489516415997291,
+     0.9597028507233173
+    ],
+    "cond_robust": [
+     0.9545170318477753,
+     0.9490822325016816,
+     0.9597007390795685
+    ],
+    "pair_default": [
+     0.9784176025766834,
+     0.9755463984531502,
+     0.9804850723289262
+    ],
+    "pair_robust": [
+     0.9783950232209226,
+     0.9755237817739724,
+     0.9804759416078229
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.2724462860766754,
+     0.23630576223650265,
+     0.30645179000755685
+    ],
+    "robust": [
+     0.2723446261083914,
+     0.2361584412589006,
+     0.30647740923929484
+    ],
+    "d": -0.00010165996828404023,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9675351849059697,
+     0.9601251834405506,
+     0.9729740685414742
+    ],
+    "cond_robust": [
+     0.967542410769072,
+     0.9601281166556928,
+     0.9729791507715443
+    ],
+    "pair_default": [
+     0.9885794041448674,
+     0.9851111971146709,
+     0.990703226802785
+    ],
+    "pair_robust": [
+     0.9885647209145509,
+     0.9850949997614148,
+     0.9906962759041811
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.28427029628339495,
+     0.24494212536968807,
+     0.32002603624037346
+    ],
+    "robust": [
+     0.28430214197106907,
+     0.2449486415165101,
+     0.32008512181561954
+    ],
+    "d": 3.1845687674114664e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9728744336812185,
+     0.9663820397118095,
+     0.9781677715970958
+    ],
+    "cond_robust": [
+     0.9729263574282584,
+     0.966429038933463,
+     0.9782136235650757
+    ],
+    "pair_default": [
+     0.9790852625832209,
+     0.9748262191299129,
+     0.9821289532781191
+    ],
+    "pair_robust": [
+     0.9790511889256167,
+     0.9747838766695808,
+     0.9820825674174855
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4936355725618333,
+     0.4636856687851161,
+     0.5229432713898661
+    ],
+    "robust": [
+     0.49370153677870354,
+     0.46372661781851443,
+     0.5229461411831878
+    ],
+    "d": 6.596421687021792e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9018828230272962,
+     0.8906302981209635,
+     0.9112716606624276
+    ],
+    "cond_robust": [
+     0.901843807621113,
+     0.8906206078955776,
+     0.9112233979701102
+    ],
+    "pair_default": [
+     0.9762025612719158,
+     0.9736783250832686,
+     0.9782554347536254
+    ],
+    "pair_robust": [
+     0.9763773192478982,
+     0.9740191648023601,
+     0.978307594109809
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5439024037404876,
+     0.5131126069989878,
+     0.5715096377845011
+    ],
+    "robust": [
+     0.5439516391417055,
+     0.5131683460169246,
+     0.5715902287771784
+    ],
+    "d": 4.9235401217928576e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9351190069084262,
+     0.922780047530504,
+     0.9451132158788718
+    ],
+    "cond_robust": [
+     0.9351206344120346,
+     0.9228029334022162,
+     0.9451283592322361
+    ],
+    "pair_default": [
+     0.9813433913638953,
+     0.9794792436043767,
+     0.9830631852164943
+    ],
+    "pair_robust": [
+     0.9813491102906045,
+     0.9794819386254786,
+     0.9830642648118765
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.49616877233084544,
+     0.4673045100229165,
+     0.5277860752858047
+    ],
+    "robust": [
+     0.4961809197831143,
+     0.46731154465507574,
+     0.5277933362707083
+    ],
+    "d": 1.2147452268851389e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9684128037965744,
+     0.9610161611472225,
+     0.9743149108388569
+    ],
+    "cond_robust": [
+     0.9684135833926931,
+     0.961016736988217,
+     0.9743153562813394
+    ],
+    "pair_default": [
+     0.9785495577031913,
+     0.9762338263556847,
+     0.9806083480553854
+    ],
+    "pair_robust": [
+     0.978549553267186,
+     0.9762324626341443,
+     0.9806098783083227
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5042307457877517,
+     0.4722932170792827,
+     0.5334565864747176
+    ],
+    "robust": [
+     0.5041874669905799,
+     0.47230336306327797,
+     0.5334312127952618
+    ],
+    "d": -4.327879717180849e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9709293401867216,
+     0.9644878145389596,
+     0.9765008267660414
+    ],
+    "cond_robust": [
+     0.9709519786048234,
+     0.9645099172959587,
+     0.9765331598890743
+    ],
+    "pair_default": [
+     0.9817581422403557,
+     0.9796334191468486,
+     0.9835369071295142
+    ],
+    "pair_robust": [
+     0.9817881458711724,
+     0.9796551221499912,
+     0.983541326245631
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "default": [
+     0.49362511667410003,
+     0.45962419458167086,
+     0.5255999381135046
+    ],
+    "robust": [
+     0.49362684866644146,
+     0.4596255956788413,
+     0.5256029967549609
+    ],
+    "d": 1.7319923414360616e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9066388488693631,
+     0.8988138519525187,
+     0.9139618240026697
+    ],
+    "cond_robust": [
+     0.906643564950049,
+     0.898817395441796,
+     0.9139669235553017
+    ],
+    "pair_default": [
+     0.9443424381996393,
+     0.9390208996190343,
+     0.9493028242104613
+    ],
+    "pair_robust": [
+     0.9443404591188114,
+     0.9390187713306194,
+     0.9493004465474335
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4646091104779074,
+     0.4365463547215555,
+     0.4931482430995921
+    ],
+    "robust": [
+     0.4651857900519747,
+     0.43761286891235857,
+     0.49326226118336236
+    ],
+    "d": 0.0005766795740672626,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.868674166801076,
+     0.8590551334973643,
+     0.8781712713639838
+    ],
+    "cond_robust": [
+     0.8686647779476587,
+     0.858997501102965,
+     0.8781636791850546
+    ],
+    "pair_default": [
+     0.9701621450494935,
+     0.9676593787883327,
+     0.9724215951813063
+    ],
+    "pair_robust": [
+     0.9701715516544756,
+     0.9676798411980836,
+     0.9724255849818606
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4096813779633187,
+     0.37769653071761844,
+     0.44378327599790507
+    ],
+    "robust": [
+     0.4096494965755416,
+     0.3776558715209159,
+     0.4437795009643085
+    ],
+    "d": -3.188138777709959e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.856364664899581,
+     0.8405472704512793,
+     0.8697838404121248
+    ],
+    "cond_robust": [
+     0.8562863661057908,
+     0.8403964673062347,
+     0.8697846792368303
+    ],
+    "pair_default": [
+     0.9591982817880472,
+     0.9561824968249164,
+     0.9618476452682093
+    ],
+    "pair_robust": [
+     0.9591813003499527,
+     0.9561803266471284,
+     0.9618531801810981
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.517194727912658,
+     0.48817543333586566,
+     0.5425624540522263
+    ],
+    "robust": [
+     0.5172336050891089,
+     0.4882011666668334,
+     0.5425966467933404
+    ],
+    "d": 3.887717645090216e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8984251749993339,
+     0.8896287205328898,
+     0.9060757042701524
+    ],
+    "cond_robust": [
+     0.8984468054357271,
+     0.8896604017758573,
+     0.9061188535196905
+    ],
+    "pair_default": [
+     0.9688021745367204,
+     0.9657462701908803,
+     0.971594881337563
+    ],
+    "pair_robust": [
+     0.968830796154195,
+     0.9657633556359617,
+     0.9715992372887193
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5375424116485799,
+     0.5118926425912271,
+     0.5648624858140111
+    ],
+    "robust": [
+     0.5376196871749486,
+     0.5118924043008494,
+     0.5648473889649785
+    ],
+    "d": 7.727552636871415e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9733229571119337,
+     0.9688480262778383,
+     0.9766834317858307
+    ],
+    "cond_robust": [
+     0.9733585303422599,
+     0.9688796468804882,
+     0.9766968710168014
+    ],
+    "pair_default": [
+     0.9805588726036903,
+     0.9779570805672784,
+     0.982738863617413
+    ],
+    "pair_robust": [
+     0.9807466628514634,
+     0.9782518783358616,
+     0.9828230557617272
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.28267010396691117,
+     0.2463042566277896,
+     0.31329426245655506
+    ],
+    "robust": [
+     0.28370875917387206,
+     0.2468382809591261,
+     0.31499482369357457
+    ],
+    "d": 0.0010386552069608923,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8831985064927994,
+     0.8730159452337842,
+     0.8931751189393945
+    ],
+    "cond_robust": [
+     0.8831872029564871,
+     0.8729874332560019,
+     0.8931543673918104
+    ],
+    "pair_default": [
+     0.977375739831967,
+     0.9742347746358323,
+     0.9800091866627141
+    ],
+    "pair_robust": [
+     0.9774738530235082,
+     0.9743436217175565,
+     0.9800279058289472
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.38370600417918976,
+     0.3489484090617393,
+     0.4181327612669252
+    ],
+    "robust": [
+     0.3837207646991494,
+     0.3489742920791313,
+     0.4181445983189964
+    ],
+    "d": 1.4760519959633456e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9506275786672224,
+     0.941913826857785,
+     0.9587077388123871
+    ],
+    "cond_robust": [
+     0.9506269164107138,
+     0.9419166497463192,
+     0.9587078372512017
+    ],
+    "pair_default": [
+     0.9776539425670477,
+     0.9742572922337187,
+     0.9801901703078647
+    ],
+    "pair_robust": [
+     0.9776546973800898,
+     0.9742579537087028,
+     0.9801898473087589
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.27886930463819515,
+     0.24472889300324732,
+     0.3116552585485995
+    ],
+    "robust": [
+     0.2791035213912103,
+     0.24503956504762958,
+     0.31181555104211267
+    ],
+    "d": 0.00023421675301515954,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9683604572199334,
+     0.9631206465136201,
+     0.9724448922806684
+    ],
+    "cond_robust": [
+     0.9683589738589842,
+     0.9631102149600699,
+     0.9724442839016381
+    ],
+    "pair_default": [
+     0.9885746988024057,
+     0.9853054332472607,
+     0.9906760154840937
+    ],
+    "pair_robust": [
+     0.9885669701686415,
+     0.9852986675653452,
+     0.990678039587736
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.3522174888589713,
+     0.31544563217990573,
+     0.38706497191676537
+    ],
+    "robust": [
+     0.3523196956073581,
+     0.31541474351259463,
+     0.38700575644342683
+    ],
+    "d": 0.00010220674838679056,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9767466848313153,
+     0.97079003316935,
+     0.9812043519777076
+    ],
+    "cond_robust": [
+     0.9767539177818274,
+     0.970796995730608,
+     0.9812263927033269
+    ],
+    "pair_default": [
+     0.9811296117255425,
+     0.9786955229579253,
+     0.9833267105862209
+    ],
+    "pair_robust": [
+     0.981141716136123,
+     0.9787292999099174,
+     0.9833219524191977
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4856805245132586,
+     0.45481032532802507,
+     0.517773429230835
+    ],
+    "robust": [
+     0.4856931613396095,
+     0.4548094291745049,
+     0.5177993279554175
+    ],
+    "d": 1.263682635088692e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9088127961904263,
+     0.899130149577752,
+     0.9175490344136178
+    ],
+    "cond_robust": [
+     0.908711053206698,
+     0.8990536418621284,
+     0.9174799050383428
+    ],
+    "pair_default": [
+     0.9774712351587617,
+     0.974221725581347,
+     0.9797709530738897
+    ],
+    "pair_robust": [
+     0.9774982307480392,
+     0.9743175922977522,
+     0.9797568333915228
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5253636970925099,
+     0.49527313072354323,
+     0.5546165184916226
+    ],
+    "robust": [
+     0.5253207477577435,
+     0.49528584507034007,
+     0.5545887689858318
+    ],
+    "d": -4.294933476634011e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9355280236374892,
+     0.925264124732791,
+     0.9446471335883155
+    ],
+    "cond_robust": [
+     0.9354858735998349,
+     0.9250698748231059,
+     0.9445650676094779
+    ],
+    "pair_default": [
+     0.9810112736857375,
+     0.9791465440776883,
+     0.9827071925679303
+    ],
+    "pair_robust": [
+     0.9810049871403042,
+     0.9791447827697694,
+     0.982708009712958
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4726841995620137,
+     0.4422918359053531,
+     0.5049852894113073
+    ],
+    "robust": [
+     0.47266855167869937,
+     0.44228881170434675,
+     0.5049893437316426
+    ],
+    "d": -1.56478833143181e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9689223659203305,
+     0.9621685588910055,
+     0.9739694354375613
+    ],
+    "cond_robust": [
+     0.9689779770037303,
+     0.9622316454119568,
+     0.9739585698611264
+    ],
+    "pair_default": [
+     0.9792757975078965,
+     0.9771116917312476,
+     0.9811787721026504
+    ],
+    "pair_robust": [
+     0.9792725106836746,
+     0.9771101034150973,
+     0.9811836305877188
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4825256918873776,
+     0.450772344973905,
+     0.5149400123183903
+    ],
+    "robust": [
+     0.4825986710508514,
+     0.4508377935512974,
+     0.515099316381989
+    ],
+    "d": 7.297916347381861e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9668413795234494,
+     0.9557162180548857,
+     0.9740117545441798
+    ],
+    "cond_robust": [
+     0.9668288917047593,
+     0.9557165927858545,
+     0.9740361491479306
+    ],
+    "pair_default": [
+     0.9805515139375751,
+     0.977999287104078,
+     0.9825190664504577
+    ],
+    "pair_robust": [
+     0.9805576900673129,
+     0.9780064852274438,
+     0.9825037730464534
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "default": [
+     0.4976676290329832,
+     0.46540535405094996,
+     0.5310558473301782
+    ],
+    "robust": [
+     0.4976699009774649,
+     0.46540736133627153,
+     0.5310585656864304
+    ],
+    "d": 2.271944481657684e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9068664615662042,
+     0.8990514285788581,
+     0.9141356452835778
+    ],
+    "cond_robust": [
+     0.9068709272310869,
+     0.8990553361745545,
+     0.9141394372913716
+    ],
+    "pair_default": [
+     0.9443549006903207,
+     0.9391207711114709,
+     0.9492193789558461
+    ],
+    "pair_robust": [
+     0.9443522502359994,
+     0.9391166513880896,
+     0.9492164101566546
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4551725756971461,
+     0.42735150098133773,
+     0.484254354425556
+    ],
+    "robust": [
+     0.45519756172479153,
+     0.4273258451444136,
+     0.4842556363054459
+    ],
+    "d": 2.4986027645446107e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8554030650597154,
+     0.8446750958293247,
+     0.8659456739692339
+    ],
+    "cond_robust": [
+     0.8554095282399699,
+     0.8446803939906212,
+     0.8659753370008689
+    ],
+    "pair_default": [
+     0.9687108242520357,
+     0.9662369035627496,
+     0.9709432033284711
+    ],
+    "pair_robust": [
+     0.9687137946604575,
+     0.9662388703138629,
+     0.970946921203508
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T1",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.40715518441415144,
+     0.3745742924503965,
+     0.4415520249951826
+    ],
+    "robust": [
+     0.40714651648872247,
+     0.37457497654060384,
+     0.4415476805246536
+    ],
+    "d": -8.667925428973433e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8481200871098966,
+     0.8367038215769607,
+     0.8593874262834649
+    ],
+    "cond_robust": [
+     0.8480488812041935,
+     0.8365672188271873,
+     0.8593860135617812
+    ],
+    "pair_default": [
+     0.9581979801395626,
+     0.9552292820010573,
+     0.9608532722466523
+    ],
+    "pair_robust": [
+     0.9581886450401941,
+     0.9552191623189417,
+     0.9608323869891262
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5088413249529822,
+     0.4783069389970637,
+     0.535551687292055
+    ],
+    "robust": [
+     0.508899946017334,
+     0.47837101231199325,
+     0.5356191982992562
+    ],
+    "d": 5.8621064351838115e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8921685141585606,
+     0.8829554442355054,
+     0.8998472780691148
+    ],
+    "cond_robust": [
+     0.8921646263553538,
+     0.8829611683961792,
+     0.899869854589278
+    ],
+    "pair_default": [
+     0.9687486522419986,
+     0.9657472226146271,
+     0.9713540783905061
+    ],
+    "pair_robust": [
+     0.9687616582258435,
+     0.9657743611058539,
+     0.9713571673385264
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5330229504050132,
+     0.5069608821831191,
+     0.5605965576710437
+    ],
+    "robust": [
+     0.5330581042080591,
+     0.5069914661880014,
+     0.5606161730130387
+    ],
+    "d": 3.515380304586202e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9658442316619243,
+     0.9600967234797512,
+     0.9705823856851632
+    ],
+    "cond_robust": [
+     0.9659258411342927,
+     0.9602849363318886,
+     0.9706283293263995
+    ],
+    "pair_default": [
+     0.9800819300750127,
+     0.9775608880106245,
+     0.9821830773742563
+    ],
+    "pair_robust": [
+     0.9800885862316381,
+     0.9775625003464229,
+     0.9821809169366373
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.27307186127019656,
+     0.23641033352564303,
+     0.30468033802175243
+    ],
+    "robust": [
+     0.27413085980781693,
+     0.23672493502988753,
+     0.30574230557338733
+    ],
+    "d": 0.0010589985376203703,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8757530285718349,
+     0.8662903509587592,
+     0.8853171359274254
+    ],
+    "cond_robust": [
+     0.8757467295721527,
+     0.8662687544616384,
+     0.885304577072829
+    ],
+    "pair_default": [
+     0.9762701103925067,
+     0.9731455169830395,
+     0.9790293311704671
+    ],
+    "pair_robust": [
+     0.9763690594821904,
+     0.9732363255518852,
+     0.9790077474688691
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.3722970287993872,
+     0.3390962903442856,
+     0.4075489172109891
+    ],
+    "robust": [
+     0.372356130286282,
+     0.3392118683257223,
+     0.40755930946035596
+    ],
+    "d": 5.91014868948081e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9470285880617948,
+     0.9404352589086815,
+     0.9528349657265522
+    ],
+    "cond_robust": [
+     0.9470017253765343,
+     0.9404341886332898,
+     0.9528255067570286
+    ],
+    "pair_default": [
+     0.9770670737588688,
+     0.9731799651346813,
+     0.9797644048939725
+    ],
+    "pair_robust": [
+     0.9770718127623866,
+     0.9731838667345345,
+     0.9797611787648923
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.26984233083293585,
+     0.23396101732943883,
+     0.30290504824190356
+    ],
+    "robust": [
+     0.2701376069618837,
+     0.23422360728098185,
+     0.3036020791527463
+    ],
+    "d": 0.00029527612894786337,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9627066452786553,
+     0.9581544289366203,
+     0.9663844139074189
+    ],
+    "cond_robust": [
+     0.9627193838000698,
+     0.9581654360581604,
+     0.9664306565711451
+    ],
+    "pair_default": [
+     0.9880216846010578,
+     0.9849121400834548,
+     0.9900609761825457
+    ],
+    "pair_robust": [
+     0.9880225212455512,
+     0.9849145851465276,
+     0.9900608885524467
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.2830322194342356,
+     0.24496517129393838,
+     0.31729801134159275
+    ],
+    "robust": [
+     0.2833530216988126,
+     0.24548649982640264,
+     0.31729516234985655
+    ],
+    "d": 0.00032080226457698036,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.966978101089954,
+     0.9607263929585307,
+     0.9718228882241192
+    ],
+    "cond_robust": [
+     0.9670192519240337,
+     0.9607565290407121,
+     0.9718627761164981
+    ],
+    "pair_default": [
+     0.9775567321347337,
+     0.9726719438171196,
+     0.9810516433845459
+    ],
+    "pair_robust": [
+     0.9775290466863533,
+     0.972615353306238,
+     0.9810306076212174
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4812983763521931,
+     0.4503479766456642,
+     0.5130579602406754
+    ],
+    "robust": [
+     0.481294235521309,
+     0.4503329334331428,
+     0.5130555191037338
+    ],
+    "d": -4.1408308840695796e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9007728179491504,
+     0.8886290602856272,
+     0.9115270413023479
+    ],
+    "cond_robust": [
+     0.9007014779777734,
+     0.888620376018374,
+     0.9114603213365913
+    ],
+    "pair_default": [
+     0.977033229405048,
+     0.9738854737317137,
+     0.9792732534523955
+    ],
+    "pair_robust": [
+     0.9771050628269331,
+     0.9741364409134501,
+     0.9792763293757379
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.5058637183064358,
+     0.4744807184156892,
+     0.5362818617655547
+    ],
+    "robust": [
+     0.5058520386046121,
+     0.4744338151549219,
+     0.5363168093966658
+    ],
+    "d": -1.167970182369693e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9337255021807928,
+     0.9228894835175746,
+     0.942652880414759
+    ],
+    "cond_robust": [
+     0.9336865034439505,
+     0.9227729467176368,
+     0.942651415651678
+    ],
+    "pair_default": [
+     0.9788975500384121,
+     0.975926625268987,
+     0.9812646777624985
+    ],
+    "pair_robust": [
+     0.9788899881155777,
+     0.975913208555419,
+     0.9812645088411722
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4647539694740156,
+     0.43295590591011907,
+     0.4980817142197521
+    ],
+    "robust": [
+     0.46475144476063124,
+     0.43294007650120986,
+     0.4980757751765027
+    ],
+    "d": -2.524713384355337e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9634950915561669,
+     0.9518425298175421,
+     0.9720117559598521
+    ],
+    "cond_robust": [
+     0.9635012368263007,
+     0.9518488910546716,
+     0.9720125254151624
+    ],
+    "pair_default": [
+     0.9785137731955886,
+     0.9759506212373458,
+     0.9807626403729133
+    ],
+    "pair_robust": [
+     0.9785099281512736,
+     0.9759424746266342,
+     0.9807630154141455
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4783039331940061,
+     0.4438041630944871,
+     0.5113054494418237
+    ],
+    "robust": [
+     0.47842547444898553,
+     0.4438154405359655,
+     0.5113993152480241
+    ],
+    "d": 0.00012154125497942925,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9621519596652721,
+     0.9512323812010101,
+     0.9694595210648455
+    ],
+    "cond_robust": [
+     0.9621376335756561,
+     0.9512198424210087,
+     0.9693834575328932
+    ],
+    "pair_default": [
+     0.979254245848266,
+     0.9761155114947476,
+     0.9816404360641859
+    ],
+    "pair_robust": [
+     0.9792702454263802,
+     0.9761300715638839,
+     0.9816496541289963
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "default": [
+     0.5013195434379024,
+     0.46838665561337933,
+     0.5349458605566001
+    ],
+    "robust": [
+     0.5013241425324051,
+     0.4683908734181912,
+     0.5349531017114564
+    ],
+    "d": 4.599094502677481e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9058837326958036,
+     0.8978122928458708,
+     0.9133044881296851
+    ],
+    "cond_robust": [
+     0.905887902171803,
+     0.8978160009906615,
+     0.9133088857811651
+    ],
+    "pair_default": [
+     0.9428060283762547,
+     0.9376092059637726,
+     0.9475282360350875
+    ],
+    "pair_robust": [
+     0.942804264747318,
+     0.9376077881173948,
+     0.9475277501838977
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|box|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4689858342950656,
+     0.43893560011294164,
+     0.49852225910339554
+    ],
+    "robust": [
+     0.46900672582114333,
+     0.438972937699364,
+     0.4985608457316525
+    ],
+    "d": 2.0891526077759792e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8426256664458127,
+     0.8315228100801296,
+     0.8534607300414864
+    ],
+    "cond_robust": [
+     0.8426272657045742,
+     0.8315445724517335,
+     0.8534718790326676
+    ],
+    "pair_default": [
+     0.9603591775780373,
+     0.9579372086720591,
+     0.9629123749191528
+    ],
+    "pair_robust": [
+     0.9603580803729561,
+     0.9579354491809376,
+     0.9629100987706581
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.39871870568153334,
+     0.3651722644540855,
+     0.4322804588238976
+    ],
+    "robust": [
+     0.3987155365448295,
+     0.3651723395145635,
+     0.4322744652621995
+    ],
+    "d": -3.169136703840003e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.831758417124795,
+     0.8192233102679195,
+     0.8439691460459976
+    ],
+    "cond_robust": [
+     0.8317244166866555,
+     0.8191975191027041,
+     0.8439546161301982
+    ],
+    "pair_default": [
+     0.9559219755991664,
+     0.9527549955473192,
+     0.9587152899477711
+    ],
+    "pair_robust": [
+     0.9559112483692445,
+     0.9527367524412953,
+     0.9587068450411986
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.52528768667935,
+     0.49823740447357584,
+     0.5542560081319741
+    ],
+    "robust": [
+     0.525294794029187,
+     0.49816878110143126,
+     0.5541953657412968
+    ],
+    "d": 7.1073498369989e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9705674596718795,
+     0.9643911280446791,
+     0.9752106007080917
+    ],
+    "cond_robust": [
+     0.9706430111031606,
+     0.9644338676544122,
+     0.9752887951502065
+    ],
+    "pair_default": [
+     0.9771630034267581,
+     0.9745801995959625,
+     0.9794341643778808
+    ],
+    "pair_robust": [
+     0.9771788616967284,
+     0.9745961660861053,
+     0.9794479320362494
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|cylinder|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.25350164718012635,
+     0.21571170929343894,
+     0.2863502813715829
+    ],
+    "robust": [
+     0.25471791327491944,
+     0.21702703338525386,
+     0.2875058402653884
+    ],
+    "d": 0.0012162660947930837,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8431056692043596,
+     0.8323905518949983,
+     0.8549000372319832
+    ],
+    "cond_robust": [
+     0.8431666534149227,
+     0.8323835433940475,
+     0.8549813187451594
+    ],
+    "pair_default": [
+     0.9730288577479956,
+     0.9700603350038389,
+     0.9755704396644156
+    ],
+    "pair_robust": [
+     0.9731311514743269,
+     0.9701738861128306,
+     0.9755673270037694
+    ],
+    "chosen": "ridge2 \u2192 ridge2"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|cylinder|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.3582876446434542,
+     0.32415117955338824,
+     0.3921931608188408
+    ],
+    "robust": [
+     0.35829788446062993,
+     0.32414948653721687,
+     0.392207094577403
+    ],
+    "d": 1.0239817175738963e-05,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9322568728112626,
+     0.9223923177473805,
+     0.9403122208969639
+    ],
+    "cond_robust": [
+     0.9322585901892421,
+     0.9223927574818291,
+     0.9403116239871225
+    ],
+    "pair_default": [
+     0.9749534415957364,
+     0.9716852538759563,
+     0.9775424183996103
+    ],
+    "pair_robust": [
+     0.9749535347152187,
+     0.9716869216099391,
+     0.9775395496360505
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|cylinder|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.2539325502245633,
+     0.2184029848037785,
+     0.288986167807536
+    ],
+    "robust": [
+     0.24511170057806642,
+     0.20656234797700143,
+     0.28130983484535665
+    ],
+    "d": -0.008820849646496876,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9656293963141919,
+     0.9587912631044536,
+     0.9706360513736585
+    ],
+    "cond_robust": [
+     0.965569956683444,
+     0.9587420627208599,
+     0.9706286706672023
+    ],
+    "pair_default": [
+     0.9857190053145503,
+     0.9830413549321552,
+     0.987698817567542
+    ],
+    "pair_robust": [
+     0.9823528621317107,
+     0.9794937442512742,
+     0.9846696929189253
+    ],
+    "chosen": "ridge2 \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|cylinder|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.2671185316115081,
+     0.22990603227756254,
+     0.30333603053666786
+    ],
+    "robust": [
+     0.26741393277370495,
+     0.22984491763366402,
+     0.30344589980628134
+    ],
+    "d": 0.00029540116219684,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9811644782853803,
+     0.9771199147256663,
+     0.9845326572721785
+    ],
+    "cond_robust": [
+     0.9812001836872039,
+     0.9770960907089739,
+     0.9845732567345875
+    ],
+    "pair_default": [
+     0.9773189538697434,
+     0.9730840109283774,
+     0.9804006101080924
+    ],
+    "pair_robust": [
+     0.9773184939270209,
+     0.973080984438403,
+     0.9804018121710282
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.45311326035289523,
+     0.4210648335874333,
+     0.4840360353095556
+    ],
+    "robust": [
+     0.4531204922244758,
+     0.421054143822405,
+     0.4840554591029727
+    ],
+    "d": 7.231871580581917e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.8829986829415697,
+     0.8714480117537163,
+     0.8929177916584095
+    ],
+    "cond_robust": [
+     0.8829645741058555,
+     0.871343105430948,
+     0.8929292872802371
+    ],
+    "pair_default": [
+     0.9710108985788505,
+     0.9679660489712296,
+     0.973500282667672
+    ],
+    "pair_robust": [
+     0.9710295926234797,
+     0.9680047416597913,
+     0.9735191234390066
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|sphere|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4966700823007555,
+     0.4652586847385544,
+     0.5285363376736097
+    ],
+    "robust": [
+     0.49667108027052564,
+     0.465285789220454,
+     0.5285124484865305
+    ],
+    "d": 9.97969770155649e-07,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9165601844796181,
+     0.9060208123676219,
+     0.9260570644361418
+    ],
+    "cond_robust": [
+     0.9165385205885286,
+     0.9060183638613545,
+     0.9260511760599759
+    ],
+    "pair_default": [
+     0.9772564518887245,
+     0.9754258527826744,
+     0.9788914562865543
+    ],
+    "pair_robust": [
+     0.9772610579198588,
+     0.9754273651423176,
+     0.9789019691182169
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|sphere|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.4608619009854691,
+     0.4287177787480147,
+     0.49414330751027763
+    ],
+    "robust": [
+     0.4608569834371553,
+     0.428723301803182,
+     0.4941326967627961
+    ],
+    "d": -4.917548313776443e-06,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.9667195811501152,
+     0.9566801018892944,
+     0.9733869326596986
+    ],
+    "cond_robust": [
+     0.9667124835202625,
+     0.9566581710281602,
+     0.9733826144108014
+    ],
+    "pair_default": [
+     0.9745394100054839,
+     0.9715540923687753,
+     0.9770739443517568
+    ],
+    "pair_robust": [
+     0.974536486462252,
+     0.9715528691266726,
+     0.9770688911393248
+    ],
+    "chosen": "mlp \u2192 mlp"
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|sphere|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "default": [
+     0.46441220868824307,
+     0.4321373678977083,
+     0.4970452435528305
+    ],
+    "robust": [
+     0.46452928855374676,
+     0.43222963021660604,
+     0.49706420151435377
+    ],
+    "d": 0.00011707986550368865,
+    "cert_default": true,
+    "cert_robust": true,
+    "lost": false,
+    "cond_default": [
+     0.96720789912905,
+     0.9555801211075199,
+     0.9754632550372696
+    ],
+    "cond_robust": [
+     0.9672255869721752,
+     0.9555923963915164,
+     0.9754817364773563
+    ],
+    "pair_default": [
+     0.9753749687589639,
+     0.9723158439826737,
+     0.9778318609253737
+    ],
+    "pair_robust": [
+     0.9753757945012859,
+     0.9723114667008415,
+     0.9778323011430703
+    ],
+    "chosen": "mlp \u2192 mlp"
+   }
+  ],
+  "fits_failing": [
+   {
+    "cond": "T0",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.04341740200608535,
+     "s_null": -0.13317166711569217,
+     "s_unull": -0.013748503170107007,
+     "s_mid": -0.019338925230442783
+    },
+    "worst_default": -0.13317166711569217,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.0019473222238024501,
+     "s_null": -0.012343416207833968,
+     "s_unull": -0.010700894005343242,
+     "s_mid": -0.010328896449794733
+    },
+    "worst_robust": -0.012343416207833968,
+    "ok_robust": true
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|box|drop|V|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.010170274097241139,
+     "s_null": -0.8174623234822547,
+     "s_unull": -0.006474631867079084,
+     "s_mid": -0.008633456336526901
+    },
+    "worst_default": -0.8174623234822547,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.0014459603147291,
+     "s_null": -0.015650458685142477,
+     "s_unull": -0.007429869248400167,
+     "s_mid": -0.007882488262004661
+    },
+    "worst_robust": -0.015650458685142477,
+    "ok_robust": true
+   },
+   {
+    "cond": "T0n",
+    "key": "A|K|box|drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.13976418077611008,
+     "s_null": -0.016041826416906324,
+     "s_unull": -0.008680694079107543,
+     "s_mid": -0.015723612089521888
+    },
+    "worst_default": -0.13976418077611008,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.003527502556099238,
+     "s_null": -0.015059484465628215,
+     "s_unull": -0.007105735826860249,
+     "s_mid": -0.0153799041343331
+    },
+    "worst_robust": -0.0153799041343331,
+    "ok_robust": true
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|box|push+drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.051183454077203816,
+     "s_null": -0.07335789846299157,
+     "s_unull": -0.009769391325010979,
+     "s_mid": -0.017452769887919883
+    },
+    "worst_default": -0.07335789846299157,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.004169210739380036,
+     "s_null": -0.009548505334425417,
+     "s_unull": -0.006714916757780021,
+     "s_mid": -0.012562000242855142
+    },
+    "worst_robust": -0.012562000242855142,
+    "ok_robust": true
+   },
+   {
+    "cond": "T0n",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.04993975876840273,
+     "s_null": -0.2939435068887275,
+     "s_unull": -0.01257252370226336,
+     "s_mid": -0.019222316022502572
+    },
+    "worst_default": -0.2939435068887275,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.004487970186891621,
+     "s_null": -0.01996782493293936,
+     "s_unull": -0.00983166401533464,
+     "s_mid": -0.00954498644775792
+    },
+    "worst_robust": -0.01996782493293936,
+    "ok_robust": true
+   },
+   {
+    "cond": "T1",
+    "key": "A|K|box|drop|V|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.044231515051141646,
+     "s_null": -0.5920523739448622,
+     "s_unull": -0.013407207841474533,
+     "s_mid": -0.008529379909486545
+    },
+    "worst_default": -0.5920523739448622,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.006472065734905996,
+     "s_null": -0.02187694908736204,
+     "s_unull": -0.013828911900570784,
+     "s_mid": -0.00773518511255622
+    },
+    "worst_robust": -0.02187694908736204,
+    "ok_robust": true
+   },
+   {
+    "cond": "T1",
+    "key": "A|K|box|drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.05046227094496858,
+     "s_null": -0.00477869122205099,
+     "s_unull": -0.009088241484152437,
+     "s_mid": -0.015791125571970266
+    },
+    "worst_default": -0.05046227094496858,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.008274729413194404,
+     "s_null": -0.005535413294770697,
+     "s_unull": -0.007861321826188927,
+     "s_mid": -0.015900237095492376
+    },
+    "worst_robust": -0.015900237095492376,
+    "ok_robust": true
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|box|push+drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.004025283959685044,
+     "s_null": -0.5347339172098812,
+     "s_unull": -0.01088958790799599,
+     "s_mid": -0.016278869803757923
+    },
+    "worst_default": -0.5347339172098812,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.0023607593738014243,
+     "s_null": -0.02413633369998658,
+     "s_unull": -0.010940023440478841,
+     "s_mid": -0.012845449907239681
+    },
+    "worst_robust": -0.02413633369998658,
+    "ok_robust": true
+   },
+   {
+    "cond": "T1",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.007670626750879483,
+     "s_null": -0.21384529016970766,
+     "s_unull": -0.008738090935404674,
+     "s_mid": -0.015465275934634648
+    },
+    "worst_default": -0.21384529016970766,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.007670626750879483,
+     "s_null": -0.014190916557196731,
+     "s_unull": -0.007001321261483007,
+     "s_mid": -0.015093273563436593
+    },
+    "worst_robust": -0.015093273563436593,
+    "ok_robust": true
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|box|drop|V|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.002953162260177833,
+     "s_null": -0.11106087340548565,
+     "s_unull": -0.00655050029698212,
+     "s_mid": -0.007652933916331706
+    },
+    "worst_default": -0.11106087340548565,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.0016301937180132064,
+     "s_null": -0.017910308873457348,
+     "s_unull": -0.006235885591801216,
+     "s_mid": -0.007837703493275838
+    },
+    "worst_robust": -0.017910308873457348,
+    "ok_robust": true
+   },
+   {
+    "cond": "T2",
+    "key": "A|K|box|drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.0945657803836466,
+     "s_null": -0.01588952829696544,
+     "s_unull": -0.010021685636063316,
+     "s_mid": -0.017294351096558525
+    },
+    "worst_default": -0.0945657803836466,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.01960314126982987,
+     "s_null": -0.016293326773490602,
+     "s_unull": -0.009123195155545494,
+     "s_mid": -0.017017425567905198
+    },
+    "worst_robust": -0.01960314126982987,
+    "ok_robust": true
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|box|push+drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.05389996322052237,
+     "s_null": -0.9300831533956818,
+     "s_unull": -0.009000894074914223,
+     "s_mid": -0.015290273990027692
+    },
+    "worst_default": -0.9300831533956818,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.018939208263528906,
+     "s_null": -0.027921265014100194,
+     "s_unull": -0.008504458280428784,
+     "s_mid": -0.01502637603417778
+    },
+    "worst_robust": -0.027921265014100194,
+    "ok_robust": true
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|box|lift+drop|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.08747598350896979,
+     "s_null": -0.022895170095252437,
+     "s_unull": -0.008045205282641854,
+     "s_mid": -0.021533349128581625
+    },
+    "worst_default": -0.08747598350896979,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.007670626750879483,
+     "s_null": -0.01644798601320896,
+     "s_unull": -0.008425927104734221,
+     "s_mid": -0.021523350425947108
+    },
+    "worst_robust": -0.021523350425947108,
+    "ok_robust": true
+   },
+   {
+    "cond": "T2",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "gap_default": {
+     "s_pos": -0.11802124043967854,
+     "s_null": -0.2385963792807566,
+     "s_unull": -0.012834416880297406,
+     "s_mid": -0.013357351593783373
+    },
+    "worst_default": -0.2385963792807566,
+    "ok_default": false,
+    "gap_robust": {
+     "s_pos": -0.01843098500826945,
+     "s_null": -0.03309807790202268,
+     "s_unull": -0.013096009685486854,
+     "s_mid": -0.012412742387376996
+    },
+    "worst_robust": -0.03309807790202268,
+    "ok_robust": true
+   }
+  ]
+ }
+}

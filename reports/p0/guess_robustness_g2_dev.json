@@ -1,0 +1,226 @@
+{
+ "dev_E0b_v2_gap": {
+  "default": {
+   "s_pos": {
+    "mean": -0.0007602313923729972,
+    "sd": 0.0010926380666313954,
+    "min": -0.008276555755272752,
+    "max": 0.00018314054504786625
+   },
+   "s_null": {
+    "mean": -0.0076110849487826164,
+    "sd": 0.006587484306970463,
+    "min": -0.0392509070111382,
+    "max": 0.0006447241592320019
+   },
+   "s_unull": {
+    "mean": -0.006860334522591031,
+    "sd": 0.004649457528064289,
+    "min": -0.018212856967546376,
+    "max": 0.0035432108251812755
+   },
+   "s_mid": {
+    "mean": -0.012671190534354419,
+    "sd": 0.0025881180015178504,
+    "min": -0.022423506451411113,
+    "max": -0.006638779405830464
+   }
+  },
+  "robust": {
+   "s_pos": {
+    "mean": -0.0007390572738211717,
+    "sd": 0.0010912057510374259,
+    "min": -0.008276555755272752,
+    "max": 0.00017360219916817687
+   },
+   "s_null": {
+    "mean": -0.006841344581003493,
+    "sd": 0.005395901596331412,
+    "min": -0.027197195199921698,
+    "max": 0.000714925709205172
+   },
+   "s_unull": {
+    "mean": -0.006684049302898545,
+    "sd": 0.00454445988348751,
+    "min": -0.016884678047694557,
+    "max": 0.0035444218737343824
+   },
+   "s_mid": {
+    "mean": -0.01239283868124404,
+    "sd": 0.0025405503068147224,
+    "min": -0.022467121345223107,
+    "max": -0.006636631481714117
+   }
+  }
+ },
+ "transforms_box_lift_F_s_null": {
+  "default": -0.09681831205869984,
+  "robust": -0.09680330415400018,
+  "win005": -0.09660249655093422,
+  "win001": -0.09669889658528841,
+  "qn": -0.09866855192288271,
+  "asinh": -0.09669435957878836
+ },
+ "old_draw_recount": {
+  "default": {
+   "catastrophic_fits": 14,
+   "catastrophic_configs": [
+    "A|K|box|drop|F|expected|primary|",
+    "A|K|box|drop|V|expected|primary|",
+    "P|K|box|drop+press|F|expected|primary|",
+    "P|K|box|push+drop|F|expected|primary|",
+    "P|K|box|strike+drop|F|expected|primary|"
+   ],
+   "gate_fail_fits": 16,
+   "gate_fail_configs": [
+    "A|K|box|drop|F|expected|primary|",
+    "A|K|box|drop|V|expected|primary|",
+    "P|K|box|drop+press|F|expected|primary|",
+    "P|K|box|push+drop|F|expected|primary|",
+    "P|K|box|strike+drop|F|expected|primary|"
+   ],
+   "healthy_worst_gap": {
+    "mean": -0.014800307030593748,
+    "sd": 0.007316322342557219,
+    "min": -0.09118662490617835,
+    "max": -0.0070619514001549755
+   },
+   "worst": [
+    [
+     "T2",
+     "P|K|box|drop+press|F|expected|primary|",
+     -2.526099233694452
+    ],
+    [
+     "T2",
+     "A|K|box|drop|V|expected|primary|",
+     -2.15811423286025
+    ],
+    [
+     "T1",
+     "A|K|box|drop|F|expected|primary|",
+     -1.4365569724279226
+    ],
+    [
+     "T2",
+     "P|K|box|push+drop|F|expected|primary|",
+     -1.310381248362226
+    ],
+    [
+     "T0n",
+     "A|K|box|drop|F|expected|primary|",
+     -0.8956634541216083
+    ],
+    [
+     "T1",
+     "P|K|box|push+drop|F|expected|primary|",
+     -0.8249307675417481
+    ],
+    [
+     "T0n",
+     "P|K|box|push+drop|F|expected|primary|",
+     -0.4865149633174721
+    ],
+    [
+     "T2",
+     "A|K|box|drop|F|expected|primary|",
+     -0.4395678252109223
+    ],
+    [
+     "T0n",
+     "P|K|box|drop+press|F|expected|primary|",
+     -0.4288243585879914
+    ],
+    [
+     "T1",
+     "A|K|box|drop|V|expected|primary|",
+     -0.4278111577131316
+    ]
+   ]
+  },
+  "robust": {
+   "catastrophic_fits": 0,
+   "catastrophic_configs": [],
+   "gate_fail_fits": 0,
+   "gate_fail_configs": [],
+   "healthy_worst_gap": {
+    "mean": -0.014947021378923075,
+    "sd": 0.005738624008647825,
+    "min": -0.0433600144172932,
+    "max": -0.007097473470914051
+   },
+   "worst": [
+    [
+     "T1",
+     "P|K|box|strike+drop|F|expected|primary|",
+     -0.0433600144172932
+    ],
+    [
+     "T1",
+     "A|K|box|drop|V|expected|primary|",
+     -0.0411630121014499
+    ],
+    [
+     "T2",
+     "P|K|box|push+drop|F|expected|primary|",
+     -0.03957848657983343
+    ],
+    [
+     "T1",
+     "P|K|box|drop+press|F|expected|primary|",
+     -0.03906973529326452
+    ],
+    [
+     "T2",
+     "P|K|box|drop+press|F|expected|primary|",
+     -0.038398779378088665
+    ],
+    [
+     "T1",
+     "A|K|box|drop|F|expected|primary|",
+     -0.034645461763433305
+    ],
+    [
+     "T2",
+     "A|K|box|drop|F|expected|primary|",
+     -0.03398313685712151
+    ],
+    [
+     "T0n",
+     "P|K|box|drop+press|F|expected|primary|",
+     -0.02930566525254341
+    ],
+    [
+     "T0n",
+     "P|K|cylinder|drop+press|F|expected|primary|",
+     -0.028676442635315547
+    ],
+    [
+     "T0",
+     "P|K|cylinder|push+strike|F|expected|primary|",
+     -0.026144237166634388
+    ]
+   ]
+  }
+ },
+ "investigation": {
+  "s_null_ideal_min": -0.09237741402611954,
+  "s_null_ideal_max": 0.07200069482464166,
+  "corr_guess_ideal": 0.7688185155301369,
+  "mean_guess_minus_ideal": -0.01340720526135475,
+  "examples": {
+   "A|K|box|lift|F|expected|primary|": {
+    "ideal": -0.09237741402611954,
+    "guess_T0": -0.09395003982545447
+   },
+   "P|K|box|strike+drop|F|expected|primary|": {
+    "ideal": -0.08025468987447226,
+    "guess_T0": -0.10419288561865137
+   }
+  },
+  "g3b_fit_T1_s_null_gap": {
+   "default": -0.01546285888900334,
+   "robust": -0.0433600144172932
+  }
+ }
+}
