@@ -85,3 +85,39 @@ Same status: exploratory, not reviewed. Only 480 training and 120 test objects p
 - **By robot time, mixed:** at 8 s the time-aware fixed order is better in all three shapes, and at 15 s in box and sphere; at 40 s active is better for spheres (error lower by 0.089 ± 0.031). Five budgets × three shapes with no multiplicity correction. Action times are rough guesses.
 - **The test is not yet fair to active choice.** 90% intervals cover only 54-84% with 480 training objects, so its idea of what it does not know is unreliable. The fixed order does not depend on that.
 - Next: more training objects, better calibration, adjustable action settings, then a pre-registered test.
+
+### Third development run: 4,800 training objects, 1,200 test objects per shape (`active1`), 2026-12-25
+Exploratory, not pre-registered, not reviewed. `p0_active.py active1 SHAPE 1200 300`, then `p0_active_sets.py SHAPE`. The second script was added after seeing the first one's sphere gain, to test whether that gain comes from adapting or from a weak greedy fixed order. It tries every set of up to 4 actions on 200 training objects.
+
+| Score after 3 / 4 actions | Greedy fixed order | Active | Best fixed set |
+|---|---|---|---|
+| Box | 0.80 / 0.90 | 0.80 / 0.90 | 0.80 / 0.90 |
+| Cylinder | 0.72 / 0.82 | 0.70 / 0.80 | 0.72 / 0.82 |
+| Sphere | 0.64 / 0.76 | 0.72 / 0.81 | **0.77 / 0.84** |
+
+- **Active choice never beats the best fixed set at equal action counts (1-4).** Box: equal. Cylinder: behind by 0.026 ± 0.012 and 0.016 ± 0.009 at 3 and 4 actions. Sphere: behind at every count (0.020 ± 0.015 to 0.055 ± 0.013). The sphere gain over the greedy order was a weak greedy order, not adaptation.
+- **By robot time:** behind or equal at 8, 15 and 25 s (up to 0.147 ± 0.016, box, 25 s). At 40 s: box behind by 0.008 ± 0.004, cylinder equal, sphere ahead by 0.042 ± 0.006, but the sets were capped at 4 actions there, so that comparison favours active choice. Action times are rough guesses.
+- **Poor calibration is no longer the explanation:** 90% intervals cover 84-93% (was 54-84%), still slightly overconfident for some properties.
+- Likely reasons (not tested): nearly the same actions suit every object (box and cylinder: one opening in over 93% of objects), and one-step-ahead choice misses good combinations.
+- **All actions together (exploratory):** mean 0.91 / 0.88 / 0.91. Weakest: cylinder rolling friction 0.64. Rests on the puck and the assumed wrist-torque noise.
+- Limits: one simulator, single objects, expected sensor noise, no adjustable action settings, no multiplicity correction. Active choice could still help where objects or goals differ more.
+
+## Cylinder rolling friction study, 2026-12-25
+Exploratory, not pre-registered, not reviewed. `rockfit.py` + `rocktrack.c`, `p0_cylinder_roll.py`, `p0_cylinder_fit.py`; seeds 470M, 600 cylinders.
+
+**Diagnosis (6,000 `active1` cylinders).** The old fit is worst for slippery cylinders (lowest quarter of table friction: bias +0.76 in log units) because the tap makes them slide first, and for lopsided ones, which rock instead of rolling. c_z, contact settings and size hardly matter.
+
+**Fixes.** (1) A motion model with sliding, soft contact (F-56) and the seen rotation angle. (2) A new action, *rock*: let the cylinder settle, turn it 90° about its axis, let go, watch for 5 s.
+
+| Rolling friction from the fit alone, cylinders 240-449 | Score | Off by > 0.5 (log) |
+|---|---|---|
+| Old fit, two taps | 0.28 ± 0.13 | 28% |
+| New fit, two taps | 0.77 ± 0.10 | 6% |
+| New fit, rock only | 0.73 ± 0.08 | 12% |
+| New fit, taps + rock | 0.85 ± 0.06 | 7% |
+
+- Paired gains: old → new fit on the same taps +0.49 ± 0.14. Adding the rock +0.07 ± 0.10: **not shown to help overall**. By subgroup (about 50 each) it looks useful for slippery and lopsided cylinders; not tested.
+- The contact softness (0.041) was set on noise-free tracks of cylinders 0-239, which are not in the table.
+- The earlier 0.64 used all actions and a trained regression, so it is not directly comparable with these fit-only scores.
+- Limits: the model shares the simulator's contact law and mass layout, so this is in-principle identifiability in this simulator, not evidence for real cylinders. The fit takes about 4 s of computer time per cylinder.
+- Next: put the new fit in the roll probe, for spheres too, and decide on the rock action before the confirmatory test is frozen.

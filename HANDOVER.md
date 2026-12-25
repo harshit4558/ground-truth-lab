@@ -108,9 +108,10 @@ E0b-G, E0b-G2 and E0b-J work (code, tests, reports, F-41..F-48, D-149..D-152) wa
 ## Owner decisions pending
 - D-116 licence (the repo has none yet). D-136 thresholds (the PROP values in `18_…` §3.3 are still awaiting owner approval).
 
-## 2026-12-25 (uncommitted; the owner has not approved a commit or push)
-- **E0c-1 done: ADOPT** (`reports/p0/full_cond.md` §2, reviews 22 and 23, F-52..F-54). D-154 = option B. **D-156 is open:** how a joint certificate counts.
+## 2026-12-25 (E0c-1, new probes and first active-learning runs pushed in `df6b798`; the `active1` analysis is uncommitted)
+- **E0c-1 done: ADOPT** (`reports/p0/full_cond.md` §2, reviews 22 and 23, F-52..F-54). D-154 = option B. D-156 = option A: a joint certificate is information only.
 - **E0c-N, new probes (exploratory):** `newprobes.py`, `rollfit.py`, `p0_new_probes_*.py`; pilot 3 results in `brainstorms/unidentified-properties/_index.md`. A reference puck reveals table friction and gravity; wrist torque reveals the CoM (noise level assumed). Pilot 1's torque scores are withdrawn (F-55).
 - **E0c-A, active learning (D-155, exploratory):** `active.py`, `p0_active*.py`. Beats random; ties with the best fixed order; beliefs overconfident with 480 training objects.
-- **Running:** `active1` simulation, 6,000 objects per shape, all actions, four torque-noise levels (`p0_new_probes_simulate.py active1 6 6000`, then `p0_active_simulate.py active1 6`; resumable). **Do not edit `src/gt/lab/*`, `e0b.py`, `noise.py`, `newprobes.py` or `rollfit.py` until it finishes:** a restart would refuse the older chunks.
-- **Next:** retrain active choice on `active1` and check calibration; then pre-register, review and run the confirmatory tests on fresh `main` seeds (510M). After the commit: fix the two cache weaknesses in `p0_full_cond.py` and `LabSim.probe_wrist_torque`.
+- **`active1` finished** (6,000 objects per shape, all actions, four torque-noise levels). Retrained active choice: calibration much better (84-93%), but it **does not beat the best fixed set** of 1-4 actions (`brainstorms/unidentified-properties/_index.md`, third run). D-157 = option A (parked). No simulation is running, so the source files may be edited; new chunks then need a new mode.
+- **Cylinder rolling friction (exploratory, F-56, F-57):** a better motion model takes the same two taps from 0.28 to 0.77 (fit alone); adding a new *rock* action gives 0.85, but its extra gain is within error. Not yet in `newprobes.py`; do that before freezing the confirmatory test.
+- **Next:** torque-noise sweep from `tq_sweep`; then pre-register, review and run the confirmatory test of the new probes on fresh `main` seeds (510M). Also fix the two cache weaknesses in `p0_full_cond.py` and `LabSim.probe_wrist_torque`.

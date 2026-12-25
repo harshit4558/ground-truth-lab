@@ -1,10 +1,10 @@
 """E0c-A development runs: how fast do different ways of choosing actions pin down the hidden properties?
 
-  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts .venv/bin/python scripts/p0_active.py {orig|all} SHAPE [N_TEST]
+  OMP_NUM_THREADS=1 PYTHONPATH=src:scripts .venv/bin/python scripts/p0_active.py {orig|pilot3|active1} SHAPE [N_TEST]
   ... p0_active.py rel mixed [N_TEST]
     orig  the five original actions on the frozen E0b data (12,000 objects, condition G)
     rel   attached / pinned relations: five actions on the frozen E0b two-object scenes
-    all   original + new actions on the paired pilot 3 objects (needs p0_active_simulate.py)
+    pilot3, active1  original + new actions on that run's paired objects (needs p0_active_simulate.py)
 
 Orders compared: random (mean of 5), a hand checklist, the best single fixed order (learned on training objects),
 active choice (most expected information, adapts to each object), and the oracle's greedy order (sees the truth).
@@ -39,8 +39,8 @@ def data(which, shape):
         X = {p: d[f"{p}/expected/F"].astype(float) for p in e0b.PRIMS}
         return names, d["T"], X, X["push"][:, -1 - (3 if shape == "box" else 2 if shape == "cylinder" else 1) : -1]
     names = [v.name for v in e0b.variables(shape, "G")]
-    rows, _ = load("pilot3", shape)
-    orig = [r for f in sorted((WORK / "pilot3_orig").glob(f"{shape}_*.pkl")) for r in pickle.loads(f.read_bytes())]
+    rows, _ = load(which, shape)
+    orig = [r for f in sorted((WORK / f"{which}_orig").glob(f"{shape}_*.pkl")) for r in pickle.loads(f.read_bytes())]
     assert len(rows) == len(orig) and all(a["theta"] == b["theta"] for a, b in zip(rows, orig, strict=True))
     X = {p: np.array([r[p] for r in orig], float) for p in e0b.PRIMS}
     k = int(0.8 * len(rows))
