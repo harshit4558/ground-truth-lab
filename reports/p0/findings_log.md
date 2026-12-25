@@ -118,6 +118,13 @@ Pre-registered, time-boxed comparison of 7 configurations × 7 damping levels: `
   - Frozen outcomes, including HP0-2 FAIL and g's nuisance status, are unchanged.
 - **F-47.** With D-151 certificates, `robust=True` passes the E0b-G2 design on fresh draws: gate 240/240; 0 of 343 certificates lost between the settings. The E0b-G2 failure cell is certified in all 4 conditions (conditional lower CI ≥ 0.96).
 - **F-48 (post hoc).** 13 of 1,920 certificates flip between the original and fresh sentinel draws (default guess): 9 JOINT via the cluster gate (|residual corr| > 0.8) and 4 IDENT at the 0.75 bar. The cluster gate is now the main JOINT knife-edge.
+- **F-49.** E0c-0 (`joint_screen.md`): a 0.6 cluster cut-off with a 0.5–0.6 guard band cuts cluster-caused redraw flips by 73% (22 → 6; JOINT-related 22 → 8) and passes every known-answer criterion (0 wrong). It fails the pre-registered bar of ≤ 3 (outcome **DO NOT ADOPT**): 3 T2 cylinder strike variable-fits have partner correlations at 0.57–0.65, with non-Gaussian conditional gains above the two-variable bound.
+- **F-50.** Real-variable residual correlations fill 0.5–0.9 (a peak at 0.80–0.85, a trough at 0.60–0.65), so no single cut-off is free of knife-edges (within ±0.05: 52 at 0.6 vs 143 at 0.8). Most move little between sentinel draws (median range 0.016), but a few move by up to 0.15.
+- **F-51.** The screened rule's net cost in definite verdicts on the frozen studies is −4 of 4,433: 52 partial or not identifiable → inconclusive, 48 inconclusive → JOINT (JOINT certificates +50%). The "joint possible" label rises 6–7×, mostly by relabelling.
+- **F-52.** (E0c-1, verified 2026-12-25) The cut-off-free joint rule passes all 8 criteria: 0 false certificates in 340 chances, both E0b-data controls correct (0.90: 60/60; 0.70: 0/60). ADOPT for reporting. `full_cond.md` §2.
+- **F-53.** Its joint certificate is only moderately stable: 91% of joint-labelled variable-fits stay certified in all three resplits, 81% keep the joint label. Differences from D-151 and the screened rule in the resplits are within sampling uncertainty.
+- **F-54.** The conditional guess misses real joint structure near the bar and in nonlinear problems (P8 log μ_T certified 0/10 at an exact 0.801). "Not shown" is not "not joint".
+- **F-55.** `LabSim.probe_wrist_torque` returns raw half-angle weld rows, twice the physical torque and in the probe frame. No E0b study used it. `newprobes.Rec.wrench` converts it (matches lever × weight). The LabSim function itself is not yet fixed.
 
 ## Deviations from the Phase 0 spec (so far)
 - Four walls instead of three (keeps objects in the arena). Cosmetic.

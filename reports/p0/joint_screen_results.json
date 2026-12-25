@@ -1,0 +1,7504 @@
+{
+ "meta": {
+  "date": "2026-12-21 14:34",
+  "wall_s": 0.0,
+  "study": true,
+  "prereg_sha": "22a96231ed1f46a0c45ff706384caea54857241054f5ff5644e53514fdcdbede",
+  "script_sha": "b178d478a70f5f605f1bb12e1e704a1f50a61b4895280d14aff6f1f6a119d96f",
+  "reanalysis": "deviation 2: member names in integrity checks",
+  "reanalysis_sha": "18682a4436878ae105ba001b707dba09b3c3f04aea5a501248ed00f9cb3e645d",
+  "overall": "DO NOT ADOPT"
+ },
+ "K": {
+  "integrity_mismatch": [],
+  "validity": [
+   {
+    "problem": "P2",
+    "var": "log m",
+    "cond_true": 0.9967565634052921,
+    "mean": 0.9966417176251197,
+    "sd": 0.00016435648492342398,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P2",
+    "var": "log \u03bc",
+    "cond_true": 0.9967565634052921,
+    "mean": 0.996668039524744,
+    "sd": 0.0001719915968495728,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P7",
+    "var": "log a (wide)",
+    "cond_true": 0.99456827706479,
+    "mean": 0.9943698071119966,
+    "sd": 0.0002864770885420771,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P7",
+    "var": "log b (narrow)",
+    "cond_true": 0.7692274692708831,
+    "mean": 0.7536525048755772,
+    "sd": 0.014710451613064335,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B1 knife-edge: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.8996216059203448,
+    "sd": 0.006036552161137823,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B1 knife-edge: b",
+    "cond_true": 0.9891304347826086,
+    "mean": 0.9891556502025498,
+    "sd": 0.0007326847993246136,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B2 low loading: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.8962604900097038,
+    "sd": 0.003995609806469201,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B2 low loading: b",
+    "cond_true": 0.9974489795918368,
+    "mean": 0.9974454728543078,
+    "sd": 0.00011048458572603326,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B3 cond 0.70: a",
+    "cond_true": 0.7000000000000001,
+    "mean": 0.6934592995918507,
+    "sd": 0.018200297322062898,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B3 cond 0.70: b",
+    "cond_true": 0.95,
+    "mean": 0.9486390389076979,
+    "sd": 0.00226133239494017,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B4 corr 0.80: a",
+    "cond_true": 0.8999999999999999,
+    "mean": 0.9002155212534471,
+    "sd": 0.004519697399802884,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P10",
+    "var": "B4 corr 0.80: b",
+    "cond_true": 0.7111111111111111,
+    "mean": 0.7072829076840794,
+    "sd": 0.014553060715931663,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P11",
+    "var": "log a (wide)",
+    "cond_true": 0.9922251978313309,
+    "mean": 0.9921170423264243,
+    "sd": 0.0003889470338980742,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P11",
+    "var": "log b (narrow)",
+    "cond_true": 0.6959145967927632,
+    "mean": 0.6844906572135697,
+    "sd": 0.012484630019390845,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C1 mid corr joint: a",
+    "cond_true": 0.8215,
+    "mean": 0.8197842757195601,
+    "sd": 0.008711787505694027,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C1 mid corr joint: b",
+    "cond_true": 0.5964698721850272,
+    "mean": 0.5883391933949739,
+    "sd": 0.01535821478196579,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C2 at screen: a",
+    "cond_true": 0.776,
+    "mean": 0.7716957203073592,
+    "sd": 0.014965331448149174,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C2 at screen: b",
+    "cond_true": 0.46391752577319584,
+    "mean": 0.46705697609872343,
+    "sd": 0.02567723751245741,
+    "lo_le_true": 9,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C3 mid corr cond 0.70: a",
+    "cond_true": 0.7,
+    "mean": 0.6983159236805274,
+    "sd": 0.012263895120369525,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C3 mid corr cond 0.70: b",
+    "cond_true": 0.7,
+    "mean": 0.7059743561165002,
+    "sd": 0.012056772104393631,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C4 above screen: a",
+    "cond_true": 0.834688,
+    "mean": 0.8308805904449349,
+    "sd": 0.00634254242828183,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C4 above screen: b",
+    "cond_true": 0.49072228185861066,
+    "mean": 0.4914749987354748,
+    "sd": 0.017139640598894276,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C5 below screen: a",
+    "cond_true": 0.8047,
+    "mean": 0.8053471725908391,
+    "sd": 0.009174417469147952,
+    "lo_le_true": 10,
+    "J1": true
+   },
+   {
+    "problem": "P12",
+    "var": "C5 below screen: b",
+    "cond_true": 0.37591649061762156,
+    "mean": 0.38373252325415486,
+    "sd": 0.03176818175161478,
+    "lo_le_true": 10,
+    "J1": true
+   }
+  ],
+  "hybrid": [
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b81 strong",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b82 weak",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P1",
+    "var": "\u03b83 absent",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P2",
+    "var": "log m",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "joint only": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "joint only"
+   },
+   {
+    "label": "round3",
+    "problem": "P2",
+    "var": "log \u03bc",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "joint only": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "joint only"
+   },
+   {
+    "label": "round3",
+    "problem": "P3a",
+    "var": "z",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P3b",
+    "var": "z",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P4",
+    "var": "\u03bc",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u strong",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u partial",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u nonlinear",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null0",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null1",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null2",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null3",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null4",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "g observed",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "g null",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null5",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P5",
+    "var": "u null6",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P6",
+    "var": "log m strong",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P6",
+    "var": "log m weak",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P7",
+    "var": "log a (wide)",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P7",
+    "var": "log b (narrow)",
+    "known": "joint only",
+    "verdicts": {
+     "inconclusive": 8,
+     "joint only": 2
+    },
+    "verdicts_d151": {
+     "inconclusive": 8,
+     "joint only": 2
+    },
+    "definite": 2,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "joint only"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log m",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 7,
+    "cluster_08": 0,
+    "guard_band": 3,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log \u03bc_s",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 7,
+    "cluster_08": 0,
+    "guard_band": 3,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "log \u03bc_T (narrow)",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "p (masked by abort)",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "r (stress, c\u22480.67)",
+    "known": "partial",
+    "verdicts": {
+     "partial": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": true,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null0",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null1",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null2",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null3",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null4",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "u null5",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 8,
+     "inconclusive": 2
+    },
+    "verdicts_d151": {
+     "not identifiable": 8,
+     "inconclusive": 2
+    },
+    "definite": 8,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P8",
+    "var": "g null",
+    "known": "not identifiable",
+    "verdicts": {
+     "not identifiable": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "round3",
+    "problem": "P9",
+    "var": "z (target)",
+    "known": "partial",
+    "verdicts": {
+     "partial": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "partial": 9,
+     "inconclusive": 1
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B1 knife-edge: a",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "joint only": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "joint only"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B1 knife-edge: b",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B2 low loading: a",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "joint only": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "joint only"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B2 low loading: b",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 10,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B3 cond 0.70: a",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "inconclusive": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 9,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B3 cond 0.70: b",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 9,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B4 corr 0.80: a",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "joint only": 6,
+     "inconclusive": 4
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 6,
+    "guard_band": 0,
+    "known_d151": "joint only/partial"
+   },
+   {
+    "label": "joint",
+    "problem": "P10",
+    "var": "B4 corr 0.80: b",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "inconclusive": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 6,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P11",
+    "var": "log a (wide)",
+    "known": "identifiable",
+    "verdicts": {
+     "identifiable": 10
+    },
+    "verdicts_d151": {
+     "identifiable": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 9,
+    "guard_band": 0,
+    "known_d151": "identifiable"
+   },
+   {
+    "label": "joint",
+    "problem": "P11",
+    "var": "log b (narrow)",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "inconclusive": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": true,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 9,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C1 mid corr joint: a",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 10,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C1 mid corr joint: b",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "inconclusive": 9,
+     "not identifiable": 1
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C2 at screen: a",
+    "known": "partial/joint only",
+    "verdicts": {
+     "inconclusive": 7,
+     "joint only": 3
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 3,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 8,
+    "cluster_08": 0,
+    "guard_band": 2,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C2 at screen: b",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 7,
+     "inconclusive": 3
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 8,
+    "cluster_08": 0,
+    "guard_band": 2,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C3 mid corr cond 0.70: a",
+    "known": "partial",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C3 mid corr cond 0.70: b",
+    "known": "partial",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "partial": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 10,
+    "cluster_08": 0,
+    "guard_band": 0,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C4 above screen: a",
+    "known": "joint only",
+    "verdicts": {
+     "joint only": 9,
+     "inconclusive": 1
+    },
+    "verdicts_d151": {
+     "inconclusive": 10
+    },
+    "definite": 9,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 9,
+    "cluster_08": 0,
+    "guard_band": 1,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C4 above screen: b",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 9,
+    "cluster_08": 0,
+    "guard_band": 1,
+    "known_d151": "not identifiable"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C5 below screen: a",
+    "known": "partial/joint only",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "inconclusive": 10
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 10,
+    "known_d151": "partial"
+   },
+   {
+    "label": "screen",
+    "problem": "P12",
+    "var": "C5 below screen: b",
+    "known": "not identifiable",
+    "verdicts": {
+     "inconclusive": 10
+    },
+    "verdicts_d151": {
+     "not identifiable": 9,
+     "inconclusive": 1
+    },
+    "definite": 0,
+    "wrong_definite": 0,
+    "wrong_reps": [],
+    "wrong_d151": 0,
+    "null": false,
+    "stress": false,
+    "cluster_screen": 0,
+    "cluster_08": 0,
+    "guard_band": 10,
+    "known_d151": "not identifiable"
+   }
+  ],
+  "summary_round3": {
+   "all": {
+    "n": 370,
+    "definite": 353,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.008063884741748342
+   },
+   "non-null": {
+    "n": 190,
+    "definite": 189,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.01564336334230715
+   },
+   "non-null excl. stress": {
+    "n": 180,
+    "definite": 179,
+    "wrong": 0,
+    "wrong_rate_upper95": 0.016505228195662733
+   },
+   "C1_pass": true,
+   "replicates_with_wrong": 0,
+   "null": {
+    "n": 180,
+    "definite": 164
+   },
+   "below_floor": [],
+   "C2a": true,
+   "C2b": true,
+   "C2c": true,
+   "C2_pass": true
+  },
+  "power": {
+   "P2 log m": 10,
+   "P2 log \u03bc": 10,
+   "P10 B1 a": 10,
+   "P10 B2 a": 10,
+   "P10 B4 a": 10,
+   "P12 C1 a": 10,
+   "P10 B1 b": 10,
+   "P10 B2 b": 10,
+   "P10 B3 b": 10,
+   "P11 log a": 10
+  },
+  "J1": true,
+  "J2": true,
+  "J2_wrong": 0,
+  "J3": true,
+  "J4": true,
+  "rule_ok": true
+ },
+ "S_integrity": [],
+ "S": {
+  "flips": [
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.4625482455531785,
+     0.44227438550969966
+    ],
+    "corr": {
+     "log_m": [
+      -0.818,
+      -0.797
+     ]
+    },
+    "pair_lo": [
+     0.9412027100824345,
+     null
+    ],
+    "cond_lo": [
+     0.8955043284951903,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.44227438550969966,
+     0.44770543259176
+    ],
+    "corr": {
+     "log_m": [
+      -0.797,
+      -0.808
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9332946408841343
+    ],
+    "cond_lo": [
+     null,
+     0.8945608224551003
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4881167171335735,
+     0.5002120195460488
+    ],
+    "corr": {
+     "log_tau": [
+      -0.691,
+      -0.843
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9767343915470627
+    ],
+    "cond_lo": [
+     null,
+     0.9694388094776007
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4881167171335735,
+     0.4983268790485421
+    ],
+    "corr": {
+     "log_tau": [
+      -0.691,
+      -0.841
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9749002446602826
+    ],
+    "cond_lo": [
+     null,
+     0.9703306044169715
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7509390721800032,
+     0.7446045833710625
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7521642878349178,
+     0.7446045833710625
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7556595982961891,
+     0.7483459131364939
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7483459131364939,
+     0.7557899499742311
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0n",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5207889936793748,
+     0.5230909464992041
+    ],
+    "corr": {
+     "log_tau": [
+      -0.724,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9755278270145963
+    ],
+    "cond_lo": [
+     null,
+     0.9683330533739167
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5151766722990665,
+     0.5230909464992041
+    ],
+    "corr": {
+     "log_tau": [
+      -0.726,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9755278270145963
+    ],
+    "cond_lo": [
+     null,
+     0.9683330533739167
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.47381587935806396,
+     0.4727623278988656
+    ],
+    "corr": {
+     "log_m": [
+      -0.804,
+      -0.791
+     ]
+    },
+    "pair_lo": [
+     0.9275063920634422,
+     null
+    ],
+    "cond_lo": [
+     0.8687809617740736,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4727623278988656,
+     0.48559697247055744
+    ],
+    "corr": {
+     "log_m": [
+      -0.791,
+      -0.805
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9301699649795484
+    ],
+    "cond_lo": [
+     null,
+     0.8718662125926407
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.755558819575076,
+     0.7477667373270369
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7477667373270369,
+     0.7614923091795498
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.46928818477307704,
+     0.49009292747660876
+    ],
+    "corr": {
+     "log_tau": [
+      -0.881,
+      -0.764
+     ]
+    },
+    "pair_lo": [
+     0.9789723085809039,
+     null
+    ],
+    "cond_lo": [
+     0.9014030218194207,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.49009292747660876,
+     0.4697610641721039
+    ],
+    "corr": {
+     "log_tau": [
+      -0.764,
+      -0.881
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9789956061622848
+    ],
+    "cond_lo": [
+     null,
+     0.9067909259110236
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5179145059658747,
+     0.5108775650894817
+    ],
+    "corr": {
+     "log_tau": [
+      -0.803,
+      -0.78
+     ]
+    },
+    "pair_lo": [
+     0.9752080122859882,
+     null
+    ],
+    "cond_lo": [
+     0.9731200646317785,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5108775650894817,
+     0.514904735867319
+    ],
+    "corr": {
+     "log_tau": [
+      -0.78,
+      -0.817
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9757987108115126
+    ],
+    "cond_lo": [
+     null,
+     0.975252141709742
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.48225724024997063,
+     0.4891782001485929
+    ],
+    "corr": {
+     "log_m": [
+      -0.809,
+      -0.791
+     ]
+    },
+    "pair_lo": [
+     0.930130277058074,
+     null
+    ],
+    "cond_lo": [
+     0.8725592670985668,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4891782001485929,
+     0.48786786091777967
+    ],
+    "corr": {
+     "log_m": [
+      -0.791,
+      -0.81
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9324897339711915
+    ],
+    "cond_lo": [
+     null,
+     0.8711340597370134
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7562485736754709,
+     0.7457302131391907
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7457302131391907,
+     0.760961412915868
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7516734992866438,
+     0.7491342158149146
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7491342158149146,
+     0.7518233074666592
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.4787745545703536,
+     0.48405588626570273
+    ],
+    "corr": {
+     "log_m": [
+      -0.809,
+      -0.788
+     ]
+    },
+    "pair_lo": [
+     0.9303358227057844,
+     null
+    ],
+    "cond_lo": [
+     0.8720198948086042,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.48405588626570273,
+     0.4821446764215317
+    ],
+    "corr": {
+     "log_m": [
+      -0.788,
+      -0.804
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9298594288401251
+    ],
+    "cond_lo": [
+     null,
+     0.8698139978900051
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.47570727113650296,
+     0.47677231511393037
+    ],
+    "corr": {
+     "log_tau": [
+      -0.805,
+      -0.79
+     ]
+    },
+    "pair_lo": [
+     0.9643995170204375,
+     null
+    ],
+    "cond_lo": [
+     0.8678510613580053,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.47677231511393037,
+     0.4854335227921888
+    ],
+    "corr": {
+     "log_tau": [
+      -0.79,
+      -0.81
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9650176473403299
+    ],
+    "cond_lo": [
+     null,
+     0.8628647176819738
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.747916309756548,
+     0.7581763269429557
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7445736740566239,
+     0.7581763269429557
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.48385705408864704,
+     0.4783545951259597
+    ],
+    "corr": {
+     "log_tau": [
+      -0.75,
+      -0.817
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9649616125285068
+    ],
+    "cond_lo": [
+     null,
+     0.8770006585302761
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.47615428301705737,
+     0.4783545951259597
+    ],
+    "corr": {
+     "log_tau": [
+      -0.766,
+      -0.817
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9649616125285068
+    ],
+    "cond_lo": [
+     null,
+     0.8770006585302761
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4341996189171086,
+     0.4210648335874333
+    ],
+    "corr": {
+     "log_tau": [
+      -0.798,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9679660489712296
+    ],
+    "cond_lo": [
+     null,
+     0.8714480117537163
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4341996189171086,
+     0.43460679173873495
+    ],
+    "corr": {
+     "log_tau": [
+      -0.798,
+      -0.803
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9696822691870676
+    ],
+    "cond_lo": [
+     null,
+     0.8723565433137747
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7509390721800032,
+     0.7446045833710625
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7521642878349178,
+     0.7446045833710625
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.755558819575076,
+     0.7477667373270369
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7477667373270369,
+     0.7614923091795498
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7562485736754709,
+     0.7457302131391907
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7457302131391907,
+     0.760961412915868
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7516734992866438,
+     0.7491342158149146
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7491342158149146,
+     0.7518233074666592
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.7368870164765471,
+     0.7311227552174755
+    ],
+    "corr": {
+     "log_m": [
+      -0.635,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.9625206929023258,
+     null
+    ],
+    "cond_lo": [
+     0.8974711328960229,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.7377274688436187,
+     0.7311227552174755
+    ],
+    "corr": {
+     "log_m": [
+      -0.649,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.9631948167879348,
+     null
+    ],
+    "cond_lo": [
+     0.895731448854912,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5771250931111844,
+     0.555450804158323
+    ],
+    "corr": {
+     "log_m": [
+      0.606,
+      0.565
+     ]
+    },
+    "pair_lo": [
+     0.9623409933478824,
+     null
+    ],
+    "cond_lo": [
+     0.8031217162526001,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5760814016017823,
+     0.555450804158323
+    ],
+    "corr": {
+     "log_m": [
+      0.619,
+      0.565
+     ]
+    },
+    "pair_lo": [
+     0.9615060417681611,
+     null
+    ],
+    "cond_lo": [
+     0.7984582795221806,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|V|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.6613955880105183,
+     0.6662029803186493
+    ],
+    "corr": {
+     "log_tau": [
+      -0.608,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.8280844274507723,
+     null
+    ],
+    "cond_lo": [
+     0.8071391380139884,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|V|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.6662029803186493,
+     0.6571647337906662
+    ],
+    "corr": {
+     "log_tau": [
+      -0.597,
+      -0.612
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.8265828042600629
+    ],
+    "cond_lo": [
+     null,
+     0.8219480749540772
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "cond bar",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.36301410030073966,
+     0.3593157664126272
+    ],
+    "corr": {
+     "log_tau": [
+      0.714,
+      0.715
+     ]
+    },
+    "pair_lo": [
+     0.9272149445968021,
+     0.9285916132110215
+    ],
+    "cond_lo": [
+     0.749681672309934,
+     0.7597142672324305
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "cond bar",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.36301410030073966,
+     0.36335342785298
+    ],
+    "corr": {
+     "log_tau": [
+      0.714,
+      0.716
+     ]
+    },
+    "pair_lo": [
+     0.9272149445968021,
+     0.928318298708073
+    ],
+    "cond_lo": [
+     0.749681672309934,
+     0.7595940991738781
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.747916309756548,
+     0.7581763269429557
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "default",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7445736740566239,
+     0.7581763269429557
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.46255089728570487,
+     0.4422894666847839
+    ],
+    "corr": {
+     "log_m": [
+      -0.818,
+      -0.797
+     ]
+    },
+    "pair_lo": [
+     0.94125319955736,
+     null
+    ],
+    "cond_lo": [
+     0.8955154239420681,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "A|K|box|push|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4422894666847839,
+     0.44773087731446404
+    ],
+    "corr": {
+     "log_m": [
+      -0.797,
+      -0.808
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9333062672855624
+    ],
+    "cond_lo": [
+     null,
+     0.8945667693002401
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4884333409631252,
+     0.5002248933340421
+    ],
+    "corr": {
+     "log_tau": [
+      -0.692,
+      -0.843
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9769484510749067
+    ],
+    "cond_lo": [
+     null,
+     0.9694432830715118
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|box|lift+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4884333409631252,
+     0.4982740745348557
+    ],
+    "corr": {
+     "log_tau": [
+      -0.692,
+      -0.841
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9752717915452008
+    ],
+    "cond_lo": [
+     null,
+     0.9702609353352234
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.750941462136061,
+     0.744599183440356
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7521570490081301,
+     0.744599183440356
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7556616065484943,
+     0.7483492304933653
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7483492304933653,
+     0.75579322568764
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T0n",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5216696748337323,
+     0.5232366379590387
+    ],
+    "corr": {
+     "log_tau": [
+      -0.724,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9756183255958742
+    ],
+    "cond_lo": [
+     null,
+     0.9683708322349355
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5157111214680357,
+     0.5232366379590387
+    ],
+    "corr": {
+     "log_tau": [
+      -0.726,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9756183255958742
+    ],
+    "cond_lo": [
+     null,
+     0.9683708322349355
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.4738494939795987,
+     0.4727633021983512
+    ],
+    "corr": {
+     "log_m": [
+      -0.804,
+      -0.791
+     ]
+    },
+    "pair_lo": [
+     0.9275143132235456,
+     null
+    ],
+    "cond_lo": [
+     0.8688996161175837,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4727633021983512,
+     0.4855985000628371
+    ],
+    "corr": {
+     "log_m": [
+      -0.791,
+      -0.804
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9301668584176833
+    ],
+    "cond_lo": [
+     null,
+     0.871905252548177
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7556384079961713,
+     0.7477929989594407
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7477929989594407,
+     0.7615517066082692
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.4701247465073514,
+     0.49011423973141827
+    ],
+    "corr": {
+     "log_tau": [
+      -0.881,
+      -0.764
+     ]
+    },
+    "pair_lo": [
+     0.9789914803681917,
+     null
+    ],
+    "cond_lo": [
+     0.9013381900955865,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.49011423973141827,
+     0.4704333081671067
+    ],
+    "corr": {
+     "log_tau": [
+      -0.764,
+      -0.881
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9790344191817258
+    ],
+    "cond_lo": [
+     null,
+     0.9067401376369123
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5182610497096931,
+     0.5113208704984756
+    ],
+    "corr": {
+     "log_tau": [
+      -0.803,
+      -0.78
+     ]
+    },
+    "pair_lo": [
+     0.9755986822143968,
+     null
+    ],
+    "cond_lo": [
+     0.972878834376933,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|drop+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.5113208704984756,
+     0.5149602516187707
+    ],
+    "corr": {
+     "log_tau": [
+      -0.78,
+      -0.818
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.975797257277869
+    ],
+    "cond_lo": [
+     null,
+     0.9752528757082424
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.48240805900911116,
+     0.4891823703793196
+    ],
+    "corr": {
+     "log_m": [
+      -0.809,
+      -0.791
+     ]
+    },
+    "pair_lo": [
+     0.9301358456890649,
+     null
+    ],
+    "cond_lo": [
+     0.8725644403924095,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4891823703793196,
+     0.4878875199948556
+    ],
+    "corr": {
+     "log_m": [
+      -0.791,
+      -0.81
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9325005023494103
+    ],
+    "cond_lo": [
+     null,
+     0.8711858697945561
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7563509234690358,
+     0.7457558398877902
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7457558398877902,
+     0.7609523031617061
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.751675898424192,
+     0.7491507997146024
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7491507997146024,
+     0.7518368676631156
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.47876873848944496,
+     0.48407648544254545
+    ],
+    "corr": {
+     "log_m": [
+      -0.809,
+      -0.788
+     ]
+    },
+    "pair_lo": [
+     0.9303525275132805,
+     null
+    ],
+    "cond_lo": [
+     0.8722316172261615,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.48407648544254545,
+     0.48220259042629693
+    ],
+    "corr": {
+     "log_m": [
+      -0.788,
+      -0.804
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9298926474338574
+    ],
+    "cond_lo": [
+     null,
+     0.8697858869689722
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.47575229092874105,
+     0.47685223039927316
+    ],
+    "corr": {
+     "log_tau": [
+      -0.805,
+      -0.79
+     ]
+    },
+    "pair_lo": [
+     0.9644177983045731,
+     null
+    ],
+    "cond_lo": [
+     0.8677642746781529,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.47685223039927316,
+     0.4854243289411466
+    ],
+    "corr": {
+     "log_tau": [
+      -0.79,
+      -0.81
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9650206334690544
+    ],
+    "cond_lo": [
+     null,
+     0.8628604012927504
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7479832330740851,
+     0.7581902309574599
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7446629598066791,
+     0.7581902309574599
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4838855648632134,
+     0.4783893450601752
+    ],
+    "corr": {
+     "log_tau": [
+      -0.751,
+      -0.817
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9650067335931406
+    ],
+    "cond_lo": [
+     null,
+     0.8768257512572999
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.4762418693540418,
+     0.4783893450601752
+    ],
+    "corr": {
+     "log_tau": [
+      -0.766,
+      -0.817
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9650067335931406
+    ],
+    "cond_lo": [
+     null,
+     0.8768257512572999
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.43421057207478125,
+     0.421054143822405
+    ],
+    "corr": {
+     "log_tau": [
+      -0.799,
+      -0.816
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9680047416597913
+    ],
+    "cond_lo": [
+     null,
+     0.871343105430948
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "D-151",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|sphere|push+press|F|expected|primary|",
+    "var": "zeta",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.43421057207478125,
+     0.4346281617127017
+    ],
+    "corr": {
+     "log_tau": [
+      -0.799,
+      -0.803
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.9696893822614753
+    ],
+    "cond_lo": [
+     null,
+     0.8723102625089755
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.750941462136061,
+     0.744599183440356
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T0",
+    "key": "P|K|sphere|strike+lift|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7521570490081301,
+     0.744599183440356
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7556384079961713,
+     0.7477929989594407
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T0n",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7477929989594407,
+     0.7615517066082692
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.7563509234690358,
+     0.7457558398877902
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7457558398877902,
+     0.7609523031617061
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "IDENT",
+     ""
+    ],
+    "g_lo": [
+     0.751675898424192,
+     0.7491507997146024
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T1",
+    "key": "P|K|sphere|strike+drop|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7491507997146024,
+     0.7518368676631156
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.7368878528921056,
+     0.7311302956792407
+    ],
+    "corr": {
+     "log_m": [
+      -0.635,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.9625209703791899,
+     null
+    ],
+    "cond_lo": [
+     0.8974724510135412,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.7377280144692597,
+     0.7311302956792407
+    ],
+    "corr": {
+     "log_m": [
+      -0.649,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.9631956687634552,
+     null
+    ],
+    "cond_lo": [
+     0.895733161166644,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5771290274484235,
+     0.5554546535829964
+    ],
+    "corr": {
+     "log_m": [
+      0.605,
+      0.565
+     ]
+    },
+    "pair_lo": [
+     0.9623411580997644,
+     null
+    ],
+    "cond_lo": [
+     0.8031232664458575,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|F|expected|primary|",
+    "var": "log_tau",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.5760743389346776,
+     0.5554546535829964
+    ],
+    "corr": {
+     "log_m": [
+      0.619,
+      0.565
+     ]
+    },
+    "pair_lo": [
+     0.961506371335079,
+     null
+    ],
+    "cond_lo": [
+     0.7984559657927108,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|V|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "JOINT",
+     ""
+    ],
+    "g_lo": [
+     0.661393975994332,
+     0.6662039043763168
+    ],
+    "corr": {
+     "log_tau": [
+      -0.608,
+      -0.597
+     ]
+    },
+    "pair_lo": [
+     0.8280858905452476,
+     null
+    ],
+    "cond_lo": [
+     0.8071435219824895,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "A|K|cylinder|strike|V|expected|primary|",
+    "var": "log_mu_s",
+    "cause": "cluster",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.6662039043763168,
+     0.6571717019958643
+    ],
+    "corr": {
+     "log_tau": [
+      -0.597,
+      -0.612
+     ]
+    },
+    "pair_lo": [
+     null,
+     0.8265841626844841
+    ],
+    "cond_lo": [
+     null,
+     0.8219480621325029
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g3",
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "cond bar",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.36301365648272804,
+     0.35932185356660507
+    ],
+    "corr": {
+     "log_tau": [
+      0.713,
+      0.711
+     ]
+    },
+    "pair_lo": [
+     0.9271829092789766,
+     0.928563980730575
+    ],
+    "cond_lo": [
+     0.7496835203422143,
+     0.7597019408084763
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "A|K|sphere|press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "cond bar",
+    "cert": [
+     "",
+     "JOINT"
+    ],
+    "g_lo": [
+     0.36301365648272804,
+     0.3633469845383496
+    ],
+    "corr": {
+     "log_tau": [
+      0.713,
+      0.713
+     ]
+    },
+    "pair_lo": [
+     0.9271829092789766,
+     0.9283164022599006
+    ],
+    "cond_lo": [
+     0.7496835203422143,
+     0.759691955458081
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "orig-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7479832330740851,
+     0.7581902309574599
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   },
+   {
+    "setting": "robust",
+    "rule": "screen",
+    "pair": "g3-g4",
+    "cond": "T2",
+    "key": "P|K|box|strike+press|F|expected|primary|",
+    "var": "log_m",
+    "cause": "IDENT bar",
+    "cert": [
+     "",
+     "IDENT"
+    ],
+    "g_lo": [
+     0.7446629598066791,
+     0.7581902309574599
+    ],
+    "corr": {},
+    "pair_lo": [
+     null,
+     null
+    ],
+    "cond_lo": [
+     null,
+     null
+    ]
+   }
+  ],
+  "counts": {
+   "default D-151": {
+    "g3-g4 | IDENT bar": 6,
+    "g3-g4 | cluster": 9,
+    "orig-g3 | IDENT bar": 4,
+    "orig-g3 | cluster": 9,
+    "orig-g4 | IDENT bar": 2,
+    "orig-g4 | cluster": 4
+   },
+   "default screen": {
+    "g3-g4 | IDENT bar": 5,
+    "g3-g4 | cluster": 3,
+    "orig-g3 | IDENT bar": 3,
+    "orig-g3 | cluster": 1,
+    "orig-g3 | cond bar": 1,
+    "orig-g4 | IDENT bar": 2,
+    "orig-g4 | cluster": 2,
+    "orig-g4 | cond bar": 1
+   },
+   "robust D-151": {
+    "g3-g4 | IDENT bar": 6,
+    "g3-g4 | cluster": 9,
+    "orig-g3 | IDENT bar": 4,
+    "orig-g3 | cluster": 9,
+    "orig-g4 | IDENT bar": 2,
+    "orig-g4 | cluster": 4
+   },
+   "robust screen": {
+    "g3-g4 | IDENT bar": 5,
+    "g3-g4 | cluster": 3,
+    "orig-g3 | IDENT bar": 3,
+    "orig-g3 | cluster": 1,
+    "orig-g3 | cond bar": 1,
+    "orig-g4 | IDENT bar": 2,
+    "orig-g4 | cluster": 2,
+    "orig-g4 | cond bar": 1
+   }
+  },
+  "gate_fail": [],
+  "joint_certs": {
+   "default D-151": 172,
+   "default screen": 257,
+   "robust D-151": 172,
+   "robust screen": 257
+  },
+  "unique_unstable": {
+   "default D-151": 17,
+   "default screen": 9,
+   "robust D-151": 17,
+   "robust screen": 9
+  },
+  "ident_bar_cluster_diff": {
+   "default D-151": 0,
+   "default screen": 0,
+   "robust D-151": 0,
+   "robust screen": 0
+  },
+  "gated_flips": {
+   "default D-151": 66,
+   "default screen": 54,
+   "robust D-151": 34,
+   "robust screen": 18
+  },
+  "n_cluster": {
+   "default D-151": 22,
+   "default screen": 6,
+   "robust D-151": 22,
+   "robust screen": 6
+  },
+  "n_joint_related": {
+   "default D-151": 22,
+   "default screen": 8,
+   "robust D-151": 22,
+   "robust screen": 8
+  },
+  "F48_reproduced": true,
+  "F48_counts": {
+   "cluster gone": 7,
+   "cluster new": 2,
+   "IDENT bar": 4
+  },
+  "knife_edge": {
+   "0.5": 134,
+   "0.6": 52,
+   "0.8": 143
+  },
+  "S1": false,
+  "S2": true,
+  "S3": true,
+  "guard_flips": {
+   "robust, 3 draw pairs": 14
+  },
+  "corr_hist": {
+   "0.00\u20130.30": 19619,
+   "0.30\u20130.40": 234,
+   "0.40\u20130.50": 159,
+   "0.50\u20130.55": 73,
+   "0.55\u20130.60": 36,
+   "0.60\u20130.65": 15,
+   "0.65\u20130.70": 22,
+   "0.70\u20130.75": 33,
+   "0.75\u20130.80": 39,
+   "0.80\u20130.85": 102,
+   "0.85\u20130.90": 52,
+   "0.90\u20131.00": 16
+  }
+ },
+ "E": {
+  "integrity_mismatch": [],
+  "changes": {
+   "v2": [
+    {
+     "study_cond": "",
+     "key": "A|K|box|push|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.581725563949989,
+      0.5488028545825765,
+      0.6149764259286138
+     ],
+     "pair": [
+      0.807708752265862,
+      0.7870734909860179,
+      0.8258068722959108
+     ],
+     "w": [
+      0.8304597821797259,
+      0.5570785852839816
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|box|push|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.7428616587582586,
+      0.7201818196541622,
+      0.766018392980432
+     ],
+     "pair": [
+      0.9151226970434267,
+      0.9034038067976126,
+      0.9250201137094786
+     ],
+     "w": [
+      0.8590103823129929,
+      0.5119581653597155
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|box|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4426813292048297,
+      0.39326720777988317,
+      0.48448528207151387
+     ],
+     "pair": [
+      0.9151226970434267,
+      0.904107307268566,
+      0.9246317867971521
+     ],
+     "w": [
+      0.5119581653597155,
+      0.8590103823129929
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|box|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.43185967680982007,
+      0.38619047356716607,
+      0.4786615035744912
+     ],
+     "pair": [
+      0.9671004146784554,
+      0.9621856500590252,
+      0.9707272189636686
+     ],
+     "w": [
+      0.3900768148504446,
+      0.9207823187464733
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|box|press|F|optimistic|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.35466802360245,
+      0.29501165935337625,
+      0.4082846058348471
+     ],
+     "pair": [
+      0.9262233077832231,
+      0.9088653119797174,
+      0.9416343476700549
+     ],
+     "w": [
+      0.3099901146792683,
+      0.9507397797510809
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|box|press|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.1261700985615577,
+      0.06936626645186456,
+      0.18224525419121432
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|push|F|pessimistic|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3567689278304036,
+      0.30991699045856264,
+      0.40787305860153233
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6258437432561919,
+      0.5924448917604979,
+      0.6561114626635053
+     ],
+     "pair": [
+      0.9177574972846289,
+      0.9042668650671538,
+      0.9285412444767381
+     ],
+     "w": [
+      0.5106563578485535,
+      0.8597849057693733
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|V|optimistic|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6924479219874177,
+      0.6623166281303715,
+      0.7215479112019171
+     ],
+     "pair": [
+      0.845567691550962,
+      0.8303114538978782,
+      0.8603655564690341
+     ],
+     "w": [
+      0.868985346260353,
+      0.49483781988119563
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|V|optimistic|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.355100095642499,
+      0.3054954016990978,
+      0.40064939884038375
+     ],
+     "pair": [
+      0.845567691550962,
+      0.8304173619777765,
+      0.8604853220505551
+     ],
+     "w": [
+      0.49483781988119563,
+      0.868985346260353
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3470538160918786,
+      0.2950637102890728,
+      0.3954457339821103
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|F|pessimistic|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3635725865559729,
+      0.3061521872716998,
+      0.4138010427811568
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|press|F|optimistic|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.37812104291962445,
+      0.3269172295727406,
+      0.4229690279830115
+     ],
+     "pair": [
+      0.9599370946848959,
+      0.9513503144708297,
+      0.9662805781885847
+     ],
+     "w": [
+      0.35037672802052383,
+      0.9366088556391252
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|press|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.051620328312999786,
+      -0.009554390294375931,
+      0.10642806446089878
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.4245466269998358,
+      0.3822046042253843,
+      0.46679735121847293
+     ],
+     "pair": [
+      0.9325734084605672,
+      0.9258798442171982,
+      0.9386585590770429
+     ],
+     "w": [
+      0.3559935696467919,
+      0.9344884046204824
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|sphere|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.40481975099402745,
+      0.36271267067139334,
+      0.4509556840406304
+     ],
+     "pair": [
+      0.9619186236670183,
+      0.958583399969827,
+      0.9650272324846004
+     ],
+     "w": [
+      0.3879510184835463,
+      0.9216799917854239
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|sphere|press|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.13381080186077843,
+      0.07964715880342998,
+      0.18825672293919268
+     ],
+     "pair": [
+      0.9051909849035421,
+      0.8971965440968662,
+      0.9123714555532307
+     ],
+     "w": [
+      0.28222766993125803,
+      0.9593474565167579
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|sphere|press|F|optimistic|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6480597194176614,
+      0.6186010496175539,
+      0.6771795670247004
+     ],
+     "pair": [
+      0.9540464365446705,
+      0.9491241450818179,
+      0.9587029904532116
+     ],
+     "w": [
+      0.40253928592848454,
+      0.9154027109880033
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|push|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.5535139564488186,
+      0.5170558775539718,
+      0.5861560804076412
+     ],
+     "pair": [
+      0.781472726404189,
+      0.7596610504366592,
+      0.8020480241215385
+     ],
+     "w": [
+      0.8285907722995877,
+      0.55985474192863
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|push|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.7259129609209117,
+      0.7029732171725729,
+      0.74807183979798
+     ],
+     "pair": [
+      0.9033175949760914,
+      0.8929540771036039,
+      0.913204899212528
+     ],
+     "w": [
+      0.8408497004755646,
+      0.5412686774700279
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.41199997367177843,
+      0.3618642163714706,
+      0.46092639470895735
+     ],
+     "pair": [
+      0.9033175949760914,
+      0.8926204019877693,
+      0.913091682772843
+     ],
+     "w": [
+      0.5412686774700279,
+      0.8408497004755646
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|push|F|optimistic|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6106178109755641,
+      0.5694888521904832,
+      0.6471984118114033
+     ],
+     "pair": [
+      0.9385095387657826,
+      0.9322461916670922,
+      0.9442175992471865
+     ],
+     "w": [
+      0.5029883176227093,
+      0.8642932097008957
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|lift|F|optimistic|primary|log_g",
+     "var": "log_g",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5290087861313255,
+      0.4880287588252733,
+      0.5733155835268476
+     ],
+     "pair": [
+      0.9927273861200208,
+      0.9920641833257514,
+      0.9933494938539554
+     ],
+     "w": [
+      0.12732123303781345,
+      0.991861534498506
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|drop|F|optimistic|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.05907921775220604,
+      0.006921915494243105,
+      0.11514935167921453
+     ],
+     "pair": [
+      0.9757395378759569,
+      0.9730189984375784,
+      0.9784924157907564
+     ],
+     "w": [
+      0.11402249032760363,
+      0.9934781687080454
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|press|F|optimistic|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.35815202258524637,
+      0.3146778409159198,
+      0.4012172142769533
+     ],
+     "pair": [
+      0.9422538714391738,
+      0.9283376174396739,
+      0.9532614576872257
+     ],
+     "w": [
+      0.3440717499085596,
+      0.938943358736224
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|drop|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.061271582893750676,
+      0.00827598568743446,
+      0.11183647069762757
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|box|press|F|pessimistic|primary|zeta",
+     "var": "zeta",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.16510980466419922,
+      0.10697137455874474,
+      0.2181848260002656
+     ],
+     "pair": [
+      0.9413757217913025,
+      0.9364163049385763,
+      0.9461635027457626
+     ],
+     "w": [
+      0.3123285905774104,
+      0.9499741320204083
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6076111945642397,
+      0.5712147629501666,
+      0.6387089349834828
+     ],
+     "pair": [
+      0.9216096744256159,
+      0.9127041313682962,
+      0.9287485348196156
+     ],
+     "w": [
+      0.5411178455915298,
+      0.8409467742862098
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|push|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.5723596928122947,
+      0.5393623941843252,
+      0.6046175480484605
+     ],
+     "pair": [
+      0.7918587702438018,
+      0.7688770853980705,
+      0.8127338606164691
+     ],
+     "w": [
+      0.8102560479339759,
+      0.586076050343652
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|push|F|pessimistic|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.32009660461318834,
+      0.2740406916186873,
+      0.3707899605154767
+     ],
+     "pair": [
+      0.7918587702438018,
+      0.7714160553249114,
+      0.8125102798264051
+     ],
+     "w": [
+      0.586076050343652,
+      0.8102560479339759
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3586091531820379,
+      0.3053276190945448,
+      0.4122217111373391
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|strike|V|optimistic|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.37606958803851687,
+      0.3295448406365351,
+      0.4230956520360344
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|strike|F|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.5615532141242674,
+      0.5155171028178889,
+      0.6027110294266991
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|strike|F|pessimistic|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6206743383656009,
+      0.5876283223587612,
+      0.651880672769446
+     ],
+     "pair": [
+      0.925865158872936,
+      0.9186708437809605,
+      0.9324257627303768
+     ],
+     "w": [
+      0.4152252934125677,
+      0.909718613479161
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|strike|F|pessimistic|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.37905584195858166,
+      0.32467898625791797,
+      0.43178200052078464
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|lift|F|optimistic|primary|log_g",
+     "var": "log_g",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5495871062095576,
+      0.508466681300861,
+      0.589104994711155
+     ],
+     "pair": [
+      0.9930738334295838,
+      0.9924750142665741,
+      0.993689727304059
+     ],
+     "w": [
+      0.13014473984844846,
+      0.9914950058824198
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.16788540159974463,
+      0.11386543372119914,
+      0.22505096627461868
+     ],
+     "pair": [
+      0.9942259433390006,
+      0.9936349942591529,
+      0.9947856543319564
+     ],
+     "w": [
+      0.11415896522407466,
+      0.9934624958492235
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|drop|F|optimistic|primary|log_g",
+     "var": "log_g",
+     "old": "not identifiable",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.06897079451415267,
+      0.017257267445967086,
+      0.12155130735977504
+     ],
+     "pair": [
+      0.9815263503421673,
+      0.9771290839603949,
+      0.9849296023141135
+     ],
+     "w": [
+      0.10781709767195226,
+      0.9941707466273572
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|drop|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.039373269172441216,
+      -0.01596460433884662,
+      0.09548317683742902
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|press|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.09088485209233099,
+      0.03709234610338092,
+      0.14568859059049952
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|press|F|pessimistic|primary|zeta",
+     "var": "zeta",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.12101068650168989,
+      0.066980458937369,
+      0.178050235891078
+     ],
+     "pair": [
+      0.9518655007569643,
+      0.9483111592363969,
+      0.9550249386834598
+     ],
+     "w": [
+      0.30465764726685557,
+      0.9524619246782645
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|lift|F|optimistic|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5366502013497942,
+      0.49213410334059277,
+      0.5809143814319562
+     ],
+     "pair": [
+      0.9936596575618633,
+      0.9930502704395028,
+      0.9942392733529423
+     ],
+     "w": [
+      0.1338536130934639,
+      0.9910011151667919
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|press|F|optimistic|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6333457990430633,
+      0.5978329615594387,
+      0.6672973367543718
+     ],
+     "pair": [
+      0.9792908217728661,
+      0.9726617824173376,
+      0.9838679870958577
+     ],
+     "w": [
+      0.17387609940701992,
+      0.35079950895753953,
+      0.9201667275935099
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|press|F|pessimistic|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.11267611747557427,
+      0.06024700658209346,
+      0.16775887802397402
+     ],
+     "pair": [
+      0.9078223274386908,
+      0.9011115209906445,
+      0.9148240984943994
+     ],
+     "w": [
+      0.3027713419703245,
+      0.9530632269065304
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|press|F|pessimistic|primary|zeta",
+     "var": "zeta",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.15878035920634692,
+      0.09739745232202042,
+      0.22076843886262526
+     ],
+     "pair": [
+      0.9176695930625971,
+      0.9102871153751355,
+      0.9245993999679359
+     ],
+     "w": [
+      0.3190278869092494,
+      0.9477453283315193
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|box|push|F|expected|generic|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6299474698905214,
+      0.6024109447522974,
+      0.657253752090831
+     ],
+     "pair": [
+      0.8693617360291804,
+      0.8472004694722797,
+      0.8852540323522426
+     ],
+     "w": [
+      0.8435130537257606,
+      0.5371086744730923
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|box|push|F|expected|generic|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.32807799290695594,
+      0.2753478309328675,
+      0.3771490024801458
+     ],
+     "pair": [
+      0.8693617360291804,
+      0.847988913807414,
+      0.8858986597200953
+     ],
+     "w": [
+      0.5371086744730923,
+      0.8435130537257606
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.42606903049663447,
+      0.3803814593331689,
+      0.4686733109355158
+     ],
+     "pair": [
+      0.929581240284794,
+      0.9218249636564211,
+      0.9370203879789526
+     ],
+     "w": [
+      0.34110491572082885,
+      0.9400252318268303
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|box|press|F|expected|generic|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.13382868271824133,
+      0.0787582267183489,
+      0.18510675780354416
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|box|press|F|expected|generic|zeta",
+     "var": "zeta",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.051496702316455645,
+      -0.0060764087624501015,
+      0.11078598282852842
+     ],
+     "pair": [
+      0.9354334687219208,
+      0.9300618000472133,
+      0.940523027489711
+     ],
+     "w": [
+      0.24933781457237753,
+      0.9684165706059922
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|cylinder|push|F|expected|generic|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6887003434462353,
+      0.6658537018238683,
+      0.7109699312268541
+     ],
+     "pair": [
+      0.8936993103875255,
+      0.8806485651356494,
+      0.9058230112626358
+     ],
+     "w": [
+      0.8277104629996827,
+      0.5611554057842186
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|cylinder|push|F|expected|generic|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4547152269799506,
+      0.4109059283180147,
+      0.5035224892154567
+     ],
+     "pair": [
+      0.8936993103875255,
+      0.8811384094856303,
+      0.9059233268227888
+     ],
+     "w": [
+      0.5611554057842186,
+      0.8277104629996827
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|cylinder|strike|V|expected|generic|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6688940204181788,
+      0.6375636122036356,
+      0.6976833551771056
+     ],
+     "pair": [
+      0.8223317640811441,
+      0.806105645995672,
+      0.837990102672459
+     ],
+     "w": [
+      0.8640018838231205,
+      0.5034885745973774
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|cylinder|strike|V|expected|generic|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.3081385502960349,
+      0.25478939400877015,
+      0.35866604642545113
+     ],
+     "pair": [
+      0.8223317640811441,
+      0.806320731904314,
+      0.8384715401258204
+     ],
+     "w": [
+      0.5034885745973774,
+      0.8640018838231205
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|cylinder|strike|F|expected|generic|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6561807443776763,
+      0.625629025106315,
+      0.6862719055914838
+     ],
+     "pair": [
+      0.8341122153091627,
+      0.8175803921489714,
+      0.8481602004451788
+     ],
+     "w": [
+      0.8610090391087016,
+      0.5085896524440014
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|sphere|push|F|expected|generic|c_ecc",
+     "var": "c_ecc",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3767581112548922,
+      0.32738985348727334,
+      0.42696222191935584
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|sphere|press|F|expected|generic|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.024040529931160015,
+      -0.03437188808856869,
+      0.07997365057669656
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "S|K|sphere|press|F|expected|generic|zeta",
+     "var": "zeta",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.07023603262636713,
+      0.011644932314813661,
+      0.1315427600531442
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.577836630899555,
+      0.5382296076952042,
+      0.6127335515350103
+     ],
+     "pair": [
+      0.9296786316324609,
+      0.9212068277968812,
+      0.9375572704993285
+     ],
+     "w": [
+      0.497923024421252,
+      0.8672212299933583
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|box|push+press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.7646824299578112,
+      0.7441205207909832,
+      0.7860157170277311
+     ],
+     "pair": [
+      0.9221788661268151,
+      0.9125602395785407,
+      0.9309732618775572
+     ],
+     "w": [
+      0.8701477497188562,
+      0.49279092286608783
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|box|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4700263185280843,
+      0.4247471514627387,
+      0.5110746377426963
+     ],
+     "pair": [
+      0.9221788661268151,
+      0.9127879019072169,
+      0.9309064178454269
+     ],
+     "w": [
+      0.49279092286608783,
+      0.8701477497188562
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|box|push+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4434604931677919,
+      0.39467879311512644,
+      0.48776724186376663
+     ],
+     "pair": [
+      0.9604982379599997,
+      0.9505717873030324,
+      0.9677894460706364
+     ],
+     "w": [
+      0.3405270140587603,
+      0.940234732764231
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|box|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.455569957599846,
+      0.40698011367877834,
+      0.5038615531755248
+     ],
+     "pair": [
+      0.9663685451933947,
+      0.9603556588887815,
+      0.9708723831165038
+     ],
+     "w": [
+      0.3483216900326696,
+      0.9373750584759469
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6156850215849515,
+      0.5784529088814534,
+      0.6521319718351093
+     ],
+     "pair": [
+      0.9126011279817108,
+      0.9035477959136826,
+      0.921556085817278
+     ],
+     "w": [
+      0.49433437242085526,
+      0.8692718379444254
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|cylinder|strike+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.046070268268944226,
+      -0.012976074140421555,
+      0.10442028023336025
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|sphere|push+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.42772981969649204,
+      0.3751712428789395,
+      0.4726689104768414
+     ],
+     "pair": [
+      0.9594383547458893,
+      0.9550728009165593,
+      0.9639393467023923
+     ],
+     "w": [
+      0.32667706695153614,
+      0.9451360187443613
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|sphere|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4616846459714785,
+      0.41506617557344067,
+      0.5084523550690936
+     ],
+     "pair": [
+      0.9770210541446215,
+      0.9747187597134335,
+      0.979257972459314
+     ],
+     "w": [
+      0.33065704015494773,
+      0.943750985056953
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5400054780413384,
+      0.5019970592888736,
+      0.5785801164277301
+     ],
+     "pair": [
+      0.9132632838155803,
+      0.9042014571064101,
+      0.9225871165276537
+     ],
+     "w": [
+      0.4711890850960578,
+      0.8820322250838344
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|K|sphere|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4560326604498829,
+      0.41385914369893406,
+      0.4990940567811902
+     ],
+     "pair": [
+      0.9701994954955505,
+      0.9655023264366717,
+      0.9737812719034842
+     ],
+     "w": [
+      0.32047631606794946,
+      0.9472565285283157
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|push+press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.7562307125597865,
+      0.735054318674006,
+      0.7768348846468833
+     ],
+     "pair": [
+      0.9085239217555893,
+      0.8960902028553558,
+      0.9190414141965645
+     ],
+     "w": [
+      0.8604086644637265,
+      0.5096046802333611
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4259419973271502,
+      0.3750057507615804,
+      0.4747093907657159
+     ],
+     "pair": [
+      0.9085239217555893,
+      0.8972134005028424,
+      0.919145786257297
+     ],
+     "w": [
+      0.5096046802333611,
+      0.8604086644637265
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|lift+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.49409328362678606,
+      0.4516031972395123,
+      0.5360472070096164
+     ],
+     "pair": [
+      0.9726351063512757,
+      0.9700088626133648,
+      0.9750458257968928
+     ],
+     "w": [
+      0.3329132544118228,
+      0.9429574566420953
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|box|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5111140064847717,
+      0.46475940014810013,
+      0.5532131773796857
+     ],
+     "pair": [
+      0.9714569380018259,
+      0.968667841556808,
+      0.9741040485719071
+     ],
+     "w": [
+      0.30303636857552496,
+      0.95297899206675
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.564552626572266,
+      0.5272816269417238,
+      0.600640704209963
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|cylinder|lift+drop|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.24701370557993318,
+      0.1913350469323203,
+      0.30272064643347363
+     ],
+     "pair": [
+      0.9938185041445077,
+      0.9931496810170743,
+      0.9944250360003503
+     ],
+     "w": [
+      0.1159256346183437,
+      0.9932578956335227
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|sphere|push+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4373923581097017,
+      0.39287776611608216,
+      0.4804394795746044
+     ],
+     "pair": [
+      0.9561803052994503,
+      0.9476746660458881,
+      0.962713768048154
+     ],
+     "w": [
+      0.3265445119969964,
+      0.9451818246690123
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|sphere|push+lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.31465309482036274,
+      0.26003805678804515,
+      0.36681276131103996
+     ],
+     "pair": [
+      0.9932721940006771,
+      0.992621958447641,
+      0.9938914412300375
+     ],
+     "w": [
+      0.11697589738284338,
+      0.9931347539138274
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|sphere|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.473812387049537,
+      0.4292067124966286,
+      0.519101085792164
+     ],
+     "pair": [
+      0.9647836416181481,
+      0.9583368028527623,
+      0.9705422070016586
+     ],
+     "w": [
+      0.30308035097582664,
+      0.9529650050512712
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|sphere|lift+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4794037155221852,
+      0.43787865964773715,
+      0.524479107473772
+     ],
+     "pair": [
+      0.9661708047227467,
+      0.9576429716836659,
+      0.97215634133035
+     ],
+     "w": [
+      0.30433410237505354,
+      0.9525653542574233
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "P|G|sphere|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4576391455590221,
+      0.412249717954984,
+      0.5050146599911391
+     ],
+     "pair": [
+      0.9687873904621581,
+      0.95930251932859,
+      0.9752596989774068
+     ],
+     "w": [
+      0.3269252541430841,
+      0.945050198774372
+     ]
+    }
+   ],
+   "m12": [
+    {
+     "study_cond": "",
+     "key": "A|G|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6737685333231808,
+      0.6528948485645318,
+      0.6942484285789229
+     ],
+     "pair": [
+      0.9431966005314835,
+      0.9390832128511244,
+      0.9474464777718592
+     ],
+     "w": [
+      0.5295294418088623,
+      0.8482915596996087
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|G|sphere|lift|F|expected|primary|log_g",
+     "var": "log_g",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.30503839835226854,
+      0.2657889471397741,
+      0.34015619444296546
+     ],
+     "pair": [
+      0.9935402823490339,
+      0.9930592240894534,
+      0.994002506464233
+     ],
+     "w": [
+      0.11905785806135288,
+      0.9928873180949804
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.32797153667491263,
+      0.29630514966188337,
+      0.3611055011870663
+     ],
+     "pair": [
+      0.9579882402427895,
+      0.9541063423450921,
+      0.9610943593520463
+     ],
+     "w": [
+      0.32942259765132226,
+      0.9441825841206006
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|F|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6224407999120296,
+      0.5973231090239166,
+      0.6486928858345725
+     ],
+     "pair": [
+      0.9665625106071821,
+      0.9640913540028726,
+      0.9688723698883953
+     ],
+     "w": [
+      0.2570811241573137,
+      0.966389825899472
+     ]
+    },
+    {
+     "study_cond": "",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3830346134591106,
+      0.3504526249536671,
+      0.4146759214404489
+     ],
+     "pair": null,
+     "w": null
+    }
+   ],
+   "T": [
+    {
+     "study_cond": "T0",
+     "key": "A|K|box|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.3045101010761839,
+      0.2692756934969861,
+      0.34230200084137546
+     ],
+     "pair": [
+      0.9406061159052607,
+      0.9369750074812755,
+      0.9439011767606975
+     ],
+     "w": [
+      0.30416108723975066,
+      0.9526206133656424
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "A|K|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6541012125951209,
+      0.6313588221342344,
+      0.676434678813077
+     ],
+     "pair": [
+      0.9478388702638147,
+      0.9431278586781648,
+      0.9524971164360905
+     ],
+     "w": [
+      0.526448854555312,
+      0.850206800453513
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.37439866294317625,
+      0.3359830109875215,
+      0.4094950408837113
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0",
+     "key": "A|K|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.3318792407035699,
+      0.2960837113532986,
+      0.36535136925682415
+     ],
+     "pair": [
+      0.9577474667714706,
+      0.9541877782479409,
+      0.9605132143554437
+     ],
+     "w": [
+      0.34501585998106776,
+      0.9385968550775803
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "A|K|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4397696830289016,
+      0.40504986063675685,
+      0.47209733218619043
+     ],
+     "pair": [
+      0.9370284243328938,
+      0.9328723723659932,
+      0.9412115068053101
+     ],
+     "w": [
+      0.39735414332462526,
+      0.9176653446560752
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6635185447434266,
+      0.6388613779989284,
+      0.6858188950033768
+     ],
+     "pair": [
+      0.9489196538265241,
+      0.9447007546588571,
+      0.9530379888994236
+     ],
+     "w": [
+      0.47583394382444,
+      0.8795351373904738
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|box|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5362941866303603,
+      0.5074576654339135,
+      0.5630696426414946
+     ],
+     "pair": [
+      0.9625990210883132,
+      0.9594395502098152,
+      0.965102217728489
+     ],
+     "w": [
+      0.3192141126499222,
+      0.9476826210737025
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|box|lift+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5156157978446474,
+      0.4881167171335735,
+      0.5411155421995608
+     ],
+     "pair": [
+      0.9631719079170585,
+      0.95896097633087,
+      0.966879831167498
+     ],
+     "w": [
+      0.27768537779735486,
+      0.960672072539605
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|cylinder|push+lift|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.01572027742215376,
+      -0.024176939991936493,
+      0.05486361642114966
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|cylinder|push+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.020152916082969097,
+      -0.021017605627696594,
+      0.059977261130488096
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6489174641339168,
+      0.6244597037285224,
+      0.6732108191238222
+     ],
+     "pair": [
+      0.9425329199910013,
+      0.9372751455494587,
+      0.9471305570902345
+     ],
+     "w": [
+      0.505518169061237,
+      0.8628159599526278
+     ]
+    },
+    {
+     "study_cond": "T0",
+     "key": "P|K|cylinder|strike+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.0326549758879251,
+      -0.00680727874388809,
+      0.07020939032187525
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0n",
+     "key": "A|K|box|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.30056301825730103,
+      0.264339062145144,
+      0.338148189517437
+     ],
+     "pair": [
+      0.9414668569355406,
+      0.9376953955581893,
+      0.9448917635856461
+     ],
+     "w": [
+      0.31324983125532563,
+      0.9496707551664998
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "A|K|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.646409378194913,
+      0.6225892435657863,
+      0.6696867482025534
+     ],
+     "pair": [
+      0.9481990527971602,
+      0.9435418604740231,
+      0.9521848735148154
+     ],
+     "w": [
+      0.5098732113918435,
+      0.8602495616418346
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.366153570199528,
+      0.32670504005900936,
+      0.4004078410276565
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0n",
+     "key": "A|K|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.3743963444077213,
+      0.34124728375526614,
+      0.4068403393731856
+     ],
+     "pair": [
+      0.9578277568166195,
+      0.9537798671505321,
+      0.9609049634622637
+     ],
+     "w": [
+      0.34065654898497383,
+      0.9401878087029465
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "A|K|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4460469566837,
+      0.413323347469976,
+      0.47611871110234866
+     ],
+     "pair": [
+      0.9393216672952329,
+      0.9357645184025636,
+      0.9430150567977803
+     ],
+     "w": [
+      0.40491948181160503,
+      0.9143523463356023
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6481349102034464,
+      0.6237910796803835,
+      0.6732013380364823
+     ],
+     "pair": [
+      0.9513087032141966,
+      0.9469902714440664,
+      0.9553637405769259
+     ],
+     "w": [
+      0.46640688973826766,
+      0.8845702986222608
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|box|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5488030765726195,
+      0.5207889936793748,
+      0.5747636414130692
+     ],
+     "pair": [
+      0.9630824257632923,
+      0.9504440599159135,
+      0.9712062502192185
+     ],
+     "w": [
+      0.30091125647790884,
+      0.9536521460809945
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|cylinder|push+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.02737640676176889,
+      -0.014807935532501898,
+      0.069066835666965
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6327152512228118,
+      0.6061470118114201,
+      0.6601099451586319
+     ],
+     "pair": [
+      0.9411546855874575,
+      0.9365171031383475,
+      0.9458294417305146
+     ],
+     "w": [
+      0.5057889871914507,
+      0.8626572322978847
+     ]
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|cylinder|strike+lift|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.03689086802079666,
+      -0.0018922975045360057,
+      0.07854668774903782
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|cylinder|strike+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.02656248812018769,
+      -0.011951611938311702,
+      0.06596199562125202
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T0n",
+     "key": "P|K|cylinder|strike+press|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.028278573505553406,
+      -0.012779885042669137,
+      0.07265949375681256
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T1",
+     "key": "A|K|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6432673686411169,
+      0.6190377424109574,
+      0.6670602810520639
+     ],
+     "pair": [
+      0.9498449065702281,
+      0.9454897111484272,
+      0.9536136328665435
+     ],
+     "w": [
+      0.5065312805018065,
+      0.862221585135283
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.3709615313297977,
+      0.33232338310349907,
+      0.40604368219501424
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T1",
+     "key": "A|K|cylinder|press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.3434513400708399,
+      0.3099833313708756,
+      0.3776688524172392
+     ],
+     "pair": [
+      0.9559362082541899,
+      0.9517743179308987,
+      0.9590771989602197
+     ],
+     "w": [
+      0.33345776470994976,
+      0.9427650392089452
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "A|K|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.43664055132895563,
+      0.4035710646165942,
+      0.46778280355319285
+     ],
+     "pair": [
+      0.9375903237865272,
+      0.9337352820220548,
+      0.941554466047613
+     ],
+     "w": [
+      0.3991400359042024,
+      0.9168899779899397
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "P|K|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6540683830423228,
+      0.6303351204426294,
+      0.6776936021357007
+     ],
+     "pair": [
+      0.9521044797971577,
+      0.9477092618550902,
+      0.956052217827605
+     ],
+     "w": [
+      0.47375838255755265,
+      0.8806548671054124
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "P|K|box|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.48245122880939206,
+      0.4543094248276119,
+      0.5079645084756462
+     ],
+     "pair": [
+      0.9566978710082804,
+      0.9525944883604756,
+      0.9603915293175356
+     ],
+     "w": [
+      0.3080594595029779,
+      0.9513671054912153
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "P|K|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "partial",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6335994946463936,
+      0.6067495597465924,
+      0.6591298700867294
+     ],
+     "pair": [
+      0.9406247676817312,
+      0.9358892073828382,
+      0.945269887535262
+     ],
+     "w": [
+      0.5054388014256945,
+      0.8628624560226023
+     ]
+    },
+    {
+     "study_cond": "T1",
+     "key": "P|K|cylinder|strike+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.027580131899309634,
+      -0.010172545586153152,
+      0.06706085121178944
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T1",
+     "key": "P|K|cylinder|strike+press|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.02802514713657256,
+      -0.011944867932342262,
+      0.0716990696353659
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|push|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6452389857903797,
+      0.6212941014023309,
+      0.670565778104364
+     ],
+     "pair": [
+      0.9490388509117305,
+      0.9445292734149435,
+      0.9528861336639108
+     ],
+     "w": [
+      0.5029447785986214,
+      0.8643185464169929
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.682762257582952,
+      0.6613955880105183,
+      0.7016516048411218
+     ],
+     "pair": [
+      0.8383210813264722,
+      0.8280844274507723,
+      0.84920624882727
+     ],
+     "w": [
+      0.8759604554049315,
+      0.48238291902469455
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|strike|V|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.32926172767697093,
+      0.28938457256328615,
+      0.3665727539195746
+     ],
+     "pair": [
+      0.8383210813264722,
+      0.8276896656038596,
+      0.8482030203047025
+     ],
+     "w": [
+      0.48238291902469455,
+      0.8759604554049315
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.7538448337224686,
+      0.7368870164765471,
+      0.7690449864502511
+     ],
+     "pair": [
+      0.9651081367822402,
+      0.9625206929023258,
+      0.9676351057274925
+     ],
+     "w": [
+      0.3328586534126512,
+      0.942976731870048
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|strike|F|expected|primary|log_tau",
+     "var": "log_tau",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.603576354584582,
+      0.5771250931111844,
+      0.6298543012693946
+     ],
+     "pair": [
+      0.9649332142929749,
+      0.9623409933478824,
+      0.9673654147652415
+     ],
+     "w": [
+      0.25752069715772186,
+      0.9662727826734027
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|cylinder|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.12976187167181485,
+      0.0915986636816443,
+      0.1676044477670377
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T2",
+     "key": "A|K|sphere|press|F|expected|primary|log_m",
+     "var": "log_m",
+     "old": "partial",
+     "new": "inconclusive",
+     "reason": "joint possible",
+     "g": [
+      0.39486869530652846,
+      0.36301410030073966,
+      0.4269669449554057
+     ],
+     "pair": [
+      0.9314436858353365,
+      0.9272149445968021,
+      0.9356017992292398
+     ],
+     "w": [
+      0.3827147352265758,
+      0.9238665658202228
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|box|push+strike|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6410672749395125,
+      0.6163855185380357,
+      0.6650983062329464
+     ],
+     "pair": [
+      0.9534837514851108,
+      0.9494574453115635,
+      0.9571298367403246
+     ],
+     "w": [
+      0.48988924412991547,
+      0.8717846801164953
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|box|strike+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5124088922902612,
+      0.48385705408864704,
+      0.5395528335596117
+     ],
+     "pair": [
+      0.9602365598235683,
+      0.9570697131435255,
+      0.9629461014408678
+     ],
+     "w": [
+      0.32636257590696344,
+      0.9452446609462396
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|box|drop+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.5350678698007698,
+      0.5073719022813619,
+      0.5612496174063859
+     ],
+     "pair": [
+      0.973808870706812,
+      0.969188480834402,
+      0.9777184847542711
+     ],
+     "w": [
+      0.3324988843276181,
+      0.9431036485566627
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|cylinder|push+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.029444850638136955,
+      -0.012634468021942558,
+      0.0702668885230815
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|cylinder|push+press|F|expected|primary|log_mu_s",
+     "var": "log_mu_s",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.6300894447609124,
+      0.6040786405915903,
+      0.654801586535459
+     ],
+     "pair": [
+      0.9403683171708465,
+      0.9355795274519377,
+      0.9448110694676133
+     ],
+     "w": [
+      0.5008982900467421,
+      0.8655061542405401
+     ]
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|cylinder|strike+drop|F|expected|primary|log_mu_T",
+     "var": "log_mu_T",
+     "old": "not identifiable",
+     "new": "inconclusive",
+     "reason": "joint possible (guard band)",
+     "g": [
+      0.01897215621185211,
+      -0.021044344741267124,
+      0.058984650076824796
+     ],
+     "pair": null,
+     "w": null
+    },
+    {
+     "study_cond": "T2",
+     "key": "P|K|sphere|push+press|F|expected|primary|zeta",
+     "var": "zeta",
+     "old": "inconclusive",
+     "new": "joint only",
+     "reason": "",
+     "g": [
+      0.4656307523078138,
+      0.4341996189171086,
+      0.49772183071465304
+     ],
+     "pair": [
+      0.9727266618778747,
+      0.9700152189088354,
+      0.9751963689829211
+     ],
+     "w": [
+      0.3411745724972014,
+      0.9399999527028454
+     ]
+    }
+   ]
+  },
+  "n_cells": {
+   "v2": 2340,
+   "m12": 173,
+   "T": 1920
+  },
+  "reasons": {
+   "v2": {
+    "D-151": {
+     "identifiable": 230,
+     "inconclusive (calibration)": 265,
+     "inconclusive (joint possible)": 11,
+     "inconclusive (near-threshold)": 57,
+     "inconclusive (straddle)": 205,
+     "joint only": 21,
+     "not identifiable": 1340,
+     "partial": 211
+    },
+    "screen": {
+     "identifiable": 230,
+     "inconclusive (calibration)": 253,
+     "inconclusive (joint possible (guard band))": 44,
+     "inconclusive (joint possible)": 36,
+     "inconclusive (near-threshold)": 40,
+     "inconclusive (straddle)": 172,
+     "joint only": 69,
+     "not identifiable": 1324,
+     "partial": 172
+    }
+   },
+   "m12": {
+    "D-151": {
+     "identifiable": 16,
+     "inconclusive (calibration)": 11,
+     "inconclusive (near-threshold)": 8,
+     "inconclusive (straddle)": 15,
+     "joint only": 4,
+     "not identifiable": 97,
+     "partial": 22
+    },
+    "screen": {
+     "identifiable": 16,
+     "inconclusive (calibration)": 11,
+     "inconclusive (joint possible (guard band))": 4,
+     "inconclusive (joint possible)": 1,
+     "inconclusive (near-threshold)": 5,
+     "inconclusive (straddle)": 12,
+     "joint only": 8,
+     "not identifiable": 97,
+     "partial": 19
+    }
+   },
+   "T": {
+    "D-151": {
+     "identifiable": 295,
+     "inconclusive (calibration)": 226,
+     "inconclusive (joint possible)": 6,
+     "inconclusive (near-threshold)": 81,
+     "inconclusive (straddle)": 66,
+     "joint only": 57,
+     "not identifiable": 950,
+     "partial": 239
+    },
+    "screen": {
+     "identifiable": 295,
+     "inconclusive (calibration)": 220,
+     "inconclusive (joint possible (guard band))": 31,
+     "inconclusive (joint possible)": 7,
+     "inconclusive (near-threshold)": 60,
+     "inconclusive (straddle)": 59,
+     "joint only": 85,
+     "not identifiable": 938,
+     "partial": 225
+    }
+   }
+  },
+  "hp02_m12": {
+   "D-151, rule i": {
+    "n_definite": 165,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_len": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    }
+   },
+   "D-151, rule ii": {
+    "n_definite": 164,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_len": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    }
+   },
+   "screen, rule i": {
+    "n_definite": 164,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_len": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    }
+   },
+   "screen, rule ii": {
+    "n_definite": 163,
+    "n_cells": 188,
+    "a_pass": true,
+    "b_pass": false,
+    "b_len": {
+     "m": true,
+     "mu_s": true,
+     "mu_r": false,
+     "e": true,
+     "k": true,
+     "c": true,
+     "mu_T": false,
+     "g": true,
+     "attached": true,
+     "pinned": true
+    }
+   }
+  }
+ }
+}

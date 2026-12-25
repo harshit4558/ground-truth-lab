@@ -96,12 +96,21 @@ Public repo: https://github.com/harshit4558/ground-truth-lab (main).
   - **D-152 APPROVED** (2026-12-21, as recommended): D-151 rule and robust + gate v2 from E0c; fix the cluster gate first in E0c; keep g excluded (nuisance); keep the ridge2 clip.
 
 ## Exact next step
-**Next (D-152 approved):** (1) write the Part E addendum to the E0b v2, M12 and E0b-T reports; (2) E0c step 1: pre-register and review a cluster-gate fix (conditional guess for every partner above a lower |residual corr| screen, e.g. 0.5; store residual correlations; re-test redraw stability against F-48). Then:
+- **E0c-0 (screened joint rule, D-153), `reports/p0/joint_screen.md`:** pre-registered; review 20 (3 major) and `/code-review` (3 important) fixed; frozen 13:06; deviation 1 (crash, re-frozen 13:46); run 41.6 min; deviation 2 (integrity-check bug, names vs indices; re-analysis script; outcome unchanged by it); review 21 (1 major). **Outcome: DO NOT ADOPT** (S1 6 > 3; flips 22 → 6, 0 wrong, net definite −4 of 4,433). D-151 stays. F-49..F-51. New code: `src/gt/analysis/screen.py`, `validation_screen.py`, `scripts/p0_joint_screen*.py`, `tests/analysis/test_screen.py`.
+
+**Next:** owner decides **D-154** (A keep D-151 and disclose / B cut-off-free conditional on all others / C 2-of-3 replication / D adopt anyway). Then:
 1. Run the small pre-registered drop-τ timing check (F-39), on existing data (D-148 step 2).
 2. Make T1 timing the default noise model and add a label margin/replication rule (D-148 step 3).
 3. Start **E0c** (ambiguity catalogue, HP0-3; spec `19_…` §3).
 
-E0b-G, E0b-G2 and E0b-J work (code, tests, reports, F-41..F-48, D-149..D-152) is **not committed**. Ask the owner before committing or pushing.
+E0b-G, E0b-G2 and E0b-J work (code, tests, reports, F-41..F-48, D-149..D-152) was committed and pushed as 9f260fa (2026-12-21). Later work is uncommitted; ask before committing.
 
 ## Owner decisions pending
 - D-116 licence (the repo has none yet). D-136 thresholds (the PROP values in `18_…` §3.3 are still awaiting owner approval).
+
+## 2026-12-25 (uncommitted; the owner has not approved a commit or push)
+- **E0c-1 done: ADOPT** (`reports/p0/full_cond.md` §2, reviews 22 and 23, F-52..F-54). D-154 = option B. **D-156 is open:** how a joint certificate counts.
+- **E0c-N, new probes (exploratory):** `newprobes.py`, `rollfit.py`, `p0_new_probes_*.py`; pilot 3 results in `brainstorms/unidentified-properties/_index.md`. A reference puck reveals table friction and gravity; wrist torque reveals the CoM (noise level assumed). Pilot 1's torque scores are withdrawn (F-55).
+- **E0c-A, active learning (D-155, exploratory):** `active.py`, `p0_active*.py`. Beats random; ties with the best fixed order; beliefs overconfident with 480 training objects.
+- **Running:** `active1` simulation, 6,000 objects per shape, all actions, four torque-noise levels (`p0_new_probes_simulate.py active1 6 6000`, then `p0_active_simulate.py active1 6`; resumable). **Do not edit `src/gt/lab/*`, `e0b.py`, `noise.py`, `newprobes.py` or `rollfit.py` until it finishes:** a restart would refuse the older chunks.
+- **Next:** retrain active choice on `active1` and check calibration; then pre-register, review and run the confirmatory tests on fresh `main` seeds (510M). After the commit: fix the two cache weaknesses in `p0_full_cond.py` and `LabSim.probe_wrist_torque`.

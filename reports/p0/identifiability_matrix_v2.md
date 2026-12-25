@@ -443,3 +443,6 @@ A fresh reviewer, who saw only the files, recomputed the numbers. It confirmed t
 | 8 | Minor | Cylinder strike F c_y shows the O-6 pattern | Added to O-6 |
 | 9 | Minor | Attached ✓ does not depend on excluding ABC | Sentence added |
 | 10 | Minor | Findings and decision logs not updated | F-33 to F-35, D-144 outcome and D-146 added |
+
+## Post-freeze addendum (2026-12-21)
+Re-scored under the D-151 joint rule (D-152): see `reports/p0/d151_addendum.md`. Frozen text and pre-registered outcomes above are unchanged.

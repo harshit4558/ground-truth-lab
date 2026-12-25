@@ -350,3 +350,6 @@ It raised 4 MAJOR and 9 MINOR findings, no BLOCKER. All were checked against the
 | 11 | MINOR | Condition wording reads as if ≤ 10/100 ms suffices; force timing irrelevant to a V cell | Reworded to a pose-only condition, tighter than T1 (§2.7) |
 | 12 | MINOR | "Timing mostly needs modelling" rests on 2 cells at T1; T2 list incomplete | Qualified, list completed (§2.5) |
 | 13 | MINOR | Prediction 2 scoring hides low specificity | Noted, ✅ (weak) (§2.3) |
+
+## Post-freeze addendum (2026-12-21)
+Re-scored under the D-151 joint rule (D-152): see `reports/p0/d151_addendum.md`. Frozen text and pre-registered outcomes above are unchanged.
