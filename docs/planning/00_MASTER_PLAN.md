@@ -46,6 +46,7 @@ These are hypotheses, re-checked in literature passes at P1, P6 and before relea
 | 8 | Transfer | New shapes, counts, property ranges, appearance rules, environment physics | 07, 08 | H6 |
 | 9 | Improve when wrong | Fast belief updates; slow consolidation with replay | 07 | H10 |
 | + | Usefulness | Planning with beliefs on property-dependent tasks | 06 | H7 |
+| + | Control | Choose and carry out manipulation with an arm and hand; target demo: bottle flip with an unknown amount of water (D-162) | 06, 15 | to be written |
 | + | Reality | Small real-world validation (MIT Push offline; owner tabletop, human-in-the-loop) | 04 §7 | H12 |
 
 ## 3. Document map

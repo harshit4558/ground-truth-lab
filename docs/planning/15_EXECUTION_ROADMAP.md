@@ -18,10 +18,11 @@
 | **P4 Memory, transfer, continual** | E7–E9 | 10 | 14 | verdicts |
 | **P5 Perception** | L1 (E11), L2 time-boxed (E12) | 18 | 28 | H8 verdict; L2 pass or documented fallback |
 | **P6 Benchmark hardening** | Seeds, ablations, external baselines, failure galleries, benchmark freeze; literature pass #3 | 8 | 12 | All primary comparisons with ≥ 3 seeds |
+| **PC Control & manipulation** (D-162; placement PROPOSED) | Use the world model to choose and carry out actions: robot arm and hand, throw-and-release, objects with moving contents. Target demo: bottle flip with an unknown amount of water | not estimated | not estimated | Criteria to be written before it starts |
 | **P7 Visualisation & demo** | Recordings/reels (rolling from P2); browser demo | 12 | 18 | Demo works on 3 desktop browsers; parity test |
 | **P8 Real-world validation** | Track R1 (MIT Push offline), Track R2 (owner tabletop, human-in-the-loop) (`04_…` §7) | 7 | 12 | E13 verdict (H12), reported regardless of outcome |
 | **P9 Report & release** | Report, cards, licences, clean-clone reproduction, publish | 8 | 12 | Ready-to-publish criteria (`10_…`) |
-| **Sum** | | **116** | **177** | |
+| **Sum** (without PC) | | **116** | **177** | |
 
 **Changes from revision 1 (80–126 days):**
 - The P0 spec grew (+4/+6).
