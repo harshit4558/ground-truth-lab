@@ -12,5 +12,7 @@ and no learned world model is involved.
 Simplified: rigid grip that opens instantly; free-slip walls; no surface tension or air; assumed contact stiffness,
 damping and friction. The bottle can pass through the arm after release (not checked yet).
 
-First result (4.2 mm grid): `plans/throw_a.json` with 45 mm of water landed on a table 0.68 m above the robot's base, and fell
-on three other table heights. With 60 mm of water it fell on the four heights that finished. Not yet repeated on a finer grid.
+Result (3.2 mm grid, 40 mm of water, friction 0.35): `plans/throw_c.json` landed and came to rest at five of five touchdown
+angles from 11 deg short to 1 deg short of upright (table 0.39 to 0.76 m above the robot's base). It fell at 14 deg or more
+short and at 2 deg or more past. It was chosen from several searches; similar throws fell at every angle tested, and 60 mm of
+water has not been landed. An earlier coarse-grid landing (`plans/throw_a.json`) did not survive a repeat.

@@ -24,8 +24,8 @@ VOFF = np.array([0.6599, 0.2517, 0.2, 0.3533, 0.5757, 0.4878, 0.4628])
 ADEC = np.array([6.0, 2.585, 3.5, 4.0, 17.0, 5.5, 17.0])
 ACC = 9.5  # used for speeding up, a little under the limit
 GRIP = 0.107 + 0.1034  # flange to fingertip centre (Franka hand)
-V_HAND = 2.85  # hand speed; Franka gives 3.0 m/s
-MARGIN = 0.9  # share of the joint speed limits used
+V_HAND = 2.95  # hand speed; Franka gives 3.0 m/s
+MARGIN = 0.97  # share of the joint speed limits used
 HOLD = 0.165  # height on the bottle where the fingers hold it (the neck)
 M_LOAD, COM_H, M_HAND = 0.215, 0.05, 0.73
 
@@ -40,8 +40,9 @@ def speed_limits(q):
     return lo, up
 
 
-def turn_guess(om, T):
-    return 24.4 * om * (T / 0.9) ** 1.2
+def turn_guess(om, t):
+    """Degrees turned t seconds after release, 45 mm of water: rough fit to a fine-grid flight at 13.1 rad/s."""
+    return om / 13.1 * (650 * min(t, 0.25) + 205 * max(t - 0.25, 0))
 
 
 class Arm:
@@ -104,17 +105,18 @@ def evaluate(arm, x, full=False):
     n = s["om"] / (np.linalg.norm(s["om"]) + 1e-9)
     w = np.linalg.norm(s["om"])
     # turn must happen about a level axis at right angles to the bottle
-    pen += 6 * abs(n[2]) + 6 * abs(n @ s["up"])
+    pen += 6 * abs(n[2] - LEVEL[0]) + 6 * abs(n @ s["up"] - LEVEL[1])
     e = np.cross(n, [0, 0, 1.0])
     past = np.degrees(np.arctan2(s["up"] @ e, s["up"][2]))  # degrees already turned past upright, in the spin direction
-    drop = s["c"][2] - 0.07
     pen += 5 * max(0, 0.35 - s["c"][2])
-    drop = min(drop, DROP)
     vz = s["v"][2]
-    T = max(0.0, (vz + np.sqrt(max(vz * vz + 2 * G * drop, 0))) / G)
+    T = max(vz, 0) / G + 0.10  # touchdown 0.1 s after the top of the arc: a 5 cm drop, 1 m/s
     past_ok = np.clip(past, -90, PAST)
-    score = past_ok + turn_guess(w, T) - 0.3 * abs(past - past_ok)
-    pen += 0.15 * max(0, np.hypot(*s["v"][:2]) - 2.0)
+    score = min(past_ok + turn_guess(w, T), TARGET) - 0.3 * abs(past - past_ok)
+    # drift against the tipping direction, so that landing takes spin away instead of adding to it; none sideways
+    ve, vn = s["v"] @ e, s["v"][:2] @ n[:2]
+    score -= 80 * max(0, ve - DRIFT[1]) + 80 * max(0, DRIFT[0] - ve) + 80 * max(0, abs(vn) - 0.05)
+    score -= 0.1 * max(0, past - 100)
     for f in (0.0, 0.5, 1.0):
         t = np.abs(arm.torques(q0 + a * (f * T0) ** 2 / 2, a * f * T0, a, grip)) / TMAX
         pen += 2 * np.maximum(0, t - 0.9).sum()
@@ -126,6 +128,7 @@ def evaluate(arm, x, full=False):
             spin=w,
             vz=vz,
             vh=float(np.hypot(*s["v"][:2])),
+            drift=[float(s["v"] @ e), float(s["v"][:2] @ n[:2])],
             T=T,
             past=past,
             height=s["c"][2],
@@ -136,13 +139,15 @@ def evaluate(arm, x, full=False):
     return score - 60 * pen
 
 
-DROP = 0.8
-PAST = 60
+PAST = 160
+TARGET = 345
+DRIFT = (-0.35, -0.2)  # m/s
+LEVEL = (0.045, 0.0)  # spin axis: height part, part along the bottle (corrected after a water simulation)
 
 
-def search(seed, seconds):
+def search(seed, seconds, start=()):
     rng, arm = np.random.default_rng(seed), Arm()
-    best, t0 = (-1e9, None), time.time()
+    best, t0 = (-1e9, None), time.time()  # start: known throws to improve
     lo = np.r_[QMIN + 0.1, -VMAX, -np.pi]
     hi = np.r_[QMAX - 0.1, VMAX, np.pi]
     while time.time() - t0 < seconds:
@@ -150,6 +155,9 @@ def search(seed, seconds):
         S = np.array([evaluate(arm, p) for p in P])
         x, fx = P[S.argmax()], S.max()
         sig, scale = 0.2, (hi - lo) / 2
+        if len(start):
+            x = np.clip(start[rng.integers(len(start))], lo, hi)
+            fx, sig = evaluate(arm, x), 0.05
         for _ in range(9000):  # (1+1) evolution, step size adapted
             y = np.clip(x + sig * scale * rng.normal(size=15) * (rng.random(15) < 0.4), lo, hi)
             fy = evaluate(arm, y)
@@ -165,6 +173,10 @@ def search(seed, seconds):
 
 
 if __name__ == "__main__":
-    (f, x), arm = search(int(sys.argv[1]), float(sys.argv[2]) if len(sys.argv) > 2 else 40)
+    (f, x), arm = search(
+        int(sys.argv[1]),
+        float(sys.argv[2]) if len(sys.argv) > 2 else 40,
+        [np.array(json.load(open(f))["x"]) for f in sys.argv[3:]],
+    )
     r = evaluate(arm, x, True)
     print(json.dumps({"value": f, "x": x.round(4).tolist(), **{k: np.round(v, 3).tolist() for k, v in r.items()}}))

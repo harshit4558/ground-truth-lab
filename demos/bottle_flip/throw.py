@@ -1,9 +1,10 @@
 """The FR3 (motor torques, Franka's limits) swings a bottle of simulated water, lets go, and the bottle flies and lands.
 
-Simplified: the grip is rigid and opens instantly. python throw.py PLAN.json FILL_MM [GRID_MM]
+Simplified: the grip is rigid and opens instantly. python throw.py PLAN.json FILL_MM GRID_MM [TOUCHDOWN_DEG ...]
 First the flight without a table; then landings on tables placed where the bottle has turned to different angles."""
 
 import json
+import os
 import pickle
 import sys
 from multiprocessing import Pool
@@ -12,9 +13,10 @@ from pathlib import Path
 import mujoco
 import numpy as np
 import plan_throw as P
-from bottle import G, Bottle
+from bottle import G, Bottle, quat_mat  # noqa: F401
 
 DT_ARM = 4e-4
+MU = float(os.environ.get("MU", 0.35))  # bottle on platform; assumed
 
 
 def arm_model():
@@ -160,6 +162,13 @@ def turned(R, n):
     return np.degrees(np.arctan2(R[:, 2] @ e, R[2, 2]))
 
 
+def spin_momentum(b):
+    """Angular momentum of bottle and water about their joint mass centre (world axes)."""
+    q, R = b.totals(), b.R
+    c = q["m"] * q["com"] / (q["m"] + b.mass)
+    return R @ (q["L"] + b.I * b.om - np.cross(c, q["p"] + b.mass * b.v))
+
+
 def land(a):
     """Landing from a saved flight state; the table touches the bottle's lowest point there."""
     fill, h, s, volume, settle, keep = a
@@ -170,8 +179,10 @@ def land(a):
     low = (b.pos + b.contact_points() @ b.R.T)[:, 2].min()
     t0, up, log = b.t, [], []
     while b.t < t0 + settle:
-        b.free(3e-4, table=low)
+        b.free(3e-4, table=low, mu=MU)
         up.append(b.R[2, 2])
+        if up[-1] < 0.35 and not keep:
+            break  # past any chance of coming back
         if keep:
             log.append((b.t, b.pos.copy(), b.quat.copy(), b.phi.astype(np.float32).copy()))
     tilt = np.degrees(np.arccos(np.clip([min(up), up[-1]], -1, 1)))
@@ -181,7 +192,7 @@ def land(a):
     )
 
 
-def fly(th, seconds=1.05, dt=5e-4):
+def fly(th, seconds=0.75, dt=5e-4):
     b = th.b
     R = b.R
     n = R @ b.om
@@ -212,6 +223,13 @@ if __name__ == "__main__":
         f"release: water+bottle {th.load * 1e3:.0f} g, joint tracking error max {np.degrees(th.err):.2f} deg, motor torque max {100 * th.peak.max():.0f}% of limit, bottle centre z {b.pos[2]:.2f} m, up {u[2]:.2f} m/s, sideways {np.hypot(*u[:2]):.2f} m/s, spin {np.linalg.norm(b.om):.1f}",
         flush=True,
     )
+    L = spin_momentum(b)
+    n = L / np.linalg.norm(L)
+    w = b.R @ b.om / np.linalg.norm(b.om)
+    print(
+        f"spin momentum axis: height part {n[2]:+.3f}, along bottle {n @ b.R[:, 2]:+.3f}; spin axis {w[2]:+.3f}, {w @ b.R[:, 2]:+.3f}",
+        flush=True,
+    )
     a0, S = fly(th)
     A = np.array([s[0] for s in S])
     Z = np.array([s[1]["pos"][2] for s in S])
@@ -227,7 +245,7 @@ if __name__ == "__main__":
     )
     top = Z.argmax()
     jobs, tag = [], []
-    for want in (-35, -28, -21, -14, -7, 0):
+    for want in map(float, sys.argv[4:]):
         ok = np.nonzero(np.abs(A[top:] - 360 - want) < 1.0)[0]
         if len(ok):
             i = top + ok[0]
@@ -237,9 +255,9 @@ if __name__ == "__main__":
         dict(x=x, fill=fill, h=h, log=th.log, S=S[::20], volume=float(b.volume0)),
         open(sys.argv[1].replace(".json", f"_{sys.argv[2]}.pkl"), "wb"),
     )
-    if not jobs:
+    if len(sys.argv) > 4 and not jobs:
         print("never came round to upright on the way down")
-    with Pool(4) as p:
+    with Pool(max(1, min(4, len(jobs)))) as p:
         for g, r in zip(tag, p.imap(land, jobs), strict=True):
             r.pop("log")
             print(
