@@ -118,7 +118,7 @@ class Bottle:
         self.phi, self.vol, self.p = (view(w, self.n) for w in (0, 1, 2))
         self.w = [view(3 + a, tuple(m + (a == b) for b, m in enumerate(self.n))) for a in range(3)]
         self.v, self.om, self.F, self.T = (view(w, (3,)) for w in (6, 7, 8, 9))
-        self._shift = view(11, (1,))
+        self._shift, self._vol0 = view(11, (1,)), view(10, (1,))
         self.phi[:] = Z + self.zc - fill_height - tilt[0] * X - tilt[1] * Y
         LIB.start(self.g)
         self.pos, self.quat = np.array([0, 0, self.zc + WALL]), np.array([1.0, 0, 0, 0])
@@ -127,6 +127,15 @@ class Bottle:
     @property
     def R(self):
         return quat_mat(self.quat)
+
+    @property
+    def volume0(self):
+        """Water volume that the solver keeps constant."""
+        return float(self._vol0[0])
+
+    @volume0.setter
+    def volume0(self, v):
+        self._vol0[0] = v
 
     @property
     def surface_shift(self):
