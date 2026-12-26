@@ -105,9 +105,9 @@ void totals(S*g,D*out){memset(out,0,11*sizeof(D));int*n=g->n;D h=g->h;
     out[3]+=m*(r[1]*u[2]-r[2]*u[1]);out[4]+=m*(r[2]*u[0]-r[0]*u[2]);out[5]+=m*(r[0]*u[1]-r[1]*u[0]);}
   for(int a=0;a<3;a++)out[8+a]/=out[7];}
 D maxrel(S*g){D m=0;int*n=g->n;for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);if(g->vol[c]>0&&g->phi[c]<g->h){D u[3];rel(g,i+.5,j+.5,k+.5,u);for(int a=0;a<3;a++)m=fmax(m,fabs(u[a]));}}return m;}
-/* one step. grav: gravity in bottle axes. If held, (v1,om1) is the shell's velocity at the end of the step; if free, Fe,Te are
-   outside force and torque on the shell (contact), and v,om are solved together with the pressure. */
-int step(S*g,D dt,const D*grav,int held,const D*v1,const D*om1,const D*Fe,const D*Te){int*n=g->n;D h=g->h;size_t st[3]={(size_t)n[1]*n[2],n[2],1};
+/* one step. grav: gravity in bottle axes; (v1,om1): shell velocity at the end of the step before the water pushes back.
+   Minv: inverse 6x6 mass of the free shell, including stiff contacts (0 = held by the hand: the water cannot change it). */
+int step(S*g,D dt,const D*grav,const D*v1,const D*om1,const D*Minv){int held=!Minv;int*n=g->n;D h=g->h;size_t st[3]={(size_t)n[1]*n[2],n[2],1};
   /* surface */
   for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);if(g->sd[c]>1.5*h){g->tmp[c]=g->phi[c];continue;}D x[3]={i+.5,j+.5,k+.5};back(g,x,dt);g->tmp[c]=cubic(g->phi,n[0],n[1],n[2],x[0]-.5,x[1]-.5,x[2]-.5);}
   memcpy(g->phi,g->tmp,g->N*sizeof(D));
@@ -126,9 +126,7 @@ int step(S*g,D dt,const D*grav,int held,const D*v1,const D*om1,const D*Fe,const 
   for(int a=0;a<3;a++)memcpy(g->w[a],g->wb[a],g->NF[a]*sizeof(D));
   walls(g);g->clock+=dt;if(g->clock>.01){g->clock=0;reinit(g,4,1);}else reinit(g,2,0);fixvol(g);
   /* shell */
-  if(held){memcpy(g->v,v1,24);memcpy(g->om,om1,24);}
-  else{D*o=g->om,*v=g->v,L[3]={g->I[0]*o[0],g->I[1]*o[1],g->I[2]*o[2]};D dv[3]={-(o[1]*v[2]-o[2]*v[1]),-(o[2]*v[0]-o[0]*v[2]),-(o[0]*v[1]-o[1]*v[0])},dl[3]={-(o[1]*L[2]-o[2]*L[1]),-(o[2]*L[0]-o[0]*L[2]),-(o[0]*L[1]-o[1]*L[0])};
-    for(int a=0;a<3;a++){v[a]+=dt*(dv[a]+grav[a]+Fe[a]/g->M);o[a]+=dt*(dl[a]+Te[a])/g->I[a];}}
+  memcpy(g->v,v1,24);memcpy(g->om,om1,24);
   /* pressure: unknown P = p dt/(rho h) */
   memset(g->Ad,0,g->N*sizeof(D));for(int a=0;a<3;a++)memset(g->Ax[a],0,g->N*sizeof(D));memset(g->b,0,g->N*sizeof(D));
   D*G[6];for(int m=0;m<6;m++)G[m]=(D*)calloc(g->N,sizeof(D));
@@ -143,15 +141,15 @@ int step(S*g,D dt,const D*grav,int held,const D*v1,const D*om1,const D*Fe,const 
       G[a][c]+=sg*A;G[3+b][c]+=sg*A*r[d];G[3+d][c]-=sg*A*r[b]; /* flux of the unit rigid motions */
       if(g->liq[o]){g->Ad[c]+=A;if(sd)g->Ax[a][c]=-A;}else g->Ad[c]+=A/(g->phi[o]>0?TH(c,o):1);
       g->ok[a][F]=1;}}
-  D mi[6];for(int m=0;m<3;m++){mi[m]=held?0:g->rho*h*h*h/g->M;mi[3+m]=held?0:g->rho*h*h*h/g->I[m];}
+  D mi[36];for(int m=0;m<36;m++)mi[m]=held?0:g->rho*h*h*h*Minv[m];
   /* conjugate gradients, modified incomplete Cholesky */
   int N=g->N;D*P=g->p,*r=g->r,*z=g->z,*s=g->s,*q=g->q,*E=g->pre;D bmax=0;
   for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);E[c]=0;if(!g->liq[c]){P[c]=0;continue;}int e[3]={i,j,k};D v=g->Ad[c];
     for(int a=0;a<3;a++)if(e[a]){size_t l=c-st[a];D al=g->Ax[a][l];if(al!=0){D t=al*E[l];v-=t*t;v-=.97*al*(g->Ax[(a+1)%3][l]+g->Ax[(a+2)%3][l])*E[l]*E[l];}}
     if(v<.25*g->Ad[c])v=g->Ad[c];E[c]=1/sqrt(v+1e-30);bmax=fmax(bmax,fabs(g->b[c]));}
-#define APPLY(X,Y) do{D al[6]={0};if(!held)for(int c=0;c<N;c++)if(g->liq[c])for(int m=0;m<6;m++)al[m]+=G[m][c]*X[c];for(int m=0;m<6;m++)al[m]*=mi[m];\
+#define APPLY(X,Y) do{D al[6]={0};if(!held)for(int c=0;c<N;c++)if(g->liq[c])for(int m=0;m<6;m++)al[m]+=G[m][c]*X[c];D be_[6]={0};for(int m=0;m<6;m++)for(int l=0;l<6;l++)be_[m]+=mi[6*m+l]*al[l];\
     for(int c=0;c<N;c++){if(!g->liq[c]){Y[c]=0;continue;}D t=g->Ad[c]*X[c];for(int a=0;a<3;a++){if(g->Ax[a][c]!=0)t+=g->Ax[a][c]*X[c+st[a]];if(c>=(int)st[a]&&g->Ax[a][c-st[a]]!=0)t+=g->Ax[a][c-st[a]]*X[c-st[a]];}\
-      if(!held)for(int m=0;m<6;m++)t+=G[m][c]*al[m];Y[c]=t;}}while(0)
+      if(!held)for(int m=0;m<6;m++)t+=G[m][c]*be_[m];Y[c]=t;}}while(0)
 #define PREC() do{for(int c=0;c<N;c++){if(!g->liq[c]){z[c]=0;continue;}D t=r[c];for(int a=0;a<3;a++)if(c>=(int)st[a]&&g->Ax[a][c-st[a]]!=0)t-=g->Ax[a][c-st[a]]*E[c-st[a]]*z[c-st[a]];z[c]=t*E[c];}\
     for(int c=N-1;c>=0;c--){if(!g->liq[c])continue;D t=z[c];for(int a=0;a<3;a++)if(g->Ax[a][c]!=0)t-=g->Ax[a][c]*E[c]*z[c+st[a]];z[c]=t*E[c];}}while(0)
   APPLY(P,q);for(int c=0;c<N;c++)r[c]=g->liq[c]?g->b[c]-q[c]:0;PREC();memcpy(s,z,N*sizeof(D));D rz=0;for(int c=0;c<N;c++)rz+=r[c]*z[c];
@@ -163,5 +161,6 @@ int step(S*g,D dt,const D*grav,int held,const D*v1,const D*om1,const D*Fe,const 
   for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);if(!g->liq[c])continue;
     for(int a=0;a<3;a++)for(int sd=0;sd<2;sd++){int f[3]={i,j,k};f[a]+=sd;size_t F=fi(g,a,f[0],f[1],f[2]);if(g->A[a][F]<=0)continue;size_t o=sd?c+st[a]:c-st[a];D sg=sd?1:-1;
       if(g->liq[o]){if(sd)g->w[a][F]-=P[o]-P[c];}else g->w[a][F]+=sg*P[c]/(g->phi[o]>0?TH(c,o):1);}}
-  for(int a=0;a<3;a++){D f=-g->rho*h*h*h*imp[a],t=-g->rho*h*h*h*imp[3+a];g->F[a]=f/dt;g->T[a]=t/dt;if(!held){g->v[a]+=f/g->M;g->om[a]+=t/g->I[a];}}
+  for(int a=0;a<3;a++){D f=-g->rho*h*h*h*imp[a],t=-g->rho*h*h*h*imp[3+a];g->F[a]=f/dt;g->T[a]=t/dt;}
+  if(!held)for(int m=0;m<6;m++)for(int l=0;l<6;l++)*(m<3?&g->v[m]:&g->om[m-3])-=mi[6*m+l]*imp[l];
   for(int m=0;m<6;m++)free(G[m]);extrap(g);return it;}

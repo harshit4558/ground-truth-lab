@@ -36,7 +36,7 @@ def _lib():
     lib.totals.argtypes = [ct.c_void_p, p]
     for f in (lib.volume, lib.maxrel):
         f.restype, f.argtypes = d, [ct.c_void_p]
-    lib.step.argtypes = [ct.c_void_p, d, p, i, p, p, p, p]
+    lib.step.argtypes = [ct.c_void_p, d, p, p, p, p]
     return lib
 
 
@@ -52,7 +52,7 @@ def wall_distance(r, z, profile):
     pts = np.vstack([[0, profile[0, 0]], profile[:, ::-1], [0, profile[-1, 0]]])
     q = np.stack([r, z], -1)
     d = np.full(r.shape, np.inf)
-    for a, b in zip(pts[:-1], pts[1:]):
+    for a, b in zip(pts[:-1], pts[1:], strict=True):
         e = b - a
         t = np.clip(((q - a) @ e) / max(e @ e, 1e-18), 0, 1)
         d = np.minimum(d, np.linalg.norm(q - a - t[..., None] * e, axis=-1))
@@ -107,7 +107,7 @@ class Bottle:
         nr, nz = 2 * int(np.ceil(R / h + 1)), int(np.ceil(H / h)) + 2
         self.n = (nr, nr, nz)
         self.org = np.array([-nr * h / 2, -nr * h / 2, -h * 1.0 - self.zc])
-        ax = [np.arange(m + 1) * h + o for m, o in zip(self.n, self.org)]
+        ax = [np.arange(m + 1) * h + o for m, o in zip(self.n, self.org, strict=True)]
         X, Y, Z = np.meshgrid(*ax, indexing="ij")
         sdc = np.ascontiguousarray(wall_distance(np.hypot(X, Y), Z + self.zc, profile))
         self.X = np.meshgrid(*[a[:-1] + h / 2 for a in ax], indexing="ij")
@@ -142,7 +142,7 @@ class Bottle:
         self.v[:], self.om[:] = v, om
         for a in range(3):
             ax = [np.arange(m) + (0 if b == a else 0.5) for b, m in enumerate(self.w[a].shape)]
-            r = np.meshgrid(*[x * self.h + o for x, o in zip(ax, self.org)], indexing="ij")
+            r = np.meshgrid(*[x * self.h + o for x, o in zip(ax, self.org, strict=True)], indexing="ij")
             b, c = (a + 1) % 3, (a + 2) % 3
             self.w[a][:] = v[a] + om[b] * r[c] - om[c] * r[b]
 
@@ -155,16 +155,51 @@ class Bottle:
     def held(self, dt, v1, om1, gravity=G):
         """The hand sets the motion; afterwards `F`, `T` hold the water's push on the shell (bottle axes)."""
         g = self.R.T @ np.array([0, 0, -gravity])
-        z = np.zeros(3)
         v1, om1 = np.ascontiguousarray(v1, float), np.ascontiguousarray(om1, float)
-        it = LIB.step(self.g, dt, _p(g), 1, _p(v1), _p(om1), _p(z), _p(z))
+        it = LIB.step(self.g, dt, _p(g), _p(v1), _p(om1), None)
         self._advance(dt)
         return it
 
-    def free(self, dt, force=None, torque=None, gravity=G):
-        g = self.R.T @ np.array([0, 0, -gravity])
-        f = np.zeros(3) if force is None else np.ascontiguousarray(force, float)
-        t = np.zeros(3) if torque is None else np.ascontiguousarray(torque, float)
-        it = LIB.step(self.g, dt, _p(g), 0, _p(f), _p(f), _p(f), _p(t))
+    def contact_points(self):
+        """Points on the outside of the shell (bottle axes, from the shell's centre): base rim, side rings, cap rim."""
+        if not hasattr(self, "_cp"):
+            a = np.arange(24) * 2 * np.pi / 24
+            top = self.profile[-1, 0] + WALL
+            rings = [(-WALL, 0.0300), (0.004, 0.0320), (0.06, 0.0320), (0.128, 0.0320), (0.150, 0.0270), (top, 0.0135)]
+            self._cp = np.concatenate(
+                [np.stack([r * np.cos(a), r * np.sin(a), 0 * a + z - self.zc], 1) for z, r in rings]
+            )
+        return self._cp
+
+    def free(self, dt, table=None, mu=0.35, k=1e5, c=50.0, gravity=G):
+        """The bottle flies or stands on a table at height `table`. Contact: springs with damping and friction, implicit in
+        time and solved together with the water. k, c (per point) and mu are assumed values, not measured."""
+        R = self.R
+        g = R.T @ np.array([0, 0, -gravity])
+        v, om, L = self.v.copy(), self.om.copy(), self.I * self.om
+        M = np.diag(np.r_[np.full(3, self.mass), self.I])
+        rhs = np.r_[self.mass * (v + dt * (g - np.cross(om, v))), L - dt * np.cross(om, L)]
+        self.contact = 0.0
+        if table is not None:
+            r = self.contact_points()
+            pen = table - (self.pos + r @ R.T)[:, 2]
+            for q in np.nonzero(pen > 0)[0]:
+                n, x = R.T @ np.array([0, 0, 1.0]), r[q]
+                u = v + np.cross(om, x)
+                fn = max(0.0, k * pen[q] - c * (u @ n))
+                ut = u - (u @ n) * n
+                ct_ = min(mu * fn / max(np.linalg.norm(ut), 1e-9), 200.0)
+                cn = dt * k + c if fn > 0 else 0.0
+                S = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]])
+                J = np.hstack([np.eye(3), -S])  # point velocity from (v, om)
+                N = np.outer(n, n)
+                M += dt * J.T @ (cn * N + ct_ * (np.eye(3) - N)) @ J
+                if fn > 0:
+                    rhs += dt * k * pen[q] * (J.T @ n)
+                self.contact += fn
+        Minv = np.ascontiguousarray(np.linalg.inv(M))
+        V = Minv @ rhs
+        v1, om1 = np.ascontiguousarray(V[:3]), np.ascontiguousarray(V[3:])
+        it = LIB.step(self.g, dt, _p(g), _p(v1), _p(om1), _p(Minv))
         self._advance(dt)
         return it

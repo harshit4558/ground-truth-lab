@@ -4,7 +4,7 @@ import sys
 import time
 
 import numpy as np
-from bottle import G, Bottle
+from bottle import Bottle, G
 
 CYL = np.array([(0, 0.0315), (0.075, 0.0315)])
 
