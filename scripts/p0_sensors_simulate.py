@@ -7,6 +7,7 @@ Resumable, one stamped file per chunk; waits while the computer runs on a low ba
 from __future__ import annotations
 
 import hashlib
+import os
 import pickle
 import re
 import subprocess
@@ -22,7 +23,7 @@ from gt.analysis import e0b, rockfit, sensors
 WORK = Path("reports/p0/_work/sensors")
 SEED = {"base1": 520_000_000}
 CHUNK = 25
-LOW_BATTERY = 25  # percent
+LOW_BATTERY = int(os.environ.get("LOW_BATTERY", 25))  # percent
 
 
 def source_stamp() -> str:
