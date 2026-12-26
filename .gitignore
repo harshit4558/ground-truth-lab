@@ -7,6 +7,7 @@ data/
 runs/
 reports/p0/_work/
 *.mp4.tmp
+MUJOCO_LOG.TXT
 .DS_Store
 
 # Private startup material: not for the public repo unless the owner decides otherwise (D-117)

@@ -29,6 +29,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
+from scipy.optimize import nnls
 from scipy.special import logsumexp
 
 from gt.analysis.estimators import _MLP, bootstrap_ci
@@ -193,7 +194,11 @@ class GuessTest:
         # cluster rule (as the judges'): S_j = {j} ∪ {k : |residual corr| > 0.8}, residuals standing in for the
         # posterior (for the posterior mean, residual covariance = E[Cov(θ|y)]). Cluster and direction are chosen
         # on the validation split, in prior-standardised units.
-        Rs = (self._pred(Y[va]) - T[va]) / np.sqrt(self.pv)
+        self._find_clusters((self._pred(Y[va]) - T[va]) / np.sqrt(self.pv))
+        return self
+
+    def _find_clusters(self, Rs):
+        D = Rs.shape[1]
         Rc = np.corrcoef(Rs.T) if D > 1 else np.ones((1, 1))
         self.clusters = []
         for j in range(D):
@@ -204,7 +209,6 @@ class GuessTest:
             M = Rs[:, S].T @ Rs[:, S] / len(Rs)
             _, V = np.linalg.eigh(M)
             self.clusters.append((S, V[:, 0]))
-        return self
 
     def _clip_col(self, x, j):
         if self.lo is None or not np.isfinite(self.lo[j]):
@@ -253,6 +257,55 @@ class GuessTest:
             ci = bootstrap_ci(e, lambda x: 1 - x.mean(), n_boot=n_boot, seed=seed + 200 + j)
             pairs.append({"members": [int(k) for k in S], "w": np.abs(w).tolist(), "c": ci})
         return GuessResult(cs, self.choice, formula, pairs)
+
+
+class StackedGuessTest(GuessTest):
+    """GuessTest that can answer "unknown" (D-159 C): stacked predictors that shrink to the prior mean.
+
+    Each predictor is fitted on 4/5 of the training rows and predicts the held-out fifth, five times. Per
+    coordinate, guess = prior mean + Σ w_i · (prediction_i − prior mean), with w ≥ 0 fitted by least squares on
+    those held-out predictions, so a predictor that learned only noise gets a weight near 0. New rows use the mean
+    of the five fold models. Everything is fitted on training rows, so the lower-bound property holds.
+    Continuous targets only. Gaussian priors (infinite support) must have mean 0.
+    """
+
+    FOLDS = 5
+
+    def fit(self, Y, T):
+        assert not self.cat, "stacking is for continuous targets"
+        T = T.reshape(len(T), -1)
+        n, D = T.shape
+        lo = np.full(D, -np.inf) if self.lo is None else self.lo
+        hi = np.full(D, np.inf) if self.hi is None else self.hi
+        fin = np.isfinite(lo) & np.isfinite(hi)
+        self.mean = np.where(fin, (np.where(fin, lo, 0.0) + np.where(fin, hi, 0.0)) / 2, 0.0)
+        fold = np.random.default_rng(self.seed + 11).permutation(n) % self.FOLDS
+        oof = {m: np.zeros((n, D)) for m in self.names}
+        self.folds = []
+        for k in range(self.FOLDS):
+            out = fold == k
+            self.folds.append({m: self._make(m).fit(Y[~out], T[~out]) for m in self.names})
+            for m, f in self.folds[-1].items():
+                oof[m][out] = self._clip(f.predict(Y[out]))
+        self.w = [nnls(self._cols(oof, Y, j), T[:, j] - self.mean[j])[0] for j in range(D)]
+        labels = [[*self.names, *([f"formula{j}"] if j in self.formulas else [])] for j in range(D)]
+        self.choice = ["+".join(f"{w:.2f}{m}" for w, m in zip(self.w[j], labels[j], strict=True) if w > 0) or "prior"
+                       for j in range(D)]  # fmt: skip
+        self._find_clusters((self._combine(oof, Y) - T) / np.sqrt(self.pv))
+        return self
+
+    def _cols(self, P, Y, j):
+        """Candidate guesses for coordinate j, as deviations from the prior mean."""
+        cols = [P[m][:, j] for m in self.names]
+        if j in self.formulas:
+            cols.append(self._clip_col(self.formulas[j](Y), j))
+        return np.stack(cols, 1) - self.mean[j]
+
+    def _combine(self, P, Y):
+        return self._clip(np.stack([self.mean[j] + self._cols(P, Y, j) @ w for j, w in enumerate(self.w)], 1))
+
+    def _pred(self, Y):
+        return self._combine({m: np.mean([self._clip(f[m].predict(Y)) for f in self.folds], 0) for m in self.names}, Y)
 
 
 # ---------------------------------------------------------------- hybrid verdict (D-142)

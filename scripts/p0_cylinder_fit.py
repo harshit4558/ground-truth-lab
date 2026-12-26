@@ -43,7 +43,7 @@ def job(a):
     B, res = bouts(r), {}
     for s, ks in SETS.items():
         sel = [B[k] for k in ks if k in B]
-        res[s] = rockfit.fit(sel, rad, np.random.default_rng(0)) if sel else np.full(8, np.nan)
+        res[s] = rockfit.fit(sel, rad, np.random.default_rng(0))[0] if sel else np.full(8, np.nan)
     return res
 
 

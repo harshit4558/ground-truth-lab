@@ -1,6 +1,6 @@
 """E0c-N simulation: new probing actions (`gt.analysis.newprobes`). Resumable: one file per chunk,
 stamped with a hash of the simulation source; chunks from other source versions are refused, never mixed.
-MODE: pilot3 | active1 | main (SEED).
+MODE: pilot3 | active1 | dev2 | dev3 | dev4 | main (SEED).
 
   OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python scripts/p0_new_probes_simulate.py MODE WORKERS N_PER_SHAPE
 """
@@ -14,12 +14,22 @@ import time
 from multiprocessing import Pool
 from pathlib import Path
 
-from gt.analysis import e0b, newprobes
+from gt.analysis import e0b, newprobes, rockfit
 
 WORK = Path("reports/p0/_work/new_probes")
-SEED = {"pilot": 410_000_000, "pilot2": 420_000_000, "pilot3": 430_000_000, "active1": 460_000_000, "main": 510_000_000}
+SEED = {
+    "pilot": 410_000_000,
+    "pilot2": 420_000_000,
+    "pilot3": 430_000_000,
+    "active1": 460_000_000,
+    "dev2": 480_000_000,
+    "dev3": 490_000_000,
+    "dev4": 500_000_000,
+    "main": 510_000_000,
+}
 CHUNK = 50
-SRC = [Path("src/gt/analysis") / f"{n}.py" for n in ("newprobes", "rollfit", "e0b", "noise")]
+SRC = [Path("src/gt/analysis") / f"{n}.py" for n in ("newprobes", "rockfit", "e0b", "noise")]
+SRC.append(Path("src/gt/analysis/rocktrack.c"))
 
 
 def source_stamp() -> str:
@@ -55,8 +65,13 @@ def job(a):
 
 if __name__ == "__main__":
     mode, workers, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-    (WORK / mode).mkdir(parents=True, exist_ok=True)
     t0, stamp = time.time(), source_stamp()
+    if mode == "main":  # the confirmatory data may only be made by the frozen code, after the freeze
+        from p0_new_probes_confirm import check_freeze
+
+        assert check_freeze()["n"] == n, "sample size differs from the freeze"
+    rockfit._lib()  # compile once, and fail now rather than in every sample, if there is no C compiler
+    (WORK / mode).mkdir(parents=True, exist_ok=True)
     jobs = [(mode, s, k, stamp) for k in range(n // CHUNK) for s in range(3)]
     with Pool(workers) as p:
         errs = 0

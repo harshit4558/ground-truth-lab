@@ -18,12 +18,14 @@ from gt.analysis.guess import GuessTest
 
 WORK = Path("reports/p0/_work/new_probes")
 OWN = ("inspect", "drag", "roll", "vib")
+ROCK = ("rock", "rollrock")
 REF = ("refhold", "refdrag")
 # set name -> (probes, wrist torque used)
 SETS = {"inspect": (("inspect",), False), "drag": (("drag",), False), "roll": (("roll",), False),
         "vib": (("vib",), False),
         "own": (OWN, False), "own+torque": (OWN, True), "own+ref": (OWN + REF, False),
-        "own+torque+ref": (OWN + REF, True)}  # fmt: skip
+        "own+torque+ref": (OWN + REF, True), "own+rock": (OWN + ROCK, False),
+        "own+rock+torque+ref": (OWN + ROCK + REF, True)}  # fmt: skip
 NAMES = ["s_pos", "s_null", "s_unull", "s_mid"]
 SIG = 0.3
 TILT_RAD = 0.05
@@ -70,9 +72,14 @@ def derived(X, probes):
             t = d[:, 10] - d[:, 9]
             best = np.where(t > TILT_RAD, a, np.where(t < -TILT_RAD, b, (a + b) / 2))
             c["log μsμT"], c["log μsμT 0"], c["log μsμT 1"] = _log(best), _log(a), _log(b)
-    if "roll" in probes:
-        c["log μr"] = X["roll"][:, 0]
-        c["c ecc"] = np.exp(X["roll"][:, 1]) * math.sqrt(3) / e0b.WEIGHT_FRACTION  # used for spheres only
+    p = "rollrock" if "rollrock" in probes else "roll" if "roll" in probes else None
+    if p:
+        c["log μr"] = X[p][:, 0]
+        e = np.exp(X[p][:, 1]) / e0b.WEIGHT_FRACTION  # CoM offset ÷ radius
+        c["c ecc"] = e * math.sqrt(3)  # used for spheres only
+        if p == "rollrock" or X[p].shape[1] == newprobes.N_FEAT["roll"][0] + 1:
+            phi = X[p][:, 2]  # direction of the offset; older chunks (pilot3, active1) hold something else here
+            c["roll cx"], c["roll cy"] = e * math.sqrt(2) * np.cos(phi), -e * math.sqrt(2) * np.sin(phi)  # cylinders
     if "refhold" in probes:
         wr = np.exp(X["refhold"][:, 0])
         c["log g"] = np.log(wr / newprobes.REF_MASS / newprobes.G0)
@@ -126,7 +133,11 @@ def run(mode, shape, sets=SETS, frac_test=0.2, seed=0, cond=True):
         "log_mu_r": "log μr",
         "c_ecc": "c ecc",
     }
+    if shape == "cylinder":
+        form |= {"c_x": "roll cx", "c_y": "roll cy"}
     for sname, (probes, tq) in sets.items():
+        if shape == "box" and "rock" in probes:
+            continue
         if not any(p in rows[0]["x"] for p in probes):
             continue
         Y, ix = matrix(rows, shape, probes, tq, k)

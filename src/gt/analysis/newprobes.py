@@ -9,7 +9,8 @@ E0b's fixed actions leave some properties unidentified for *structural* reasons,
 Each probe runs on a fresh simulator and returns features of noisy observations only:
  inspect  tare, grip, lift, level hold, 60° tilt hold, sideways shake, put down, tare again (ABA weighing)
  drag     grip, press at two loads, slide at each: ΔF_t/ΔF_n is friction without mass
- roll     tap and watch it coast, twice (a cylinder is first laid on its side); a motion fit gives μ_r (`rollfit`)
+ roll     tap and watch it coast, twice (a cylinder is first laid on its side); a motion fit gives μ_r (`rockfit`)
+ rock     turn it a quarter turn with its heavy side out, let go and watch it rock; same fit
  vib      press, then small vertical vibration at three frequencies: amplitude and phase of the force
  refdrag  `drag` on a puck of known mass and friction on the same table: isolates μ_T
  refhold  `inspect` on the same puck: known mass, so its weight isolates g
@@ -27,7 +28,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from gt.analysis import e0b, rollfit
+from gt.analysis import e0b, rockfit
 from gt.analysis.noise import LEVELS, TIMING, EpisodeNoise, delay_quat, delay_series
 from gt.lab import primitives as P
 from gt.lab.sim import LabSim
@@ -42,7 +43,9 @@ ROLL_V = (0.25, 0.4)
 ROLL_START = 0.18
 DRAG_N = (1.0, 4.0)  # light loads: heavier ones tip high-friction objects on the soft wrist
 REF_MASS, REF_MU, REF_SIZE = 0.5, 0.5, (0.03, 0.03, 0.02)
-PROBES = ("inspect", "drag", "roll", "vib", "refdrag", "refhold")
+ROCK_START, ROCK_S = 0.05, 5.0
+WALL_M = 0.35
+PROBES = ("inspect", "drag", "roll", "vib", "refdrag", "refhold", "rock")
 
 
 class Abort(Exception):
@@ -95,7 +98,13 @@ class Rec:
         if mark:
             self.marks[mark] = (t0, self.n * self.s.dt)
 
+    def check(self):
+        """Unstable physics is a simulator error, not a measurement and not a failed action."""
+        if any(w.number for w in self.s.data.warning):
+            raise RuntimeError("MuJoCo warning")
+
     def observe(self, rng: np.random.Generator, level="expected", timing="T1") -> dict:
+        self.check()
         lv, tm = LEVELS[level], TIMING[timing]
         en, et = EpisodeNoise(lv, rng), EpisodeNoise(lv, rng)
         t = np.array(self.t)
@@ -189,13 +198,30 @@ def _vib(s: LabSim, hz: float):
     s.set_probe_target(c)
 
 
-def _place(r: Rec, shape: str, ax: int, rad: float, first: bool):
-    """Grip, carry to one end of the rolling axis, set down and let go (a cylinder is first laid on its side)."""
+def _up(r: Rec) -> float:
+    """z component of the object's own axis: ±1 for a standing cylinder, 0 for one on its side."""
+    return float(r.s.data.geom_xmat[r.s.obj_geom[r.name]].reshape(3, 3)[2, 2])
+
+
+def _place_checked(r: Rec, shape: str, ax: int, rad: float, mark: str | None = None):
+    """`_place`, wait until still, look: a cylinder that has stood up again is laid down again (at most 3 attempts)."""
+    for _ in range(3):
+        _place(r, shape, ax, rad)
+        r.run(_until_still(r.s, r.name, 6.0), mark)
+        if shape != "cylinder" or abs(_up(r)) < 0.5:
+            return
+    raise P.SafetyViolation("cylinder keeps standing up")
+
+
+def _place(r: Rec, shape: str, ax: int, rad: float):
+    """Grip, carry to one end of the rolling axis, set down and let go (a standing cylinder is laid on its side)."""
     s = r.s
+    up = _up(r)
+    lay = shape == "cylinder" and abs(up) >= 0.5
     _grip(r)
     r.run(P.move_to(s, s.probe_target() + np.array([0, 0, 0.06]), 0.15))
-    if shape == "cylinder" and first:  # axis along x
-        r.run(_rotate(s, (0, 1, 0), math.pi / 2, 0.6))
+    if lay:  # the object's own axis ends up along +x, whichever end it stood on, so bouts share one convention
+        r.run(_rotate(s, (0, 1, 0), math.copysign(math.pi / 2, up), 0.6))
     d = -s.object_pose(r.name)[0]
     d[2] = 0.0
     d[ax] -= ROLL_START
@@ -205,9 +231,34 @@ def _place(r: Rec, shape: str, ax: int, rad: float, first: bool):
     r.run(P.move_to(s, s.probe_target() - np.array([0, 0, z - rad - 0.0005]), 0.08))
     r.run(P.wait(s, 0.2))
     s.set_weld_here(f"grip_{r.name}", False)
-    if shape == "cylinder" and first:
-        r.run(P.move_to(s, s.probe_target() + np.array([0.04, 0, 0]), 0.1))
+    if lay:  # the probe is at the end that was on top; back off along the axis
+        r.run(P.move_to(s, s.probe_target() + np.array([math.copysign(0.04, up), 0, 0]), 0.1))
     r.run(P._retract(s))
+
+
+def _rock(r: Rec, shape: str, ax: int, rad: float):
+    """From rest on its heavy side: grip, turn a quarter about the rolling axis, set down, let go, watch.
+
+    The heavy side points away from the probe, which backs off sideways, so the object rolls away from it."""
+    s = r.s
+    _grip(r)
+    r.run(P.move_to(s, s.probe_target() + np.array([0, 0, 0.08]), 0.15))
+    r.run(_rotate(s, (1, 0, 0) if ax else (0, 1, 0), math.pi / 2, 0.8))
+    side = -1.0 if ax else 1.0  # where the probe ends up along the rolling axis
+    d = -s.object_pose(r.name)[0]
+    d[2] = 0.0
+    d[ax] += side * ROCK_START
+    r.run(P.move_to(s, s.probe_target() + d, 0.3))
+    r.run(P.wait(s, 0.2))
+    z = s.object_pose(r.name)[0][2]
+    r.run(P.move_to(s, s.probe_target() - np.array([0, 0, z - rad - 0.0005]), 0.08))
+    r.run(P.wait(s, 0.3))
+    s.set_weld_here(f"grip_{r.name}", False)
+    back = np.zeros(3)
+    back[ax] = side * 0.04
+    r.run(P.move_to(s, s.probe_target() + back, 0.3), "roll0")
+    r.run(P._retract(s))
+    r.run(P.wait(s, ROCK_S), "watch0")
 
 
 def act(r: Rec, probe: str, shape: str) -> None:
@@ -246,8 +297,7 @@ def act(r: Rec, probe: str, shape: str) -> None:
         for k, v in enumerate(ROLL_V):
             try:  # a failed bout is recorded as missing; the other bout is kept
                 r.run(_until_still(s, r.name, 6.0))
-                _place(r, shape, ax, rad, first=k == 0)
-                r.run(_until_still(s, r.name, 6.0), f"release{k}")
+                _place_checked(r, shape, ax, rad, f"release{k}")
                 sign = 1.0 if s.object_pose(r.name)[0][ax] < 0 else -1.0
                 r.run(_tap(s, r.name, ax, sign, v), f"push{k}")
                 r.run(_back_off(s, ax, sign), f"roll{k}")
@@ -256,6 +306,13 @@ def act(r: Rec, probe: str, shape: str) -> None:
                 r.missing.append(f"tap{k}: {e}"[:40])
                 s.set_weld_here(f"grip_{r.name}", False)
                 r.run(P._retract(s))
+    elif probe == "rock":
+        ax = 1 if shape == "cylinder" else 0
+        rad = s.model.geom_size[s.obj_geom[r.name]][0]
+        if shape == "cylinder":
+            _place_checked(r, shape, ax, rad)
+        r.run(_until_still(s, r.name, 6.0))
+        _rock(r, shape, ax, rad)
     elif probe == "vib":
         r.run(P.wait(s, 1.0), "tare0")
         pos, _ = s.object_pose(r.name)
@@ -300,10 +357,42 @@ def _yaw(o, mark):
     return math.atan2(bx[1], bx[0])
 
 
-N_FEAT = {"inspect": (10, 7), "drag": (11, 0), "roll": (23, 0), "vib": (17, 0)}  # (force/vision, torque)
+def bout(o, mk, k: int, probe: str, shape: str, rad: float):
+    """(t, x, body angle) after tap k or the release, cut before a wall; None if missing or too short to fit."""
+    if f"watch{k}" not in mk:
+        return None
+    ax = 1 if shape == "cylinder" else 0
+    # the pose stream can lag by up to 0.1 s: start once the probe has surely let go
+    t0 = mk[f"roll{k}"][0] + (0.2 if probe == "roll" else 0.12)
+    m = (o["ti"] > t0) & (o["ti"] <= mk[f"watch{k}"][1])
+    t, x = o["ti"][m], o["pos"][m, ax]
+    hit = np.flatnonzero(np.abs(x) > WALL_M - rad - 0.012)
+    n = hit[0] if len(hit) else len(t)
+    return (t[:n] - t[0], x[:n], rockfit.body_angle(o["quat"][m][:n], shape)) if n >= 8 else None
 
 
-def feats(o, mk, probe, shape, ctx) -> tuple[list, list]:
+def roll_fit(bouts, shape: str, rad: float, singles=None):
+    """`rockfit` on the bouts that exist. Returns (best row, joint row, one row or NaNs per entry of ``bouts``, raw
+    separate fits)."""
+    have = [k for k, b in enumerate(bouts) if b]
+    none = [math.nan] * rockfit.N_OUT
+    if not have:
+        return none, none, [none] * len(bouts), []
+    best, joint, rows, raw = rockfit.fit([bouts[k] for k in have], rad, np.random.default_rng(0), shape, singles)
+    each = [rows[have.index(k)].tolist() if k in have else none for k in range(len(bouts))]
+    return best.tolist(), joint.tolist(), each, raw
+
+
+N_FEAT = {
+    "inspect": (10, 7),
+    "drag": (11, 0),
+    "roll": (35, 0),
+    "vib": (16, 0),
+    "rock": (10, 0),
+}  # (force/vision, torque)
+
+
+def feats(o, mk, probe, shape, ctx, fits: dict | None = None) -> tuple[list, list]:
     if probe == "inspect":
         h, s_, ti = mk["hold"], mk.get("shake"), mk.get("tilt")
         th, fh = _m(o, h)
@@ -350,27 +439,30 @@ def feats(o, mk, probe, shape, ctx) -> tuple[list, list]:
             b = Rotation.from_quat(np.roll(_m(o, mk[f"slide{k}"], "quat", (0.4, 1.0))[1], -1, 1)).mean()
             up.append((b * a.inv()).magnitude())
         return [n0, t0, s0, n1, t1, s1, ls, lr, d[-1, 0] - d[0, 0], *up], []
-    if probe == "roll":
-        ax, r = 1 if shape == "cylinder" else 0, ctx[0]
-        done = [f"watch{k}" in mk for k in range(len(ROLL_V))]
-        bs = [rollfit.bout(o, mk, k, ax, r) if d else None for k, d in enumerate(done)]
-        out = []
-        for k, sel in enumerate((bs, bs[:1], bs[1:])):  # both taps together, then each alone
-            sel = [b for b in sel if b is not None and len(b[0]) >= 5]
-            out += rollfit.fit_roll(sel, r, shape, np.random.default_rng(k)).tolist() if sel else [math.nan] * 5
-        for k, d in enumerate(done):
-            if not d:
-                out += [math.nan] * 4
+    if probe in ("roll", "rock"):
+        ax = 1 if shape == "cylinder" else 0
+        taps = range(len(ROLL_V)) if probe == "roll" else (0,)
+        bouts = [bout(o, mk, k, probe, shape, ctx[0]) for k in taps]
+        best, joint, each, raw = roll_fit(bouts, shape, ctx[0])
+        if fits is not None:  # kept for the joint fit of both actions
+            fits[probe] = ([b for b in bouts if b], raw)
+        out = [*best[:3], *joint, *sum(each, [])] if probe == "roll" else list(best)
+        for k in taps:
+            if f"watch{k}" not in mk:
+                out += [math.nan] * (4 if probe == "roll" else 2)
                 continue
-            t, x = _m(o, (mk[f"push{k}"][0], mk[f"watch{k}"][1]), "pos")
-            y, z = x[:, 1 - ax], _m(o, mk[f"release{k}"], "pos")[1][:, ax]
-            out += [len(bs[k][0]) / 40, x[-8:, ax].mean() - x[:4, ax].mean(), y[-8:].mean() - y[:4].mean(),
-                    z[-3:].mean() - z[:3].mean()]  # fmt: skip
+            t, x = _m(o, (mk[f"push{k}" if probe == "roll" else "roll0"][0], mk[f"watch{k}"][1]), "pos")
+            y = x[:, 1 - ax]
+            out += [x[-8:, ax].mean() - x[:4, ax].mean(), y[-8:].mean() - y[:4].mean()]
+            if probe == "roll":
+                z = _m(o, mk[f"release{k}"], "pos")[1][:, ax]
+                out += [len(bouts[k][0]) / 40 if bouts[k] else 0.0, z[-3:].mean() - z[:3].mean()]
         return out, []
     if probe == "vib":
         z = _tare(o, mk, "f", 0.0)
         t, f = _m(o, mk["press"])
-        out = [mk["press"][1] - mk["press"][0], (_m(o, mk["rest"])[1] - z)[:, 2].mean()]
+        # the press duration is not a feature: the press stops on the exact force, so it would be noise-free (review 24)
+        out = [(_m(o, mk["rest"])[1] - z)[:, 2].mean()]
         k = f[:, 2] - z[2] > 1.0
         pz = _m(o, mk["press"], "pp")[1][:, 2]
         out.append(np.polyfit(-pz[k], f[k, 2], 1)[0] / 1000 if k.sum() > 4 and np.ptp(pz[k]) > 1e-7 else 0.0)
@@ -402,22 +494,24 @@ def simulate(shape: str, seed: int) -> dict:
     theta = e0b.sample_theta(shape, "G", rng)
     world = e0b.single_object_world(shape, theta, rng, seed)
     out = {"theta": theta, "ctx": e0b.context(world), "x": {}, "tq": {}, "tq_sweep": {}, "abort": {}}
+    fits = {}
     for probe in PROBES:
         ref = probe.startswith("ref")
         base = {"refdrag": "drag", "refhold": "inspect"}.get(probe, probe)
         nf, nq = N_FEAT[base]
-        if probe == "roll" and shape == "box":
+        if probe in ("roll", "rock") and shape == "box":
             continue
         r = Rec(ref_world(theta, rng) if ref else world)
         try:
             try:
                 act(r, base, "box" if ref else shape)
             except (Abort, P.SafetyViolation) as e:
+                r.check()
                 r.missing.append(str(e)[:30])
-                if base != "inspect" or "hold" not in r.marks:
-                    raise  # nothing usable; a stopped inspect keeps the holds it completed
+                if {"inspect": "hold", "roll": "watch0"}.get(base) not in r.marks:
+                    raise  # nothing usable; a stopped action keeps the parts it completed
             o, sh = r.observe(rng), "box" if ref else shape
-            x, q = feats(o, r.marks, base, sh, out["ctx"])
+            x, q = feats(o, r.marks, base, sh, out["ctx"], fits)
             if nq:
                 out["tq_sweep"][probe] = {
                     v: feats({**o, "q": o["q0"] + v * o["qn"]}, r.marks, base, sh, out["ctx"])[1] for v in LEVERS_M
@@ -427,4 +521,9 @@ def simulate(shape: str, seed: int) -> dict:
         except (Abort, P.SafetyViolation) as e:
             x, q, why = [math.nan] * nf, [math.nan] * nq, str(e)[:30]
         out["x"][probe], out["tq"][probe], out["abort"][probe] = x + [float(bool(why))], q, why
+    if shape != "box":  # both actions fitted together: same object, same unknowns
+        (b0, f0), (b1, f1) = fits.get("rock", ([], [])), fits.get("roll", ([], []))
+        best, joint, _, _ = roll_fit(b0 + b1, shape, out["ctx"][0], f0 + f1)
+        out["x"]["rollrock"], out["tq"]["rollrock"] = [*best[:3], *joint], []
+        out["abort"]["rollrock"] = "" if b0 + b1 else "no bout"
     return out

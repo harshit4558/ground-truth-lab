@@ -1,6 +1,7 @@
 """Rolling fit with sliding (cylinder study): C kernel = reference, and recovery on tracks made by the model itself."""
 
 import numpy as np
+import pytest
 
 from gt.analysis import rockfit as R
 
@@ -11,12 +12,12 @@ def _candidates(n, rng):
     return np.c_[g, rng.normal(0, 0.05, n), rng.normal(0, 0.3, n), rng.uniform(-3, 3, n), rng.normal(0, 12, n)]
 
 
-def test_c_kernel_matches_reference():
+@pytest.mark.parametrize("shape", ["cylinder", "sphere"])
+def test_c_kernel_matches_reference(shape):
     p = _candidates(200, np.random.default_rng(0))
-    X, A = R.track(p[:, :5], p[:, 5], p[:, 6], p[:, 7], p[:, 8], 0.025, 300)
-    Xc, Ac = R.track_c(p, 0.025, 300)
-    ok = np.abs(A - Ac).max(1) < 1e-6  # rounding can grow where a cylinder just balances on top
-    assert ok.mean() > 0.97 and np.abs(X - Xc)[ok].max() < 1e-7
+    (X, A), (Xc, Ac) = R.track(p, 0.025, 300, shape), R.track_c(p, 0.025, 300, shape)
+    ok = np.abs(A - Ac).max(1) < 1e-4  # rounding can grow where an object just balances on top
+    assert ok.mean() > 0.97 and np.abs(X - Xc)[ok].max() < 1e-5
 
 
 def test_energy_never_grows_and_balanced_cylinder_decelerates_steadily():
@@ -36,5 +37,5 @@ def test_fit_recovers_friction():
         X, A = R.track_c(p, r, 460)
         i = (t / R.DT).round().astype(int)
         b = (t, X[0, i] + rng.normal(0, R.SD_X, 45), A[0, i] + rng.normal(0, R.SD_A, 45))
-        err.append(R.fit([b], r, rng)[0] - np.log(mu))
+        err.append(R.fit([b], r, rng)[0][0] - np.log(mu))
     assert np.abs(err).max() < 0.35

@@ -1,6 +1,7 @@
 import dataclasses
 import math
 
+import mujoco
 import numpy as np
 import pytest
 
@@ -60,7 +61,7 @@ def test_a_failed_second_tap_keeps_the_first(monkeypatch):
     _, r = _sampled("sphere", 5)
     N.act(r, "roll", "sphere")
     x, _ = N.feats(r.observe(np.random.default_rng(0)), r.marks, "roll", "sphere", (0.03,))
-    assert len(r.missing) == 1 and np.isfinite(x[:10]).all() and np.isnan(x[10:15]).all()
+    assert len(r.missing) == 1 and np.isfinite(x[:19]).all() and np.isnan(x[19:27]).all() and np.isnan(x[31:35]).all()
 
 
 @pytest.mark.parametrize("mu_t,g", [(0.1, -0.15), (-0.15, 0.1)])
@@ -88,6 +89,16 @@ def test_mu_s_and_mu_T_are_degenerate_without_a_reference():
     N.act(rb, "drag", "box")
     assert math.isclose(0.5, (0.5 / 1.25) * 1.25)
     assert np.allclose(np.array(ra.f), np.array(rb.f), atol=1e-6)
+
+
+def test_unstable_physics_is_an_error_even_when_the_action_aborts(monkeypatch):
+    def act(r, *_):
+        r.s.data.warning[mujoco.mjtWarning.mjWARN_BADQVEL].number = 1
+        raise N.Abort("force")
+
+    monkeypatch.setattr(N, "act", act)
+    with pytest.raises(RuntimeError, match="MuJoCo warning"):
+        N.simulate("sphere", 5)
 
 
 def test_sample_is_reproducible_and_finite():
