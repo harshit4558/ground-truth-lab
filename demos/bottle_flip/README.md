@@ -12,7 +12,14 @@ and no learned world model is involved.
 Simplified: rigid grip that opens instantly; free-slip walls; no surface tension or air; assumed contact stiffness,
 damping and friction. The bottle can pass through the arm after release (not checked yet).
 
-Result (3.2 mm grid, 40 mm of water, friction 0.35): `plans/throw_c.json` landed and came to rest at five of five touchdown
-angles from 11 deg short to 1 deg short of upright (table 0.39 to 0.76 m above the robot's base). It fell at 14 deg or more
-short and at 2 deg or more past. It was chosen from several searches; similar throws fell at every angle tested, and 60 mm of
-water has not been landed. An earlier coarse-grid landing (`plans/throw_a.json`) did not survive a repeat.
+Results (3.2 mm grid, 40 mm of water, friction 0.35), `plans/throw_c.json`:
+
+- First run, with a grip angle the real gripper could not hold: at rest upright at 5 of 5 touchdown angles from 11 to 1 deg
+  short of upright; fell at 14 deg or more short and at 2 deg or more past.
+- Same throw with joint 7 turned so that the fingers can hold the bottle: 1 of 5 at rest upright (7 deg short), 1 still rocking
+  after 1.5 s, 3 fell. The flight itself differed (12 deg less turn at the top), so small differences grow and decide the landing.
+- So the arm can land the flip, but not reliably. The throw was picked from several searches; 60 mm has not been landed.
+
+The table is placed where the bottle comes round, after the flight is known; the robot does not aim at a fixed table yet, and
+the amount of water is given to it. `runs/video/bottle-flip-clip1.mp4` (not in git) shows the 7 deg landing. The fingers'
+opening is drawn; the simulation releases at once. Files: `export_scene.py`, `render.py` (Blender), `finish.py` (labels).

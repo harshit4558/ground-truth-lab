@@ -192,7 +192,7 @@ def land(a):
     )
 
 
-def fly(th, seconds=0.75, dt=5e-4):
+def fly(th, seconds=0.9, dt=5e-4):
     b = th.b
     R = b.R
     n = R @ b.om
@@ -261,7 +261,7 @@ if __name__ == "__main__":
         for g, r in zip(tag, p.imap(land, jobs), strict=True):
             r.pop("log")
             print(
-                f"touchdown {g[0]:+d} deg from upright: "
+                f"touchdown {g[0]:+.0f} deg from upright: "
                 + ", ".join(
                     f"{k} {v:.2f}" if not isinstance(v, bool) else ("LANDED" if v else "fell") for k, v in r.items()
                 ),

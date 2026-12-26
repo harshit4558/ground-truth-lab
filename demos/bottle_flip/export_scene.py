@@ -71,7 +71,7 @@ class Mesher:
         return (self.x0 + v * self.step).astype(np.float32), q.astype(np.int32)
 
 
-def main(path, want, out, spf=1 / 90, settle=1.0):
+def main(path, want, out, spf=1 / 90, settle=1.5):
     D = pickle.load(open(path, "rb"))
     th = T.Throw(D["x"], D["fill"], D["h"])
     R = [T.quat_mat(s[1]["quat"]) for s in D["S"]]
