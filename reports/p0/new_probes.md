@@ -2,7 +2,7 @@
 
 > **Scope (S4).** These results describe what is learnable **in principle** in the simulator under stated noise models. They are **not** evidence that any learned model, or a real robot, can learn these properties.
 
-**Status:** pre-registration (§1) frozen 2026-12-26. Confirmatory run in progress.
+**Status:** complete, 2026-12-26. **Primary outcome: PASS.** Pre-registration frozen before the run; reviews 24, 25 (before) and 26 (after).
 
 ## 1. Pre-registration
 
@@ -101,3 +101,58 @@ A fresh subagent saw only the files. **Verdict: not ready to freeze.** It found 
 Frozen 2026-12-26, before any confirmatory data existed. Record: `reports/p0/_work/new_probes/confirm_freeze.json` (18 files, versions, sample size).
 - Pre-registration text (§1 up to §1.9), SHA-256: `712fc534332d086c370c4d8bb1c2f4983e27115eb8fbf121eabe9155e9aa4cc9`
 - Simulation source stamp: `9398137b9a9b76a2`; 3000 objects per shape.
+
+## 2. Results (confirmatory run, 2026-12-26)
+Data: 9,000 new objects, 83.6 min, 0 simulator errors or physics warnings. Text, code and versions matched the freeze at the start of the simulation and of the analysis. No deviations. Numbers: `new_probes_results.json`.
+
+### 2.1 Primary outcome: **PASS**
+μ_T and g are shown for all three shapes, and μ_r for cylinder and sphere. All 23 fits pass gate v2 (worst gap −0.032 against −0.05). HP0-2 keeps its frozen outcome: this shows that *other* actions and equipment reveal properties the five original actions were **not shown** to reveal (g and sphere μ_r were partly learnable from them).
+
+Lower bound on contraction, estimate [95% CI], bar 0.75 on the lower end:
+
+| Claim | Property | Box | Cylinder | Sphere |
+|---|---|---|---|---|
+| C1 puck | μ_T | 0.98 [0.98, 0.99] | 0.98 [0.98, 0.98] | 0.98 [0.98, 0.98] |
+| | g | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| | m | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] |
+| | μ_s | 0.98 [0.98, 0.99] | 0.98 [0.98, 0.99] | 0.99 [0.98, 0.99] |
+| C2 torque | c_x / c_y | 0.92 [0.90, 0.94] / 0.93 [0.91, 0.94] | – | – |
+| | c_z | 0.89 [0.87, 0.91] | 0.91 [0.89, 0.92] | – |
+| C3 rolling | μ_r | – | 0.92 [0.88, 0.94] | 0.98 [0.97, 0.98] |
+| C4 CoM by rolling | c_x / c_y | – | 0.96 [0.95, 0.97] / 0.96 [0.95, 0.97] | – |
+| | c_ecc | – | – | 0.97 [0.97, 0.98] |
+
+All 21 claims are shown, none near the bar. They are separate 97.5% one-sided statements without multiplicity correction.
+
+### 2.2 Other pre-registered outcomes
+- **Headline: shown for all three shapes.** Weakest property in *full*: box c_z 0.89 [0.87], cylinder ζ 0.86 [0.84], sphere ζ 0.85 [0.83].
+- **Control: read and passed in all 6 fits.** μ_T without the puck: −0.07 to 0.10, highest lower CI 0.03 (leak limit 0.097), highest upper CI 0.16 (limit 0.25).
+- **Rock: no benefit shown for μ_r.** Gain in error: cylinder 0.007 [−0.002, 0.015], sphere 0.001 [−0.009, 0.007]. Descriptive, CoM: cylinder c_x 0.001 [−0.002, 0.005], c_y 0.005 [0.000, 0.010], sphere c_ecc 0.004 [−0.001, 0.008].
+- **Predictor weights** (checked by review 26, all 23 fits): for every real property except μ_T they sum to 0.94-1.04, apart from box c_z in *own* (0.88, not a claim). No claim rests on a collapsed predictor.
+- **Predictions (§1.5):** everything predicted as likely happened; rock helped neither shape.
+- **Torque-noise sweep, *full*** (the 5 cm level is an assumption). Lower CI at 2.5 / 5 / 10 / 20 cm: box c_x 0.96 / 0.90 / 0.77 / 0.65; box c_y 0.96 / 0.90 / 0.77 / 0.63; box c_z 0.94 / 0.87 / 0.71 / 0.52; cylinder c_z 0.94 / 0.89 / 0.78 / 0.69. At 10 cm, box c_z is not shown and box c_x, c_y are near the bar; at 20 cm none of the four is shown.
+
+### 2.3 Not pre-registered (descriptive)
+- g also reaches 0.86-0.91 [≥ 0.84] in *own*, without puck or torque sensor, so the puck may not be necessary for gravity. It comes from *inspect*: weight gives m·g and the shake gives m. For μ_T some reference of known friction is needed, because only μ_s·μ_T acts on the object.
+- **All five original actions together** (review 26, exploratory, `active1_orig`, stacked estimator): g 0.29-0.45, μ_T about 0, μ_r cylinder 0.01, sphere 0.50. So the gain comes from the new actions, not from combining more of them.
+- **Failed actions** (all scored): roll 11.4% of cylinders and 9.6% of spheres, rock 7.7% of cylinders, inspect 3-4%. "Failed" includes partial failures, where the completed part is used; all roll features are missing for 3.3% of cylinders. Roll and rock failures are mostly objects still moving after 6 s (54-80%) and concentrate at low μ_r (cylinder roll: 24% in the lowest quarter of μ_r, 5% in the highest). All inspect failures are the force limit. About 1% of cylinders kept standing up.
+  - μ_r in *own* scores 0.60 for the 70 test cylinders whose roll at least partly failed and 0.96 for the rest; 30 of the 600 test objects carry 63% of the error.
+  - Cylinder roll was 7.7% in `dev4` with the same code. The objects drawn explain part; the rest is compatible with chance (z ≈ 2.3, one of several rates compared).
+
+### 2.4 What this does not show
+- Nothing about a learned world model, images or a real robot (S4, top of this report).
+- It rests on one simulator whose contact law `rockfit` shares, known object sizes, a perfectly known puck, assumed torque noise and three shapes (§1.7). Probe position is noise-free, the probe's own mass is known, and force noise has no scale error; scores of 1.00 partly reflect that. μ_r and CoM by rolling are the least transferable results.
+
+### 2.5 Independent review before reporting (`CLAUDE.md` checkpoint 2), 2026-12-26 (review 26)
+A fresh subagent saw only the files. **Verdict: claims supported, no blocker.** It confirmed the freeze (all hashes; frozen text and code committed before the results), reproduced 7 fits exactly, found no truth leak and no duplicated objects. Every primary claim stayed shown on 5 other random splits (45 fits, all gates passed; lowest lower CI: cylinder μ_r 0.84), and its own ridge scorer agreed. It took the recorded features as given.
+
+| # | Severity | Finding | Handling |
+|---|---|---|---|
+| 1 | MAJOR | Wrong explanation of failed actions | §2.3 rewritten |
+| 2 | MINOR | 0.66 did not reproduce | Replaced by 0.60 with its definition |
+| 3 | MINOR | `dev4` difference not interpreted | §2.3 |
+| 4 | MINOR | Rock numbers truncated, not rounded | Corrected |
+| 5 | MINOR | CoM rock differences, weight check and predictions missing | Added to §2.2 |
+| 6 | MINOR | Torque sweep: near-bar and failed levels not named | Added |
+| 7 | MINOR | "What those five did not" too strong | Reworded; its check of all five together added |
+| 8, 9 | MINOR | Gravity mechanism and noise assumptions | §2.3, §2.4 |
