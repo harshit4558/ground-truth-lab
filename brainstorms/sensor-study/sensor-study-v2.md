@@ -1,6 +1,6 @@
 # Sensor study (E0s): plan, v2 (2026-12-26)
 
-**Status:** PROPOSED plan, waiting for the owner (D-160). Nothing is built. Research behind it: `sensor-study-v1.md` and §2 here.
+**Status:** plan APPROVED by the owner, 2026-12-26 (D-160). Stage 1 started. Research behind it: `sensor-study-v1.md` and §2 here.
 Labels: **V** = read on the source page; **S** = from a model-made summary, re-check before quoting; **M** = measured here; **I** = own reasoning.
 
 > Scope (S4): results will say what is learnable in principle in the simulator under stated sensor models. They are not evidence that a learned model or a real robot can do it.
@@ -10,7 +10,7 @@ Labels: **V** = read on the source page; **S** = from a model-made summary, re-c
 Secondary (owner, 2026-12-26: helpful, not the goal): can simple insides be told apart? The baseline is E0c-N (F-58).
 
 ## 2. What the second research pass added
-- **Real wrist sensors differ hugely.** Robotiq FT-300: "3.6N" (X, Y) and "1.5" N (Z) signal noise, torque "0.06N.m" and "0.09N.m" (V, [Robotiq](https://blog.robotiq.com/what-is-the-sensibility-of-our-ft-sensors); conditions not stated). We assume 0.2 N and 10 N·mm. Its torque noise is 6-9 times ours, and beyond our worst tested level (40 N·mm at 20 cm), where box CoM already failed. An ATI Mini45 resolves about 1.3 N·mm (V, v1 §2). So results must be tied to sensor classes.
+- **Real wrist sensors differ a lot, but current ones beat our assumption** (corrected 2026-12-26; an earlier version of this line compared a 3-SD figure with our 1-SD one and wrongly called the FT-300 6-9 times worse). See the table in `sensor-study-v3-stage1.md`.
 - **Real pushing with touch + camera:** normalised errors about 0.20 mass, 0.18 friction, 0.11 CoM, 0.15 inertia on new objects (S, [Push to know](https://arxiv.org/html/2308.01001)).
 - **Hidden weight by shaking, real hardware:** direction of a 100 g hidden payload right in 78 of 80 trials, 54 of 80 at 20 g (V, [Shake to Learn](https://arxiv.org/html/2609.20970)).
 - **Ultrasound fingertip:** material 99.2% (V); contents of nine containers shown only qualitatively (S, [UltraTac](https://arxiv.org/html/2508.20982)).
@@ -34,7 +34,7 @@ Tapping sees holes and hardly sees the lump (≤ 1%); weighing and balance see t
 | Code | Sensor | Levels | In MuJoCo? |
 |---|---|---|---|
 | S0 | Camera pose 10 Hz + wrist force (today) | expected | yes |
-| S1 | Wrist force **and** torque | precise / our current assumption / FT-300-like | yes |
+| S1 | Wrist force **and** torque | precise / typical / rough (real data sheets, v3) | yes |
 | S2 | Fast tracking (motion-capture type) | rate and noise levels | yes |
 | S3 | Touch pads: local force, shear, slip | 2-3 | partly |
 | S4 | Accelerometer on the gripper | 2 | yes |

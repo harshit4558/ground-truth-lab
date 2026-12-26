@@ -58,6 +58,7 @@ class Rec:
     def __init__(self, world: WorldSpec):
         self.s = LabSim(world)
         self.name = world.objects[0].name
+        self.true_pose = self.s.object_pose  # recorded; the robot's own belief may be patched (E0s)
         self.t, self.f, self.q, self.pp, self.pos, self.quat, self.acc = [], [], [], [], [], [], []
         self.marks: dict[str, tuple[float, float]] = {}
         self.n = 0
@@ -88,7 +89,7 @@ class Rec:
             if self.n % self.dec == 0:
                 w = np.mean(self.acc, 0)
                 self.acc.clear()
-                p, q = self.s.object_pose(self.name)
+                p, q = self.true_pose(self.name)
                 self.t.append(self.n * self.s.dt)
                 self.f.append(w[:3])
                 self.q.append(w[3:])
@@ -119,6 +120,11 @@ class Rec:
 
 
 # ---------------------------------------------------------------- motions
+def seen_radius(s: LabSim, name: str) -> float:
+    """The radius the robot believes in: exact, unless the study set a size error on the simulator (E0s)."""
+    return float(s.model.geom_size[s.obj_geom[name]][0]) + getattr(s, "size_error_m", 0.0)
+
+
 def _grip(r: Rec):
     s = r.s
     top = P._obj_top_z(s, r.name)
@@ -173,7 +179,7 @@ def _until_still(s: LabSim, name: str, limit: float, v=0.004):
 
 def _tap(s: LabSim, name: str, ax: int, sign: float, v: float):
     """Push a round object from behind through its centre height, 3 cm past contact, then get out of its way."""
-    rad = s.model.geom_size[s.obj_geom[name]][0]
+    rad = seen_radius(s, name)
     u = np.zeros(3)
     u[ax] = sign
     pos, _ = s.object_pose(name)
@@ -293,7 +299,7 @@ def act(r: Rec, probe: str, shape: str) -> None:
             r.run(P.move_to(s, s.probe_target() + np.array([0.05, 0, 0]), 0.05), f"slide{k}")
     elif probe == "roll":
         ax = 1 if shape == "cylinder" else 0  # rolling axis; the object starts at one end of the table
-        rad = s.model.geom_size[s.obj_geom[r.name]][0]
+        rad = seen_radius(s, r.name)
         for k, v in enumerate(ROLL_V):
             try:  # a failed bout is recorded as missing; the other bout is kept
                 r.run(_until_still(s, r.name, 6.0))
@@ -308,7 +314,7 @@ def act(r: Rec, probe: str, shape: str) -> None:
                 r.run(P._retract(s))
     elif probe == "rock":
         ax = 1 if shape == "cylinder" else 0
-        rad = s.model.geom_size[s.obj_geom[r.name]][0]
+        rad = seen_radius(s, r.name)
         if shape == "cylinder":
             _place_checked(r, shape, ax, rad)
         r.run(_until_still(s, r.name, 6.0))
@@ -482,9 +488,11 @@ def feats(o, mk, probe, shape, ctx, fits: dict | None = None) -> tuple[list, lis
 
 
 # ---------------------------------------------------------------- one sample
-def ref_world(theta: dict, rng) -> WorldSpec:
-    o = ObjectSpec("obj0", "box", REF_SIZE, (*rng.uniform(-0.01, 0.01, 2), REF_SIZE[2] + 1e-4), mass_kg=REF_MASS,
-                   mu_slide=REF_MU, contact=ContactParams(0.02, 1.0))  # fmt: skip
+def ref_world(theta: dict, rng, error=(0.0, 0.0)) -> WorldSpec:
+    """The puck on the same table; ``error``: log-errors of its stated mass and friction (E0s)."""
+    o = ObjectSpec("obj0", "box", REF_SIZE, (*rng.uniform(-0.01, 0.01, 2), REF_SIZE[2] + 1e-4),
+                   mass_kg=REF_MASS * math.exp(error[0]), mu_slide=REF_MU * math.exp(error[1]),
+                   contact=ContactParams(0.02, 1.0))  # fmt: skip
     return WorldSpec(0, (o,), env=EnvSpec(math.exp(theta["log_mu_T"]), math.exp(theta["log_g"])), arrangement="e0c-ref")
 
 
