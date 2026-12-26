@@ -39,6 +39,8 @@ class Suite:
     knows_puck: bool = True
     pos: float = _EXP.pos_m
     rot: float = _EXP.rot_rad
+    stride: int = 10  # one pose per this many 10 ms samples
+    pose_delay: float = TIMING["T1"]["pose_s"]  # largest unknown delay of the poses
 
 
 KNOWN = Suite()  # E0c-N's sensing and help
@@ -66,7 +68,7 @@ def observe(r: Rec, s: Suite, seed: int) -> dict:
     rng, tm = np.random.default_rng(seed), TIMING["T1"]
     t = np.array(r.t)
     n = len(t)
-    df, dp = rng.uniform(0, tm["force_s"]), rng.uniform(0, tm["pose_s"])
+    df, dp = rng.uniform(0, tm["force_s"]), rng.uniform(0, s.pose_delay)
 
     def wrench(x, sd, lever):
         gain, bias, drift, white = rng.normal(size=3), rng.normal(size=3), rng.normal(size=3), rng.normal(size=(n, 3))
@@ -76,13 +78,13 @@ def observe(r: Rec, s: Suite, seed: int) -> dict:
 
     f, q = wrench(r.f, s.force, 1.0), wrench(r.q, s.torque, newprobes.LEVER_M)
     pp = np.array(r.pp) + s.probe * rng.normal(size=(n, 3))
-    i = np.arange(9, n, 10)
+    i = np.arange(s.stride - 1, n, s.stride)
     pos = delay_series(t, np.array(r.pos), dp)[i] + s.pos * rng.normal(size=(len(i), 3))
     q0, dq = delay_quat(t, np.array(r.quat), dp)[i], rotvec_to_quat(s.rot * rng.normal(size=(len(i), 3)))
     w0, v0, w1, v1 = q0[:, :1], q0[:, 1:], dq[:, :1], dq[:, 1:]
     quat = np.c_[w0 * w1 - (v0 * v1).sum(1, keepdims=True), w0 * v1 + w1 * v0 + np.cross(v0, v1)]
     quat *= np.where(quat[:, :1] < 0, -1.0, 1.0) / np.linalg.norm(quat, axis=1, keepdims=True)
-    return {"t": t, "f": f, "q": q, "pp": pp, "ti": t[i], "pos": pos, "quat": quat}
+    return {"t": t, "f": f, "q": q, "pp": pp, "ti": t[i], "pos": pos, "quat": quat, "force_delay": df}
 
 
 def _aim(r: Rec, rng, size_error: float):
