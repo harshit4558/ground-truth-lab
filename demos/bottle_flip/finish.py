@@ -1,4 +1,5 @@
-"""Label the rendered frames and build the clip: real speed, then half speed. python finish.py FRAMES_DIR OUT.mp4"""
+"""Label the rendered frames and build the clip: real speed, then half speed. python finish.py FRAMES_DIR OUT.mp4 [CLOSEUP_DIR]
+With close-up frames the slow part shows those."""
 
 import subprocess
 import sys
@@ -34,7 +35,8 @@ def label(im, speed):
 
 
 seq = [(P[0], "real speed")] * 12 + [(p, "real speed") for p in P[::2]] + [(P[-1], "real speed")] * 12
-seq += [(P[0], "half speed")] * 12 + [(p, "half speed") for p in P] + [(P[-1], "half speed")] * 30
+Q = [Image.open(p).convert("RGB") for p in sorted(Path(sys.argv[3]).glob("*.png"))] if len(sys.argv) > 3 else P
+seq += [(Q[0], "half speed")] * 12 + [(p, "half speed") for p in Q] + [(Q[-1], "half speed")] * 30
 cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-"]
 cmd += ["-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

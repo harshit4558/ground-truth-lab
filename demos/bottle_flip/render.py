@@ -126,15 +126,23 @@ put(
     (land[0], land[1], table),
     np.eye(3),
 )
+leg = np.array(D.get("leg", (0.0, 0.0)))  # where the leg stands, from the middle of the top
 put(
     obj(
         "leg",
         *lathe([(0.016, -0.02), (0.016, floor - table + 0.012), (0.10, floor - table + 0.012), (0.10, floor - table)]),
         LEG,
     ),
-    (land[0], land[1], table),
+    (land[0] + leg[0], land[1] + leg[1], table),
     np.eye(3),
 )
+if leg.any():  # bracket from the leg to the top
+    ln = np.linalg.norm(leg)
+    u, k = leg / ln, (-0.06, ln + 0.016)
+    side = np.array([-u[1], u[0]])
+    v = [(*(a * u + b * side), z) for a in k for b in (-0.015, 0.015) for z in (-0.05, -0.02)]
+    q = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    put(obj("bracket", v, q, LEG, smooth=False), (land[0], land[1], table), np.eye(3))
 put(obj("plinth", *lathe([(0.0001, base_z), (0.17, base_z), (0.17, floor)], 4 * 24), LEG), (0, 0, 0), np.eye(3))
 n = 60
 sweep = (
