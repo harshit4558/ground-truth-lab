@@ -7,17 +7,42 @@ standing on a target 67 cm from the arm. A demonstration (exploratory, 2026-12-2
 **No learned world model is used.** The robot plans in a physics simulator (MuJoCo), the same one the throws are then run in, so model
 error is not tested. Nothing here uses the faulty water solver in `../bottle_flip`.
 
-## Version 2, in progress (2026-12-27): the pin flies across a fixed gap
+## Version 2 (2026-12-27): the pin flies across a gap
 
-The target is now 1 m from the arm, 20 cm high, and the fingers let go 50 cm (horizontally) from it; both distances are fixed before
-planning. Throws: `plans/far_a.json`, `plans/far_b.json`. 200 throws each, solid fingers, errors not used in tuning:
+The target is 1 m from the arm's base and 20 cm high; the fingers let go about 50 cm (horizontally) from its centre. The planner was
+given both distances, chosen after a short scan (gaps 40-60 cm, distances 0.65-1.0 m) as the ones that suited both pins. The pin's
+balance point travels 43 cm (A) and 48 cm (B) in the air, turning 227 and 208 degrees: more than a half-turn, not a full flip.
+Throws: `plans/far_a.json`, `plans/far_b.json`. 200 throws each, solid fingers, errors not used in tuning (release time 2 ms, one
+standard deviation, and the others listed under Limits):
 
 | | pin A | pin B |
 |---|---|---|
 | throw planned for A | 134/200 stand (67%) | 0/200 |
 | throw planned for B | 0/200 | 120/200 (60%) |
 
-Not yet done: sensitivity tests and independent review of this version. **Everything below describes version 1** (commit 676fbea,
+How often each throw works on its own pin when one assumption changes (`sensitivity.py`, 40 throws each, uncertain by about 15 points):
+
+| changed | A | B |
+|---|---|---|
+| bounce setting 0 / 0.1 / 0.2 / 0.3 | 32 / 25 / 14 / 9 | 24 / 17 / 12 / 5 |
+| friction 0.35 / 0.65 | 17 / 26 | 17 / 17 |
+| each finger opens at 0.05 / 0.1 / 0.2 / 0.3 m/s | 25 / 25 / 25 / 25 | 17 / 17 / 17 / 17 |
+| release 5 ms early / late | 3 / 17 | 3 / 4 |
+| half the time step | 25 | 17 |
+| true balance point 3 mm lower / higher | 8 / 23 | 11 / 25 |
+
+Finger speed does not matter in this model because the pin leaves along the fingers. But the grip is assumed to vanish in an instant;
+drag from rubber pads and the real gripper's delay are not modelled. Release timing is the weak point: without other errors A stands
+only from 2 ms early to 2 ms late, B from 2 ms early to on time. A feeling error of 3 mm, realistic for a real sensor, costs many landings.
+
+In all filmed motion: torque at most 82% of the limit (hand included), speed 97%, acceleration 9.5 of 10 rad/s2. At release the
+acceleration jumps by 12 rad/s2 and the torque by up to 31 N m (torque-rate limits are not met). Tuning and `away.py` use only the felt balance
+points; the landing maps that guide the first search were made at the true ones.
+
+**Independent review of version 2** (fresh reviewer): reproduced the table on other seeds (own throws 191/300 and 181/300, swapped 0/150
+twice), found the filmed motion, clearances, release and time step sound, and asked for no new frames. Corrected on its advice: the
+gripper sentence, the claim that the distances were fixed before any planning, one-sided wording on timing, and the drawn attempts (they
+were not aimed at the target one by one, so good throws were shown red). Swapped-pin runs at true values were not used for tuning. **Everything below describes version 1** (commit 676fbea,
 target 67 cm from the arm, throws `plans/throw_a.json` and `throw_b.json`).
 
 ## Results

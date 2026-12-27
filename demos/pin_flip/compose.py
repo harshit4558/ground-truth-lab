@@ -140,7 +140,7 @@ class Film:
                 a, b = q[-1]
                 r = 9 if g["chosen"] else 5
                 d.ellipse([a - r, b - r, a + r, b + r], fill=(*c, 255))
-        for k, (c, t) in enumerate(((GREEN, "would land"), (RED, "would fall"), (INK, "chosen"))):
+        for k, (c, t) in enumerate(((GREEN, "would land"), (RED, "would miss or fall"), (INK, "chosen"))):
             d.line([(36 + 190 * k, 146), (72 + 190 * k, 146)], fill=c, width=6)
             d.text((82 + 190 * k, 146), t, font=font(22), fill=INK, anchor="lm")
 
@@ -176,13 +176,19 @@ class Film:
             "throw A",
             "A",
             "Pin A, thrown for how it feels",
-            "Lets go 50 cm from the target, a distance set before planning",
+            "Lets go about 50 cm from the target, a gap given to the planner",
             "It lands standing",
         )
         i0 = a["wrong B"][0]
         for _ in range(50):
             J("feel", i0, "-", 0, "Pin B: same look, same weight", "Now the robot repeats pin A's throw exactly", "")
-        throw("wrong B", "-", "Pin B, with pin A's throw", "Same look, same weight, same throw", "It falls")
+        throw(
+            "wrong B",
+            "-",
+            "Pin B, with pin A's throw",
+            "Same look, same weight, same throw",
+            "It bounces off and falls",
+        )
         feel("feel B", "B", 4, "2x speed")
         think("feel B", "B", 4)
         throw("throw B", "B", "Pin B, thrown for how it feels", "Same target, new throw", "It lands standing")
@@ -258,7 +264,7 @@ class Film:
             )
             d.text(
                 (v, 750),
-                "Next: replace the simulator with a\nlearned world model. Not built yet.\n\nNeeds a faster gripper: at the listed\nspeed of Franka's hand, both throws fail.",
+                "Next: replace the simulator with a\nlearned world model. Not built yet.\n\nStill fragile: letting go 5 ms early\nor late makes most throws fail.",
                 font=font(28),
                 fill=DIM,
                 spacing=10,

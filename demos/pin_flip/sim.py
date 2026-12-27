@@ -12,7 +12,9 @@ import pin
 from plan import P
 
 DT = 5e-4
-TARGET = 1.0 * np.array([np.cos(np.radians(105)), np.sin(np.radians(105))])  # fixed before any planning (m)
+TARGET = 1.0 * np.array(
+    [np.cos(np.radians(105)), np.sin(np.radians(105))]
+)  # m; distance given to the planner, direction free (joint 1)
 # random errors, one standard deviation (assumed): release time (s), joint angle (rad), hold height (m), friction, bounce
 ERR = dict(time=0.002, joint=0.0015, hold=0.001, mu=0.05, bounce=0.05)
 

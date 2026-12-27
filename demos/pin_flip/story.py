@@ -164,7 +164,12 @@ def ghosts(T, n=14, seed=3):
     """Throws the planner really tried while tuning, simulated with the balance point it felt; the chosen one comes first."""
     rng, out = np.random.default_rng(seed), []
     pick = rng.permutation(len(T["tried"]))[:n]
-    for i, x in enumerate([T["x"]] + [turn(dict(T, x=T["tried"][k]["x"], target=T["target0"]))["x"] for k in pick]):
+    X = [T["x"]]
+    for k in pick:  # every attempt is aimed at the target by joint 1, like the chosen one
+        x = np.array(T["tried"][k]["x"])
+        _, xy = refine.quick(x, T["com"], 0.1, 0.5, np.zeros(7), 0, pin.HOLD)
+        X.append(turn(dict(T, x=x, target=xy))["x"])
+    for i, x in enumerate(X):
         r, L = sim.throw(x, T["com"], T["com"], T["table"], log=True, fingers=i == 0)
         A = np.array(
             [k[2] + k[3][:, 2] * T["com"] for k in L if k[0] <= r["release"] + r["hit"] + 0.02 and k[1] is None][::4]
