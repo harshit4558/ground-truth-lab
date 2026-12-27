@@ -1,5 +1,7 @@
 # Benchmark target for the finished world model (v1, 2026-12-27)
 
+> **Correction (2026-12-27):** gripper carry is not a good accuracy target: a no-learning copy trick scores about 99 %. The friction bar is also higher than stated here (the authors report 91.0 % with an unpublished method). See `../contextworld/contextworld-v1.md`.
+
 **Status:** PROPOSED (D-164). Nothing downloaded in bulk, built or trained; Phase 0 scope is unchanged.
 **Question (owner):** what public benchmark could a good, small world model realistically beat, so that it makes a paper and the project has a clear finish?
 **Labels:** [R] = read in the paper or its official page. ESTIMATE and PROPOSED are ours. Wide search, not a systematic review.
