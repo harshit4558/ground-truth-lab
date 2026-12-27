@@ -250,6 +250,7 @@ class Pebbles:
     def land(self, state, z, settle=0.8):
         mujoco.mj_setState(self.m, self.d, state, mujoco.mjtState.mjSTATE_INTEGRATION)
         self.d.mocap_pos[0] = [0, 0, z]
+        mujoco.mj_forward(self.m, self.d)  # positions of the restored state, before the first table force
         up = 1.0
         low = []
         self.m.opt.timestep = FINE

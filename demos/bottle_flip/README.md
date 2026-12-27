@@ -120,3 +120,21 @@ bottles 1-2 deg from upright fell, one 21 deg short stayed up. Cause: the contac
   wrist 0; the 50 mm bottle landed 1 of 3 with wrist +6.
 - `pebbles.py` now uses the same force law per point (small time step on the table). No filmed pebble flips were found to check it.
 - `bottle-flip-landed.mp4` still uses the old contact and should not be shown.
+
+### Paused here (2026-12-27, owner's request)
+
+Same low throw `low_a`, changed only by wrist (degrees added to joint 7) and speed factor; tables 0.27/0.28/0.29 m, 3.2 mm water grid.
+Landed out of 3 tables, for one throw per bottle:
+
+| bottle | wrist 0, speed 1.0 (A) | wrist +24, speed 1.0 (B) | wrist +20, speed 0.84 (C) |
+|---|---|---|---|
+| A: water 50 mm, 31 % of the volume | 3 | 0 (48 deg too far, landing not run) | 0 |
+| B: 200 pebbles, 74 mm pile | 1 (20 deg short, looks lucky) | 3 | 0 |
+| C: water 120 mm, 74 % | 0 | 0 (57 deg too far, landing not run) | 3 |
+
+- Margins: A 9 of 9 for wrist -2..+2; B 9 of 9 for wrist 18..30 (12 and 36 fall). **C's margin is not known**: its check (wrist
+  16, 18, 22, 24; speed 0.83, 0.85) was stopped by the pause: `runs/bottle_flip/marginC/in.list`, `one.sh`.
+- C at speed 0.92 was too sensitive (wrist +12 landed, +8 and +16 fell) and A landed with nearly the same throw: not used.
+- `pebbles.py`: the first table of each run used stale positions (false kick); fixed, results above are from after the fix.
+- Next: C's margin; bottle D (own shape, held at the base, lands on the cap); redo `feel.py` for this throw and table; tell pebbles
+  from water by feel; estimate -> throw as one sequence, also on fill levels not used before; one long table; stills for approval.
