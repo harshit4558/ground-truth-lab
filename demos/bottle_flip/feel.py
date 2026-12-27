@@ -35,7 +35,7 @@ def smooth(s):
 
 
 def poses():
-    x = np.array(json.load(open(P.HERE / "plans/throw_c.json"))["x"])
+    x = np.array(json.load(open(P.HERE / "plans/throw_d.json"))["x"])
     T0 = np.abs(x[7:14]).max() / P.ACC
     wind = x[:7] - x[7:14] * T0 / 2
     arm = P.Arm()

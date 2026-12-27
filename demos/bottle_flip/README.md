@@ -55,3 +55,17 @@ decided by details of the splash (or of its numerical solution) that a 1 mm esti
 NOT explain the landing. A throw that keeps landing over a range of water heights is still to be found.
 
 `story.py` joins reach, handling and throw in one take, `render.py` draws it, `compose.py` adds the readings and the estimate.
+
+## A throw that depends on the water (2026-12-27, corrected water)
+
+`recipe.py` changes one planned throw by the water height. Everything on a 3.2 mm grid, 26 g bottle, table at 1.28 m; one simulated
+flip per case; "landed" = at rest upright 1.2 s after touchdown. Pass mark each time: all 4 with the right guess and at least 7 of
+8 with a guess 1 mm off.
+
+- Version 1: 1 of 4 test flips landed (no pass mark was set).
+- Version 2 (37-43 mm): right guess 4 of 4, 1 mm off 6 of 8. **Missed the pass mark.**
+- Version 3 (40-44 mm): right guess 4 of 4, 1 mm off 6 of 8. **Missed the pass mark.** Both falls: guess 1 mm too high (43.25 for 42.25,
+  44 for 43). Bottles of 44, 44.5 and 45 mm thrown with the 40 mm throw all fell (3 of 3).
+
+Limits: these tests only fixed the table's height, not its place; the landing spot moves by about 20 cm between 40 and 44 mm. The grip
+angle in `throw_a.json` is 10 deg off what the fingers can hold; `throw_d.json` has the same bottle motion with a holdable grip.
