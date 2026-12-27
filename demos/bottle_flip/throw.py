@@ -192,7 +192,10 @@ def land(a):
     )
 
 
-def fly(th, seconds=0.9, dt=5e-4):
+def fly(th, seconds=0.9, dt=5e-4, every=20, pick=None):
+    """Free flight: (degrees turned, state) at each step. A full state is 1-2 MB, so the water is kept only at every
+    `every`-th step (0: never) and where `pick(turned, b)`, asked at each step on the way down, says so.
+    Keeping all of it took gigabytes per process and ran an 8 GB Mac out of memory."""
     b = th.b
     R = b.R
     n = R @ b.om
@@ -205,8 +208,26 @@ def fly(th, seconds=0.9, dt=5e-4):
         b.free(dt)
         k = turned(b.R, n)
         a.append(a[-1] + (k - a[-1] + 180) % 360 - 180)
-        S.append((a[-1], state(b)))
+        falling = bool(S) and b.pos[2] < S[-1][1]["pos"][2]
+        full = (every and len(S) % every == 0) or (pick and falling and pick(a[-1], b))
+        S.append((a[-1], state(b) if full else dict(pos=b.pos.copy(), quat=b.quat.copy(), om=b.om.copy(), t=b.t)))
     return a[0], S
+
+
+def touchdowns(th, tables):
+    """One flight: {table height: (degrees turned, full state)} where the falling bottle first touches each height."""
+    pts, hit = th.b.contact_points(), {}
+
+    def pick(a, b):
+        low = (b.pos + pts @ b.R.T)[:, 2].min()
+        new = [z for z in tables if z not in hit and low <= z]
+        if new:
+            s = state(b)
+            hit.update({z: (a, s) for z in new})
+        return False
+
+    fly(th, every=0, pick=pick)
+    return hit
 
 
 if __name__ == "__main__":
@@ -230,7 +251,8 @@ if __name__ == "__main__":
         f"spin momentum axis: height part {n[2]:+.3f}, along bottle {n @ b.R[:, 2]:+.3f}; spin axis {w[2]:+.3f}, {w @ b.R[:, 2]:+.3f}",
         flush=True,
     )
-    a0, S = fly(th)
+    wants = list(map(float, sys.argv[4:]))
+    a0, S = fly(th, pick=lambda a, b: any(abs(a - 360 - w) < 1.0 for w in wants))
     A = np.array([s[0] for s in S])
     Z = np.array([s[1]["pos"][2] for s in S])
     print(
@@ -245,7 +267,7 @@ if __name__ == "__main__":
     )
     top = Z.argmax()
     jobs, tag = [], []
-    for want in map(float, sys.argv[4:]):
+    for want in wants:
         ok = np.nonzero(np.abs(A[top:] - 360 - want) < 1.0)[0]
         if len(ok):
             i = top + ok[0]

@@ -11,19 +11,17 @@ from feel import TABLE_XY
 def outcome(x, fill, h, table, settle=1.5):
     th = T.Throw(x, fill, h)
     th.swing()
-    _, S = T.fly(th)
-    top = int(np.argmax([s[1]["pos"][2] for s in S]))
-    pts = th.b.contact_points()
-    for a, s in S[top:]:
-        P = s["pos"] + pts @ T.quat_mat(s["quat"]).T
-        if P[:, 2].min() <= table:
-            low = P[P[:, 2].argmin()]
-            off = float(np.hypot(*(low[:2] - TABLE_XY)))
-            if off > 0.12:
-                return dict(turn=a - 360, off=off, landed=False, why="missed the table")
-            r = T.land((fill, h, s, float(th.b.volume0), settle, False))
-            r.pop("log")
-            return dict(turn=a - 360, off=off, **r)
+    hit = T.touchdowns(th, [table])
+    if hit:
+        a, s = hit[table]
+        P = s["pos"] + th.b.contact_points() @ T.quat_mat(s["quat"]).T
+        low = P[P[:, 2].argmin()]
+        off = float(np.hypot(*(low[:2] - TABLE_XY)))
+        if off > 0.12:
+            return dict(turn=a - 360, off=off, landed=False, why="missed the table")
+        r = T.land((fill, h, s, float(th.b.volume0), settle, False))
+        r.pop("log")
+        return dict(turn=a - 360, off=off, **r)
     return dict(landed=False, why="still in the air after 0.9 s")
 
 
