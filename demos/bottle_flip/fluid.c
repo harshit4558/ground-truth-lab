@@ -16,6 +16,8 @@ typedef struct {
   D v[3], om[3], M, I[3];            /* shell velocity, spin (bottle axes), mass, principal inertia */
   D F[3], T[3];                      /* mean force and torque of the liquid on the shell in the last step */
   D V0, shift, clock; int iters;
+  D debt[6], fixed[2];               /* momentum and angular momentum still to be given back; sum of corrections made (sizes) */
+  int keep;                          /* 1: restore what advection and the surface step lose */
 } S;
 #define C(i,j,k) ((size_t)(i)*g->n[1]*g->n[2]+(size_t)(j)*g->n[2]+(k))
 static inline size_t fi(const S*g,int a,int i,int j,int k){int ny=g->n[1]+(a==1),nz=g->n[2]+(a==2);return ((size_t)i*ny+j)*nz+k;}
@@ -93,7 +95,8 @@ S*make(const int*n,D h,const D*org,const D*sdc,const D*sd,D rho,D nu,D M,const D
     if(sd[c]>-.5*h){D gr[3];int e[3]={i,j,k};size_t st[3]={(size_t)n[1]*n[2],n[2],1};D l=0;for(int a=0;a<3;a++){gr[a]=(e[a]<n[a]-1?sd[c+st[a]]:sd[c])-(e[a]?sd[c-st[a]]:sd[c]);if(e[a]==0||e[a]==n[a]-1)gr[a]*=2;l+=gr[a]*gr[a];}
       l=sqrt(l)+1e-12;D t=2*sd[c]/h;if(sd[c]>0){for(int a=0;a<3;a++)g->mir[3*g->ns+a]=e[a]-gr[a]/l*t;g->solid[g->ns++]=c;}}}
   return g;}
-D*ptr(S*g,int w){return w==0?g->phi:w==1?g->vol:w==2?g->p:w<6?g->w[w-3]:w==6?g->v:w==7?g->om:w==8?g->F:w==9?g->T:w==10?&g->V0:w==11?&g->shift:0;}
+D*ptr(S*g,int w){return w==0?g->phi:w==1?g->vol:w==2?g->p:w<6?g->w[w-3]:w==6?g->v:w==7?g->om:w==8?g->F:w==9?g->T:w==10?&g->V0:w==11?&g->shift:w==12?g->debt:w==13?g->fixed:0;}
+void keep(S*g,int on){g->keep=on;memset(g->debt,0,48);}
 int iters(S*g){return g->iters;}
 void start(S*g){walls(g);reinit(g,30,1);g->V0=volume(g);g->shift=0;for(int a=0;a<3;a++){memset(g->ok[a],0,g->NF[a]);}extrap(g);}
 /* total momentum and angular momentum of the liquid about the shell centre (bottle axes), kinetic energy, mass, mass centre */
@@ -105,9 +108,26 @@ void totals(S*g,D*out){memset(out,0,11*sizeof(D));int*n=g->n;D h=g->h;
     out[3]+=m*(r[1]*u[2]-r[2]*u[1]);out[4]+=m*(r[2]*u[0]-r[0]*u[2]);out[5]+=m*(r[0]*u[1]-r[1]*u[0]);}
   for(int a=0;a<3;a++)out[8+a]/=out[7];}
 D maxrel(S*g){D m=0;int*n=g->n;for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);if(g->vol[c]>0&&g->phi[c]<g->h){D u[3];rel(g,i+.5,j+.5,k+.5,u);for(int a=0;a<3;a++)m=fmax(m,fabs(u[a]));}}return m;}
+static void rot(const D*o,D dt,D*u){D t=sqrt(o[0]*o[0]+o[1]*o[1]+o[2]*o[2]);if(t*dt<1e-12)return;D k[3]={o[0]/t,o[1]/t,o[2]/t},c=cos(t*dt),s=-sin(t*dt); /* world vector seen from axes that turned by o dt */
+  D x[3]={k[1]*u[2]-k[2]*u[1],k[2]*u[0]-k[0]*u[2],k[0]*u[1]-k[1]*u[0]},d=k[0]*u[0]+k[1]*u[1]+k[2]*u[2];for(int a=0;a<3;a++)u[a]=c*u[a]+s*x[a]+(1-c)*d*k[a];}
+/* turn the angular momentum in `totals` into the one about the liquid's mass centre */
+static void own(D*t){for(int a=0;a<3;a++){int b=(a+1)%3,d=(a+2)%3;t[3+a]-=t[8+b]*t[d]-t[8+d]*t[b];}}
+/* add the rigid motion that changes the liquid's momentum and angular momentum by q[0..5] */
+static void push(S*g,const D*q){int*n=g->n;D h=g->h,m=0,A[6][7]={{0}},c[3]={0},J[3][3]={{0}};
+  for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t e=C(i,j,k);if(!(g->vol[e]>0))continue;D w=g->rho*h*h*h*g->vol[e]*clampd(.5-g->phi[e]/h,0,1);if(w<=0)continue;
+    D r[3]={(i+.5)*h+g->org[0],(j+.5)*h+g->org[1],(k+.5)*h+g->org[2]},r2=r[0]*r[0]+r[1]*r[1]+r[2]*r[2];m+=w;for(int a=0;a<3;a++){c[a]+=w*r[a];for(int b=0;b<3;b++)J[a][b]+=w*((a==b)*r2-r[a]*r[b]);}}
+  if(m<=0)return;D X[3][3]={{0,-c[2],c[1]},{c[2],0,-c[0]},{-c[1],c[0],0}}; /* X u = c x u */
+  for(int a=0;a<3;a++){A[a][a]=m;for(int b=0;b<3;b++){A[a][3+b]=-X[a][b];A[3+a][b]=X[a][b];A[3+a][3+b]=J[a][b];}A[a][6]=q[a];A[3+a][6]=q[3+a];}
+  for(int a=0;a<6;a++){int p=a;for(int b=a+1;b<6;b++)if(fabs(A[b][a])>fabs(A[p][a]))p=b;if(fabs(A[p][a])<1e-16)return;for(int k=0;k<7;k++){D t=A[a][k];A[a][k]=A[p][k];A[p][k]=t;}
+    for(int b=0;b<6;b++)if(b!=a){D f=A[b][a]/A[a][a];for(int k=a;k<7;k++)A[b][k]-=f*A[a][k];}}
+  D u[6];for(int a=0;a<6;a++)u[a]=A[a][6]/A[a][a];
+  for(int a=0;a<3;a++){int b=(a+1)%3,d=(a+2)%3;for(int i=0;i<n[0]+(a==0);i++)for(int j=0;j<n[1]+(a==1);j++)for(int k=0;k<n[2]+(a==2);k++){D r[3]={(i+.5)*h+g->org[0],(j+.5)*h+g->org[1],(k+.5)*h+g->org[2]};r[a]-=.5*h;
+    g->w[a][fi(g,a,i,j,k)]+=u[a]+u[3+b]*r[d]-u[3+d]*r[b];}}}
 /* one step. grav: gravity in bottle axes; (v1,om1): shell velocity at the end of the step before the water pushes back.
    Minv: inverse 6x6 mass of the free shell, including stiff contacts (0 = held by the hand: the water cannot change it). */
 int step(S*g,D dt,const D*grav,const D*v1,const D*om1,const D*Minv){int held=!Minv;int*n=g->n;D h=g->h;size_t st[3]={(size_t)n[1]*n[2],n[2],1};
+  /* the liquid's momentum and its angular momentum about its own mass centre (so that the speed of the fall plays no part) */
+  D t0[11],goal[6]={0};if(g->keep){totals(g,t0);own(t0);for(int a=0;a<6;a++)t0[a]+=g->debt[a];rot(g->om,dt,t0);rot(g->om,dt,t0+3);}
   /* surface */
   for(int i=0;i<n[0];i++)for(int j=0;j<n[1];j++)for(int k=0;k<n[2];k++){size_t c=C(i,j,k);if(g->sd[c]>1.5*h){g->tmp[c]=g->phi[c];continue;}D x[3]={i+.5,j+.5,k+.5};back(g,x,dt);g->tmp[c]=cubic(g->phi,n[0],n[1],n[2],x[0]-.5,x[1]-.5,x[2]-.5);}
   memcpy(g->phi,g->tmp,g->N*sizeof(D));
@@ -125,6 +145,9 @@ int step(S*g,D dt,const D*grav,const D*v1,const D*om1,const D*Minv){int held=!Mi
           f2[c]=(g->phi[cc]<-1.5*h&&g->sd[cc]<-h?clampd(f1[c]+.5*(f[c]-b0),lo,hi):f1[c])+g->nu*dt/(h*h)*vis+dt*(grav[a]-cr);}}}
   for(int a=0;a<3;a++)memcpy(g->w[a],g->wb[a],g->NF[a]*sizeof(D));
   walls(g);g->clock+=dt;if(g->clock>.01){g->clock=0;reinit(g,4,1);}else reinit(g,2,0);fixvol(g);
+  if(g->keep){D t1[11],q[6];totals(g,t1);D m=t1[7],*c=t1+8;for(int a=0;a<3;a++){goal[a]=t0[a]+dt*m*grav[a];goal[3+a]=t0[3+a];}
+    own(t1);for(int a=0;a<6;a++)q[a]=goal[a]-t1[a];g->fixed[0]+=sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]);g->fixed[1]+=sqrt(q[3]*q[3]+q[4]*q[4]+q[5]*q[5]);
+    for(int a=0;a<3;a++){int b=(a+1)%3,d=(a+2)%3;q[3+a]+=c[b]*q[d]-c[d]*q[b];}push(g,q);}
   /* shell */
   memcpy(g->v,v1,24);memcpy(g->om,om1,24);
   /* pressure: unknown P = p dt/(rho h) */
@@ -163,4 +186,7 @@ int step(S*g,D dt,const D*grav,const D*v1,const D*om1,const D*Minv){int held=!Mi
       if(g->liq[o]){if(sd)g->w[a][F]-=P[o]-P[c];}else g->w[a][F]+=sg*P[c]/(g->phi[o]>0?TH(c,o):1);}}
   for(int a=0;a<3;a++){D f=-g->rho*h*h*h*imp[a],t=-g->rho*h*h*h*imp[3+a];g->F[a]=f/dt;g->T[a]=t/dt;}
   if(!held)for(int m=0;m<6;m++)for(int l=0;l<6;l++)*(m<3?&g->v[m]:&g->om[m-3])-=mi[6*m+l]*imp[l];
-  for(int m=0;m<6;m++)free(G[m]);extrap(g);return it;}
+  for(int m=0;m<6;m++)free(G[m]);extrap(g);
+  if(g->keep){D t1[11];totals(g,t1);D*c=t1+8;own(t1);for(int a=0;a<3;a++){int b=(a+1)%3,d=(a+2)%3;
+    g->debt[a]=goal[a]-dt*g->F[a]-t1[a];g->debt[3+a]=goal[3+a]-dt*(g->T[a]-(c[b]*g->F[d]-c[d]*g->F[b]))-t1[3+a];}}
+  return it;}

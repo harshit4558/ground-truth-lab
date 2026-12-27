@@ -70,7 +70,7 @@ class Robot:
         return d.xpos[self.pin].copy(), d.xmat[self.pin].reshape(3, 3).copy(), J @ d.qvel, Jr @ d.qvel
 
 
-AWAY = 0.15  # s: the arm first moves away from the pin at a chosen acceleration (x[15:22]), then brakes to a stop
+AWAY = 0.15  # s: the arm first moves away from the pin at a chosen acceleration (x[15:22]), then brakes to a stop (x[22]: other time)
 OPEN_SPEED, OPEN, SHUT = 0.3, 0.040, 0.0131  # each finger: speed (m/s), widest and closed distance from the middle (m)
 
 
@@ -83,12 +83,13 @@ def ref(x, t):
     if t <= T0:
         return q - qd * T0 / 2 + a * t * t / 2, a * t, a
     b = x[15:22] if len(x) >= 22 else -a
-    s = min(t - T0, AWAY)
+    away = x[22] if len(x) >= 23 else AWAY
+    s = min(t - T0, away)
     q, v = q + qd * s + b * s * s / 2, qd + b * s
-    if t - T0 <= AWAY:
+    if t - T0 <= away:
         return q, v, b
     Ts = max(np.abs(v).max() / P.ACC, 1e-3)
-    s = min(t - T0 - AWAY, Ts)
+    s = min(t - T0 - away, Ts)
     return q + v * s - v / Ts * s * s / 2, v * (1 - s / Ts), -v / Ts * (s < Ts)
 
 

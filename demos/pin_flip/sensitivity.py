@@ -8,7 +8,7 @@ import numpy as np
 import pin
 import sim
 
-T = {k: json.load(open(f"plans/far_{k.lower()}.json")) for k in "AB"}
+T = {k: json.load(open(f"plans/line_{k.lower()}.json")) for k in "AB"}
 W = sim.world
 
 

@@ -15,7 +15,7 @@ W, H, X, FPS = 1920, 1080, 1240, 30
 GRIP = 0.2104  # m, from the last link to the middle of the fingertips (as in plan_throw.py)
 BG, INK, DIM, GRID = (17, 20, 24), (240, 243, 246), (150, 159, 170), (46, 52, 60)
 BLUE, ORANGE, GREEN, RED = (84, 172, 240), (240, 160, 80), (98, 208, 140), (236, 92, 84)
-RATES = dict(right=("67%", "60%"), wrong=("0%", "0%"))
+RATES = dict(right=("54%", "61%"), wrong=("0%", "0.5%"))
 NAMES = {"look": "looks at it", "reach": "reaches and grasps", "lift": "lifts", "hold": "holds still", "tilt": "tilts", "hold tilted": "holds it tilted",
          "tilt the other way": "tilts the other way", "back": "tilts back", "shake": "shakes", "move": "moves to the start of the throw"}  # fmt: skip
 
@@ -163,8 +163,13 @@ class Film:
         d.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=ORANGE, outline=INK, width=2)
         d.text((a[0] + 150, a[1]), "Lets go here", font=font(34, True), fill=INK, anchor="lm")
         if s >= 1:
-            assert 0.49 < np.hypot(*(g - c)[:2]) < 0.53  # this frame is up to 1/60 s before the release
-            d.text(((b[0] + t[0]) / 2 + 20, b[1] + 44), "about 50 cm", font=font(36, True), fill=INK, anchor="mm")
+            d.text(
+                ((b[0] + t[0]) / 2 + 20, b[1] + 44),
+                f"{100 * np.hypot(*(g - c)[:2]):.0f} cm",
+                font=font(36, True),
+                fill=INK,
+                anchor="mm",
+            )
 
     # timeline: list of drawing jobs
     def timeline(self):
@@ -189,16 +194,16 @@ class Film:
             for _ in range(8):
                 J("feel", ii[-2], who, 99, title, sub, "real speed")
             k = max(j for j, i in enumerate(ii) if self.F[i]["held"])  # last frame before the hand opens
-            for i in ii[18 : k + 1]:
+            for i in ii[: k + 1]:
                 J("feel", i, who, 99, title, sub, "replay, 0.5x")
             for n in range(54):
                 J("release", ii[k], who, title, "The hand opens and the pin is free", n / FPS)
-            for i in ii[k + 1 : 120]:
+            for i in ii[k + 1 :]:
                 down = self.F[i]["t"] >= info["release"] + info["hit"]
                 text = end if down else "The pin flies on its own while the arm moves out of its way"
                 J("feel", i, who, 99, title, text, "replay, 0.5x")
             for _ in range(22):
-                J("feel", ii[119], who, 99, title, end, "replay, 0.5x")
+                J("feel", ii[-1], who, 99, title, end, "replay, 0.5x")
 
         feel("feel A", "A", 2, "real speed")
         think("feel A", "A", 2)
@@ -206,7 +211,7 @@ class Film:
             "throw A",
             "A",
             "Pin A, thrown for how it feels",
-            "Lets go about 50 cm from the target, a gap given to the planner",
+            "Planned for this pin. The target is 1 m from the arm",
             "It lands standing",
         )
         i0 = a["wrong B"][0]
@@ -295,7 +300,7 @@ class Film:
             )
             d.text(
                 (v, 750),
-                "Next: replace the simulator with a\nlearned world model. Not built yet.\n\nStill fragile: letting go 5 ms early\nor late makes most throws fail.",
+                "Next: replace the simulator with a\nlearned world model. Not built yet.\n\nStill fragile: letting go 5 ms too\nearly makes almost every throw fail.",
                 font=font(28),
                 fill=DIM,
                 spacing=10,

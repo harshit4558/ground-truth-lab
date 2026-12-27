@@ -125,6 +125,9 @@ def main(start, com, sd, seconds, out, workers=4, n=100, lam=12):
     arm, chance, clear = P.Arm(), plan.Chance(com), Clear()
     rng = np.random.default_rng(0)
     scale = np.r_[P.QMAX - P.QMIN, 2 * P.VMAX] / 2
+    moves = np.tile(
+        x[7:14] != 0, 2
+    )  # joints that stay still in the start throw stay still: a straight throw stays straight
 
     def cost(x):
         r = plan.evaluate(arm, chance, x, com, None, TABLE, True)
@@ -149,7 +152,7 @@ def main(start, com, sd, seconds, out, workers=4, n=100, lam=12):
             C = []
             while len(C) < lam:
                 y = x.copy()
-                y[:14] += sig * scale * rng.normal(size=14) * (rng.random(14) < 0.5)
+                y[:14] += sig * scale * rng.normal(size=14) * (rng.random(14) < 0.5) * moves
                 if cost(y) < 0.003:
                     C.append(y)
             R = pool.map(one, [(y, com, sd, range(n)) for y in C], chunksize=1)

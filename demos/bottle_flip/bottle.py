@@ -33,7 +33,7 @@ def _lib():
     lib.make.restype, lib.make.argtypes = ct.c_void_p, [ct.POINTER(i), d, p, p, p, d, d, d, p]
     lib.ptr.restype, lib.ptr.argtypes = p, [ct.c_void_p, i]
     lib.start.argtypes, lib.iters.argtypes = [ct.c_void_p], [ct.c_void_p]
-    lib.totals.argtypes = [ct.c_void_p, p]
+    lib.totals.argtypes, lib.keep.argtypes = [ct.c_void_p, p], [ct.c_void_p, i]
     for f in (lib.volume, lib.maxrel):
         f.restype, f.argtypes = d, [ct.c_void_p]
     lib.step.argtypes = [ct.c_void_p, d, p, p, p, p]
@@ -100,7 +100,7 @@ def rot_quat(v):
 class Bottle:
     """`pos`/`quat`: pose of the shell's mass centre; `v`, `om`: velocity and spin in bottle axes."""
 
-    def __init__(self, fill_height, h=0.0026, profile=PROFILE, mass=SHELL_MASS, tilt=(0, 0), rho=1000.0, nu=1e-6):
+    def __init__(self, fill_height, h=0.0026, profile=PROFILE, mass=SHELL_MASS, tilt=(0, 0), rho=1000.0, nu=1e-6, keep=True):
         self.h, self.mass, self.profile = h, mass, profile
         self.zc, self.I = shell_inertia(profile, mass)
         R, H = profile[:, 1].max(), profile[-1, 0]
@@ -118,9 +118,11 @@ class Bottle:
         self.phi, self.vol, self.p = (view(w, self.n) for w in (0, 1, 2))
         self.w = [view(3 + a, tuple(m + (a == b) for b, m in enumerate(self.n))) for a in range(3)]
         self.v, self.om, self.F, self.T = (view(w, (3,)) for w in (6, 7, 8, 9))
+        self.fixed = view(13, (2,))  # total size of the momentum and angular momentum corrections
         self._shift, self._vol0 = view(11, (1,)), view(10, (1,))
         self.phi[:] = Z + self.zc - fill_height - tilt[0] * X - tilt[1] * Y
         LIB.start(self.g)
+        LIB.keep(self.g, int(keep))  # give back the momentum that the grid loses
         self.pos, self.quat = np.array([0, 0, self.zc + WALL]), np.array([1.0, 0, 0, 0])
         self.t = 0.0
 

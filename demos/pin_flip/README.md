@@ -7,6 +7,28 @@ standing on a target 67 cm from the arm. A demonstration (exploratory, 2026-12-2
 **No learned world model is used.** The robot plans in a physics simulator (MuJoCo), the same one the throws are then run in, so model
 error is not tested. Nothing here uses the faulty water solver in `../bottle_flip`.
 
+## Version 3 (2026-12-27): a straight throw, seen from the side
+
+Version 2 let go to the side of the target and the hand flew on with the pin for up to 39 cm. Now only joints 2, 4 and 6 (shoulder,
+elbow, wrist) move, in the vertical plane through the base and the target (`line.py`, then `refine.py`, `away.py`). The hand lets
+go 46.2 cm (A) and 48.4 cm (B) from the target's centre, which is 1 m from the base (the tuning aimed for 50 cm), and then moves on
+towards it by 2.3 / 3.7 cm; it also rises about 30 cm. In the air the pins turn 252 / 222 degrees and their balance points travel
+40 / 45 cm. Throws: `plans/line_a.json`, `plans/line_b.json`. 200 throws each, solid fingers, errors not used in tuning:
+
+| | pin A | pin B |
+|---|---|---|
+| throw planned for A | 108/200 stand (54%) | 0/200 |
+| throw planned for B | 1/200 (0.5%) | 122/200 (61%) |
+
+`sensitivity.py`, of 40 (A / B; uncertain by about 15 points): bounce setting 0, 0.1, 0.2, 0.3: 29/29, 23/27, 10/15, 4/3; friction 0.35,
+0.65: 23/26, 24/27; finger speed 0.05 m/s: 1/27, 0.1 to 0.3 m/s: 23/27; let go 5 ms early 1/1, 5 ms late 32/26; half the time step
+22/25; balance point 3 mm lower 7/10, higher 21/17. So at the real Franka hand's listed finger speed (0.05 m/s) throw A fails.
+
+Independent review (fresh reviewer, files only): repeated the rates (57/100, 62/100, swapped 0/100, 1/100), limits (torque at most
+85%, speed 88%), clearances, gravity, spin and rest. Not met or not modelled: jerk and torque-rate limits (joint 6 acceleration jumps
+by 19 rad/s2 at the release). Text errors it found, all corrected in `compose.py`: "about 50 cm" (now measured per throw), "5 ms early or
+late" (only early is true), old rates, replays that started after the swing or stopped while pin B still rocked.
+
 ## Version 2 (2026-12-27): the pin flies across a gap
 
 The target is 1 m from the arm's base and 20 cm high; the fingers let go about 50 cm (horizontally) from its centre. The planner was
