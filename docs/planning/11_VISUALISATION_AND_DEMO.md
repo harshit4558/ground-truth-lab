@@ -1,5 +1,7 @@
 # 11 — Visualisation & Interactive Demo
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. First demo: two identical-looking objects with different hidden physics and the predictions for each. The honesty rules in §1 apply. The browser lab is postponed.
+
 **Status:** PROP. The hosting route is **D-112 (needs approval)**. The visual experience is a primary deliverable. It is designed alongside the research, not bolted on at the end.
 
 ---

@@ -1,5 +1,7 @@
 # 08 — Data Collection & Dataset Strategy
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. The first model trains on released ContextWorld and original-environment data (`20_…` §7), kept on the GPU machine. Large lab data generation is postponed.
+
 **Revision 2 (2026-12-16):** storage recomputed from first principles; real-world validation data added.
 
 **Status:** FACT where stated; otherwise PROP/EST. No large downloads occur during planning (owner instruction).

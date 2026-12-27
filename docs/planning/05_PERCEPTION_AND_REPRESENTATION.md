@@ -1,5 +1,7 @@
 # 05 — Perception & Representation Learning
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. Pictures now come first, not after a state-based model. Object slots wait.
+
 **Status:** PROP. The perception route is **D-107/D-108 (needs approval)**.
 
 ---

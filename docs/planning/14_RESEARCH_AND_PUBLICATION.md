@@ -1,5 +1,7 @@
 # 14 — Research & Publication Strategy
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. Two papers. Paper 1: which touches reveal which hidden properties (Phase 0). Paper 2: the world model and ContextWorld. COJA and every borrowed idea are credited. "Best known result" is claimed only per task, after a fresh search. Trained weights now use third-party data (CC BY 4.0, and MIT for the original sets as listed), so attribution is required.
+
 **Status:** AGREED: public GitHub + Hugging Face model/dataset (subject to licensing), and a Space if feasible (owner brief). PROP: everything else.
 
 ---

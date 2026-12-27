@@ -1,5 +1,7 @@
 # 02 — System Architecture
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. This describes the later, wider system. The ContextWorld model needs only pictures, actions, a history belief and a predictor.
+
 **Revision 2 (2026-12-16):** the internal world state is a **hierarchical latent scene graph** (environment, objects, relations; `03_…` §1), not a set of per-object cards. World model and belief rows updated below.
 **Status:** PROP unless labelled. The architecture is modular so that each capability can be evaluated alone (ablations) and swapped (baselines).
 

@@ -1,5 +1,7 @@
 # 09 — Training & Experimentation Plan
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. Training follows stages CW1 to CW4 (`20_…` §6). E1 to E14 are postponed. The rules in §3 (seeds, selection, logging) still apply.
+
 **Revision 2 (2026-12-16):** E0 expanded into Phase 0 studies (`19_…`); E4 uses the PhysiCalWorld-style baseline ladder; E13 (real-world) and E14 (relational/counterfactual) added; compute in `13_…` §4.
 **Status:** PROP. Experiments are ordered by dependency and by **how early they can falsify the plan**. Each has a pass criterion set before training. "Fail" means report it and adapt, not silently drop it.
 

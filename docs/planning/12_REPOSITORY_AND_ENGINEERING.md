@@ -1,5 +1,7 @@
 # 12 — Repository & Engineering Architecture
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. ContextWorld code goes in its own package with its own environment, so the Phase 0 tools stay free of torch.
+
 **Status:** PROP.
 
 ---

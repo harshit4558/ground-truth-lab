@@ -1,5 +1,7 @@
 # 13 — Infrastructure & Cost Plan
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. GPU needs are in `20_…` §7. The laptop now has about 120 GB free (measured 2026-12-27), so the old disk limit no longer applies; heavy data still stays on the GPU machine.
+
 **Revision 2 (2026-12-16), owner review point 5.** Every number carries one of three labels:
 - **VERIFIED:** measured on the owner's machine, or quoted from an official page or package registry today.
 - **ESTIMATE:** our calculation. Assumptions are stated, and the number will be replaced by a measurement.

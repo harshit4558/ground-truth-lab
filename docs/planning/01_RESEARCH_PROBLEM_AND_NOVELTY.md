@@ -1,5 +1,7 @@
 # 01 — Research Problem, Literature Review & Novelty Analysis
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. The question for Paper 2 is in `20_…` §1 to §4. K1 and the uncertainty part of K3 carry over; K2, K4 and K6 are postponed.
+
 **Revision 2 (2026-12-16):** this replaces revision 1 after the owner's review. It adds full-text comparisons with PhysiCalWorld, FOCUS and CEE-US, adds relation/causal-discovery work, and gives a more conservative contribution statement.
 **Labels:** FACT · LIT (published finding) · PROP · HYP · EST · OPEN.
 **Citation marks:**

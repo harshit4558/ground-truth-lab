@@ -1,6 +1,30 @@
-# Handover (updated 2026-12-21)
+# Handover (updated 2026-12-27)
 
-Public repo: https://github.com/harshit4558/ground-truth-lab (main).
+## Current state
+**Main goal: beat ContextWorld** (D-164 to D-168). Read `docs/planning/20_CONTEXTWORLD_PLAN.md`, then `brainstorms/contextworld/contextworld-v1.md`.
+- Nothing has been trained. The Test splits have not been opened.
+- Checked so far (Development, five of nine tasks): copying the second history picture solves gripper carry and portal exit; it scores 50 % on friction, damping and pusher displacement.
+- Local working files (not in git): `runs/contextworld/` has the ContextWorld code, practice data and our scripts `probe.py`, `div.py`, `tr.py`.
+
+## Exact next step: CW0 (laptop, no training)
+1. **P0-CW1/CW2:** download the Development split for arm mass, door and action delay (about 0.6 GB) and speed (3.1 GB); run the shortcut and "is the clue there?" checks on all nine.
+2. **P0-CW3:** run the official scorer; confirm it agrees with our copy-trick numbers.
+3. **P0-CW4:** design and build the harder friction test (`20_…` §5).
+4. **P0-CW5:** novelty check on O1 to O3, then the pre-registration, then an independent review.
+
+Alongside, for Paper 1 (`19_…` §10): relations with sensors, smallest sensor set, confirmatory test.
+
+## Waiting on the owner
+- GPU type and hours (the plan assumes 200 A10 hours, unconfirmed).
+- The "go" before the first training run.
+- D-116 (licence); D-136 thresholds.
+
+---
+
+# History (before 2026-12-27)
+"Next step" notes below are out of date; use the section above.
+
+Repo: https://github.com/harshit4558/ground-truth-lab (main).
 
 ## Done 2026-12-16
 1. Public repo created, README, private email rewritten to noreply, business docs excluded. D-117/D-121 approved.

@@ -7,8 +7,13 @@
   <br><em>A procedurally generated lab world (MuJoCo render). Every object has hidden physical properties; some objects are secretly attached or pinned. Nothing here is produced by a learned model yet.</em>
 </p>
 
-> **Status: Phase 0, building the simulation lab and testing the scientific foundations.**
-> No world model has been built or trained yet. Everything below is labelled as *built*, *measured* or *planned*. See [Current status](#current-status).
+> **Status: preparing for the main goal, beating [ContextWorld](https://arxiv.org/abs/2612.01530).**
+> No world model has been trained yet. Everything below is labelled as *built*, *measured* or *planned*. See [Current status](#current-status).
+
+## Main goal
+ContextWorld shows a model a short history, then asks what happens next when two worlds look identical but have different hidden physics. We aim for a small model that beats the best known result on its nine tasks, or matches it where the score is already 100 %. We will also test it on a harder friction task of our own.
+
+The targets, method and rules are in the [ContextWorld plan](docs/planning/20_CONTEXTWORLD_PLAN.md). The wider idea below is the longer-term vision.
 
 ---
 
@@ -54,12 +59,12 @@ Full list with evidence: [`reports/p0/findings_log.md`](reports/p0/findings_log.
 - **Trustworthy resting contact limits bounciness to about 0–0.18** (planned: 0.05–0.7). Lower contact damping makes resting objects creep by themselves. A [pre-registered, time-boxed comparison](reports/p0/d133_investigation.md) of 7 simulator configurations found no alternative that widens it without losing stability or speed, so this is accepted as a documented limitation (D-133).
 - Sliding friction is within 4% of μg under the provisional settings. Physics runs at about 40–57k steps/s; 96 px rendering at about 243 fps.
 
-### Next in Phase 0
-Counterfactual replay with adaptive sample sizes. A sensor-noise model. Validation of the identifiability estimators on problems with known answers **before** using them. Then the fidelity, identifiability, ambiguity and replay studies, and the first lab video.
-Spec: [`docs/planning/19_PHASE_0_SPECIFICATION.md`](docs/planning/19_PHASE_0_SPECIFICATION.md).
+### Next
+Check all nine ContextWorld tasks for shortcuts, build the harder friction test, and fix the success criteria before training. Alongside this, finish the Phase 0 study of which touches reveal which hidden properties.
+Spec: [`docs/planning/19_PHASE_0_SPECIFICATION.md`](docs/planning/19_PHASE_0_SPECIFICATION.md) §10.
 
-### Planned (later phases, not started)
-Data engine → structured belief world model on state → experiment selection by expected information gain → memory and transfer → pixel perception → benchmark → interactive browser demo → small real-world validation → report and release.
+### Planned (not started)
+Reproduce the published baselines → compare our two approaches → train on all nine tasks → final test → demo, model release and paper.
 Roadmap: [`docs/planning/15_EXECUTION_ROADMAP.md`](docs/planning/15_EXECUTION_ROADMAP.md).
 
 ---
@@ -111,12 +116,13 @@ src/gt/analysis/   Phase 0 analysis (identifiability, ambiguity): in progress
 tests/             test suite
 scripts/           study scripts (e.g. contact stability sweep)
 reports/p0/        Phase 0 findings and reports
-docs/planning/     full research and engineering plan (20 documents) and decision log
+docs/planning/     full research and engineering plan (21 documents) and decision log
 docs/archive/      superseded plans
 context/           original project vision documents
 ```
 
 ## Documentation
+- [ContextWorld plan](docs/planning/20_CONTEXTWORLD_PLAN.md): the main goal, targets, stages and rules
 - [Master plan](docs/planning/00_MASTER_PLAN.md): vision, architecture, milestones, consistency review
 - [Identifiability & ambiguity](docs/planning/18_IDENTIFIABILITY_AND_AMBIGUITY.md): which experiments can reveal which properties, and when different physics looks the same
 - [Decision log](docs/planning/17_DECISION_LOG.md): every design decision, its options and its status

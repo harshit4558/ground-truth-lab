@@ -1,6 +1,7 @@
 # 19 — Phase 0 Specification: Foundations, Lab & Identifiability
 
 **Status:** **APPROVED WITH CONDITIONS (owner, 2026-12-16). Phase 0 only**; see §9 for the binding safeguards and scope boundary. **No learning, no dataset downloads, no cloud resources in Phase 0.** Only Python/npm packages are installed (sizes verified in `13_…`).
+**Revision 4 (2026-12-27): see §10**, which changes what is left to do and adds the ContextWorld preparation.
 **Effort (EST):** 12–18 focused days. Rev. 2 raised it from 8–12 to 10–15 for the full property/relation space and the ambiguity study. Rev. 3 adds +2–3 days for exact-replay logging and the statistical identifiability method.
 **Revision 3 (2026-12-16):** logging/replay/counterfactual specification (§2.1); simulation-based identifiability statistics (`18_…` §3); revised HP0-2/HP0-3 criteria; new HP0-7 (replay/counterfactual integrity).
 
@@ -150,3 +151,26 @@ Any neural network or training; perception; datasets beyond small study outputs;
 | **S2** | 8–16 perturbed runs is a starting sample, not a guarantee | Adaptive sampling: start with K=16; if the outcome-probability CI (Wilson / bootstrap) is wider than the target, double K up to a cap (e.g. 256); report K and the CI for every counterfactual query; queries still unresolved at the cap are reported as unresolved |
 | **S3** | Snapshots must support the intended replay level; levels kept distinct | Three explicitly separate, separately tested capabilities: **R-VIS** visual re-rendering (needs pose state only); **R-CONT** restore-and-continue (needs the full integration state + model + controls; tested for bitwise continuation on the same build); **R-CF** counterfactual replay (R-CONT + a validated intervention + distributional outcomes). Each log records which levels it supports |
 | **S4** | Scientific discipline in reporting | Every Phase 0 report states: "These results describe what is learnable **in principle** in the simulator under stated noise models, and validate the environment. They are **not** evidence that the Ground Truth model can learn these properties." Results, failures, limitations and unresolved assumptions are documented before the next stage is decided |
+
+## 10. Revision 4 (2026-12-27): Phase 0 serves the ContextWorld goal (D-167)
+Frozen results do not change. The scope boundary in §9 is replaced as follows: **Phase 0 itself still trains no world model.** ContextWorld training (`20_…`, CW1 onward) is a separate stage that starts when CW0 has passed, the GPU is confirmed and the owner says go.
+
+### Added
+| ID | Study | Question | Success (PROPOSED) |
+|---|---|---|---|
+| **P0-CW1** | Shortcut check, all nine tasks, Development only | Can anything without learning solve it? | Copy, current-picture-only and action-only scores for every task. Five of nine have the copy score so far |
+| **P0-CW2** | Is the clue there? | Can the hidden property be read from the pictures, and from true positions? | A cross-validated best-possible score for each task, or "not shown" |
+| **P0-CW3** | Official scorer on the laptop | Do we run the exam correctly? | The copy trick scores the same in the official tool and in our script |
+| **P0-CW4** | Harder friction test | Does friction skill survive new pushes? | All checks in `20_…` §5 pass |
+| **P0-CW5** | Novelty check and pre-registration | Is the plan fair and fixed in advance? | Independent review done before freezing |
+
+### Kept, for Paper 1
+- Relations with the richer sensors; the smallest sensor set; one confirmatory test of it (D-160).
+- A short ambiguity section covering only the cases Paper 1 discusses.
+- Short write-ups of simulator accuracy, exact replay and speed from existing tests.
+- HP0-2 failed as pre-registered, and Paper 1 says so.
+
+### Postponed
+Full ambiguity catalogue, the full relevance study (E0d), browser check (E0f), simple insides, active choice of actions, bottle flip.
+
+**HP0-4 (do hidden properties matter?)** is not tested by this change. ContextWorld is built so that they matter there; for our own lab the question stays open.

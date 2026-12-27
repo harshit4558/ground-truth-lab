@@ -37,6 +37,12 @@
 | R-28 | **Replay/counterfactual infidelity** (missing state, intervention side effects, chaos) | Med | Med–High | Invalidates H11 results | HP0-7 tests | Layered logs, structure-preserving interventions, distributional counterfactual truth (D-137) |
 | R-29 | **EIG estimator bias/variance or slowness** makes experiment choice noisy | Med | Med | Weakens K2 | Validation toys; convergence checks | Nested MC with checks; contrastive bound alternative; X5-SIM reference separates estimator vs model failure (D-138) |
 | R-20 | **Model too small to show interesting behaviour / too big for browser** | Low–Med | Med | No | P2 sizing; P7b latency | Size ablations; distilled browser model if needed (disclosed) |
+| R-30 | **GPU not confirmed, or too few hours.** 200 h cannot pay for the paper's full recipe on nine tasks | High | High | No | CW1 timing | Short recipe; longer runs only on hard tasks; owner decides on more GPU |
+| R-31 | **The ContextWorld authors publish COJA first**, or a stronger method | High | Med | Weakens Track A | Repeat searches at each stage | Track B; harder friction test; confidence results; credit COJA |
+| R-32 | **Our parts add nothing beyond COJA** | Med | High | Weakens Paper 2 | CW2 | COJA-alone control; at most two redesigns; report it honestly |
+| R-33 | **Good at the exam only** (friction is one repeated push) | High | Med | No | Harder friction test | Report both scores |
+| R-34 | **Shortcut in a task inflates a score** (gripper, portal) | High | Med | No | Copy baseline | Always show the copy trick beside our score |
+| R-35 | **Test data used too early** | Low | High | Would invalidate results | Test folders not downloaded | Open once, at CW4 |
 
 ## 2. Assumptions
 

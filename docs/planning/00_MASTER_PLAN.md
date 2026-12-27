@@ -1,5 +1,7 @@
 # 00 — Ground Truth: Master Plan (Vision, Objectives, and How Everything Fits)
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. The order of work is in `15_…`. The wider vision below stands, but the parts beyond ContextWorld wait until it is finished. §6 (milestones) and §9 (first milestone) are replaced by `15_…`.
+
 **Project:** Ground Truth, an experimental world model
 **Status:** Planning package v2, **revision 2 (2026-12-16) after the owner's six-point review**, plus **revision 3** (same day) addressing four design weaknesses: object identity in memory, Phase 0 identifiability statistics, logging/replay for counterfactuals, and EIG over mixed continuous/categorical beliefs (§10.8). Awaiting owner review. Owner decisions 1, 2, 3, 4 and 6 are provisionally approved (D-101, D-105, D-106, D-107, D-120/D-121). No code, training, downloads or infrastructure. It supersedes the tabletop-pushing plan (archived at `docs/archive/2026-12-16_v1_tabletop_pushing_plan/`).
 **Date:** 2026-12-16
@@ -73,6 +75,7 @@ These are hypotheses, re-checked in literature passes at P1, P6 and before relea
 | 17 | [Decision Log](17_DECISION_LOG.md) | 18 |
 | 18 | [Identifiability & Ambiguity](18_IDENTIFIABILITY_AND_AMBIGUITY.md) | Rev. 2: owner point 3 |
 | 19 | [Phase 0 Specification](19_PHASE_0_SPECIFICATION.md) | Rev. 2: owner point 6 |
+| **20** | **[ContextWorld Plan](20_CONTEXTWORLD_PLAN.md)** | **Main goal (2026-12-27)** |
 
 ## 4. System in one picture
 

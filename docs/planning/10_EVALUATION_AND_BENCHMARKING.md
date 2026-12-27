@@ -1,5 +1,7 @@
 # 10 — Evaluation & Benchmarking
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. ContextWorld is the main exam, with the targets in `20_…` §2 and the harder friction test in §5. Our own lab benchmark comes later.
+
 **Status:** PROP. Metrics are pre-registered. Changes after a `freeze-*` tag are logged in `17_…` and disclosed in the report.
 
 ---

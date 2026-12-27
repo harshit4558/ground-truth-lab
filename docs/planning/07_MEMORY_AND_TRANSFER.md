@@ -1,5 +1,7 @@
 # 07 — Memory & Knowledge Transfer
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. Long-term object memory is postponed. The first model only uses the short history it is shown.
+
 **Revision 3 (2026-12-16):** identity treated as a probabilistic belief with physical evidence (§2); changed-vs-different case A11; new protocol P-MEM-5.
 **Status:** PROP. Memory (contribution K4, `01_…` §4) is a candidate contribution and the least supported by prior work, so its claims are kept narrow and measurable.
 

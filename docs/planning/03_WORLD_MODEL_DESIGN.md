@@ -1,5 +1,7 @@
 # 03 — World Model Design
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. The first model follows `20_…` §3 and §4: a small LeWM-type picture model with a belief about hidden physics. The scene-graph design below waits.
+
 **Revision 2 (2026-12-16).** In response to owner review point 2: the internal model is a **structured world state** of objects, spatial arrangement, relations, interactions and hidden physics. Property "cards" are only one *view* of it.
 **Status:** PROP. Components marked **borrowed** are established methods we implement ourselves. Components marked **ours** are design contributions under test (`01_…` §4).
 

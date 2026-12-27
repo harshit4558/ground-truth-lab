@@ -1,5 +1,7 @@
 # 04 — Environment & Simulation Design ("Ground Truth Lab")
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. The MuJoCo lab stays for Phase 0. The first world model trains on ContextWorld data; the harder friction test uses its PushT world (`20_…` §5).
+
 **Revision 2 (2026-12-16).** Identifiability moved to `18_…`, spatial arrangements/support and counterfactual ground truth added, real-world validation restored (§7).
 **Status:** PROP. Simulator **D-105: provisionally approved by owner (MuJoCo)**. Verified 2026-12-16: MuJoCo **4.1.0** on PyPI (meta-package `mujoco` → `mujoco-core`, Apache-2.0, wheels for macOS-arm64 and Linux x86-64/aarch64, cp312) and npm `@mujoco/mujoco` **4.1.0** (Apache-2.0, 12.5 MB unpacked). Python and browser can be pinned to the same version.
 

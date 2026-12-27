@@ -1,5 +1,7 @@
 # 06 — Interaction & Experimentation Framework
 
+> **Updated 2026-12-27 (D-164 to D-168):** the main goal is now to beat ContextWorld; see [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md), which wins wherever the two disagree. Choosing experiments is postponed. In ContextWorld the history is given.
+
 **Revision 3 (2026-12-16):** EIG redefined as mutual information over explicit target sets (§2), with estimator, validation suite and simulator reference.
 **Status:** PROP. The experimenter is a main candidate contribution (K2, `01_…` §4), so it gets the strongest baseline set. **Rev. 2:** EIG covers relation beliefs ρ_ij and the environment latent ψ as well as object properties. Added baselines: FOCUS-style latent-entropy and 2610.34711-style coverage selectors. Ambiguity cases from `18_…` §4 are scored as sub-tests.
 
