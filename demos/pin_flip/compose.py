@@ -101,6 +101,7 @@ class Film:
         d.text((36, 28), title, font=font(42, True), fill=INK)
         d.text((36, 84), sub, font=font(27), fill=INK)
         d.text((X - 30, 40), speed, font=font(24, True), fill=INK, anchor="ra")
+        d.rectangle([0, H - 76, X - 3, H], fill=(*BG, 170))
         d.text(
             (36, H - 62),
             "Physics simulation, Franka FR3 arm. The robot plans in a physics simulator,",
@@ -170,7 +171,7 @@ class Film:
             "throw A",
             "A",
             "Pin A, thrown for how it feels",
-            "Target chosen before the robot touched the pin",
+            "Target: 67 cm from the arm, chosen before it touched the pin",
             "It lands standing",
         )
         i0 = a["wrong B"][0]
@@ -211,13 +212,13 @@ class Film:
         d.text((36, 28), "Same outside, different inside", font=font(46, True), fill=INK)
         com, est = self.D["com"], self.D["info"]
         for k, cx in (("A", 0.36), ("B", 0.64)):
-            d.text((X * cx, 850), f"Pin {k}", font=font(34, True), fill=INK, anchor="mm")
+            d.text((X * cx, 850), f"Pin {k}", font=font(34, True), fill=BG, anchor="mm")
             if s >= 1:
-                d.text((X * cx, 893), f"balance point {100 * com[k]:.1f} cm", font=font(24), fill=INK, anchor="mm")
+                d.text((X * cx, 893), f"balance point {100 * com[k]:.1f} cm", font=font(24), fill=BG, anchor="mm")
                 d.text(
-                    (X * cx, 926), f"felt as {100 * est[k]['est'][-1][0]:.1f} cm", font=font(24), fill=INK, anchor="mm"
+                    (X * cx, 926), f"felt as {100 * est[k]['est'][-1][0]:.1f} cm", font=font(24), fill=BG, anchor="mm"
                 )
-        d.text((36, H - 40), "Physics simulation. Both pins weigh 300 g.", font=font(19), fill=INK)
+        d.text((36, H - 40), "Physics simulation. Both pins weigh 300 g.", font=font(19), fill=BG)
         d.line([(X, 0), (X, H)], fill=BG, width=4)
         v = X + 48
         if u > 2.4:
@@ -234,14 +235,14 @@ class Film:
                     d.text((v + dx, y), q, font=font(46, True), fill=c, anchor="ma")
         if u > 4.6:
             d.text(
-                (v, 500),
-                "Objects have hidden physics.\nA robot can feel it,\nthen act on it.",
+                (v, 470),
+                "Objects have\nhidden physics.\nA robot can feel it,\nthen act on it.",
                 font=font(46, True),
                 fill=INK,
                 spacing=14,
             )
             d.text(
-                (v, 730),
+                (v, 760),
                 "Next: replace the simulator with a\nlearned world model. Not built yet.",
                 font=font(28),
                 fill=DIM,
