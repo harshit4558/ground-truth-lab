@@ -1,7 +1,8 @@
 """The robot handles the bottle: lift, hold, tilt, shake, then go to where the throw begins. Water is simulated throughout.
 
 python feel.py check            joint limits and clearances of the motion
-python feel.py run FILL_MM GRID_MM OUT.npz [frames]   wrist force and torque of one bottle (shell without mass; see `estimate.py`)"""
+python feel.py run FILL_MM GRID_MM OUT.npz [frames]   wrist force and torque of one bottle (shell without
+mass; see `estimate.py`). Without `frames` it stops at T_FEEL."""
 
 import json
 import pickle
@@ -16,17 +17,20 @@ from bottle import G
 
 TABLE_Z, TABLE_XY = 0.04, np.array([-0.60, 0.16])
 SHAKE_HZ, SHAKE_AMP = 2.0, 0.04  # joint 1, rad
+ONE = [("tilt", 0.9), ("hold tilted", 1.2), ("back", 0.9), ("tilt other way", 0.9), ("hold tilted", 1.2), ("back", 0.9)]
 PHASES = [
     ("lift", 1.0),
     ("hold", 0.8),
-    ("tilt", 0.9),
-    ("hold tilted", 0.8),
-    ("back", 0.9),
+    *ONE,
+    *ONE,
     ("shake", 1.5),
     ("listen", 0.9),
     ("to the throw", 2.4),
     ("settle", 1.8),
 ]
+T_FEEL = 1.8 + 2 * sum(
+    d for _, d in ONE
+)  # the estimate uses the handling up to here; the shake after it is only for show
 
 
 def smooth(s):
@@ -45,14 +49,17 @@ def poses():
     lift = reach.solve(arm, p + [0, 0, 0.24], [0, 0, 1], grasp, d, tries=3)[1]
     tilt = lift.copy()
     tilt[6] += np.radians(65 if lift[6] < 1.2 else -65)
+    other = lift.copy()
+    other[6] = 2 * lift[6] - tilt[6]
     before = reach.solve(arm, p - 0.16 * d, [0, 0, 1], grasp, d, tries=3)[1]
-    return dict(before=before, grasp=grasp, lift=lift, tilt=tilt, wind=wind, x=x)
+    return dict(before=before, grasp=grasp, lift=lift, tilt=tilt, other=other, wind=wind, x=x)
 
 
 class Path:
     def __init__(self):
         self.p = q = poses()
-        ends = [q["lift"], q["lift"], q["tilt"], q["tilt"], q["lift"], q["lift"], q["lift"], q["wind"], q["wind"]]
+        one = [q["tilt"], q["tilt"], q["lift"], q["other"], q["other"], q["lift"]]
+        ends = [q["lift"], q["lift"], *one, *one, q["lift"], q["lift"], q["wind"], q["wind"]]
         self.legs, a, t = [], q["grasp"], 0.0
         for (name, dur), b in zip(PHASES, ends, strict=True):
             self.legs.append((name, t, dur, a, b))
@@ -85,11 +92,11 @@ class Feel(T.Throw):
     def ref(self, t):
         return self.path.ref(t)
 
-    def run(self, frames=False, n=3, fps=30):
+    def run(self, frames=False, n=3, fps=30, until=None):
         self.m.actuator_gainprm[:], self.m.actuator_biasprm[:] = 0, 0
         dt, t, b = n * T.DT_ARM, 0.0, self.b
         F, Tq, out, shots, nxt = np.array([0, 0, -G * self.load]), np.zeros(3), [], [], 0.0
-        while t < self.path.T:
+        while t < (until or self.path.T):
             for _ in range(n):
                 self.arm_step(t, F, Tq)
                 t += T.DT_ARM
@@ -132,7 +139,7 @@ def check():
         "| tilt pose up",
         arm.release(p.p["tilt"], np.zeros(7), reach.GRIP0)["up"].round(2),
     )
-    for k in ("before", "grasp", "lift", "tilt", "wind"):
+    for k in ("before", "grasp", "lift", "tilt", "other", "wind"):
         print(k, p.p[k].round(2))
 
 
@@ -141,7 +148,8 @@ if __name__ == "__main__":
         check()
     else:
         f = Feel(float(sys.argv[2]) / 1e3, float(sys.argv[3]) / 1e3)
-        out, shots = f.run(len(sys.argv) > 5)
+        frames = len(sys.argv) > 5
+        out, shots = f.run(frames, until=None if frames else T_FEEL)
         b = f.b
         np.savez_compressed(sys.argv[4], s=out, water=f.load - b.mass, zc=b.zc, I=b.I / b.mass, fill=float(sys.argv[2]))
         if shots:
