@@ -152,7 +152,7 @@ mid = np.array([land[0] * 0.5, land[1] * 0.5, 0])
 put(bg, mid + [0, 0, floor], back.T)
 
 top = max(f["pos"][2] for f in F) + 0.13
-aim = Vector((*mid[:2], (top + 0.02) / 2 + 0.06))
+aim = Vector((*mid[:2], (top + 0.02) / 2 + 0.06 - float(os.environ.get("LOWER", 0))))
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 S.collection.objects.link(cam)
 el = math.radians(EL)
@@ -160,6 +160,7 @@ cam.location = aim + DIST * Vector((math.cos(az) * math.cos(el), math.sin(az) * 
 cam.rotation_euler = (aim - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam.data.lens = 50
 S.camera = cam
+cam_dir = (cam.location - aim).normalized()
 
 
 def light(d_az, z, dist, size, power, color=(1, 1, 1)):
@@ -191,7 +192,7 @@ S.cycles.device = "GPU"
 S.cycles.samples, S.cycles.use_denoising, S.cycles.max_bounces, S.cycles.transmission_bounces = SPP, True, 14, 12
 S.cycles.caustics_reflective = S.cycles.caustics_refractive = False
 S.render.use_persistent_data = True
-S.render.resolution_x, S.render.resolution_y = W, W * 5 // 4
+S.render.resolution_x, S.render.resolution_y = W, int(os.environ.get("HEIGHT", W * 5 // 4))
 S.view_settings.view_transform = "AgX"
 S.render.image_settings.file_format = "PNG"
 os.makedirs(OUT, exist_ok=True)
@@ -213,6 +214,7 @@ for i in range(*rng):
     for o in hand:
         put(o, pH, RH)
     gap = 0.0135 + min(1, max(0, (f["t"] - release) / 0.05)) * 0.0265  # drawn opening; the simulation lets go at once
+    gap = f.get("gap", gap)
     for s, pair in zip((1, -1), fingers):
         R = RH @ np.diag([s, s, 1.0])
         for o in pair:
@@ -225,6 +227,10 @@ for i in range(*rng):
         bpy.data.meshes.remove(me)
     water = obj("water", f["v"], f["f"], WATER)
     put(water, f["pos"], f["R"])
+    if os.environ.get("TRACK"):  # close-up: the camera follows the bottle
+        c = Vector([float(x) for x in f["pos"]])
+        cam.location = c + float(os.environ["TRACK"]) * (cam_dir)
+        cam.rotation_euler = (c - cam.location).to_track_quat("-Z", "Y").to_euler()
     S.render.filepath = out
     bpy.ops.render.render(write_still=True)
     print("frame", i, flush=True)

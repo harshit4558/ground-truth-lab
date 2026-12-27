@@ -1,5 +1,16 @@
 # Bottle flip preview (D-162)
 
+> **KNOWN FAULT (2026-12-27): the flips and landings below are not valid physics yet.** Found while checking the video.
+> 1. In free flight at 13.5 rad/s with 40 mm of water the solver loses angular momentum, which must stay constant: about 100%
+>    is left after 0.3 s, then 83 / 59 / 52% at 0.4 / 0.5 / 0.6 s (3.2 mm grid; same with half the time step; 91 / 77 / 63% at
+>    4.2 mm). In the filmed throw 26% is left at the end. At 3 rad/s nothing is lost in 0.6 s. The earlier check stopped
+>    at 0.3 s and missed this.
+> 2. About 1 s after landing the water's kinetic energy grows by itself (0.002 to 0.051 J) and it jumps up in a still bottle.
+>
+> So every landing, and the finding that 0.1 mm of water decides the landing, must be redone after the solver is fixed. The
+> water estimate comes from slow handling, where the solver matched slosh theory within 3%, but it uses the same solver for the
+> bottle and for the comparison simulations, so it also has to be repeated.
+
 A simulated Franka FR3 swings, releases and lands a bottle of water. This is a preview for a video, not Phase 0 evidence,
 and no learned world model is involved.
 
@@ -23,3 +34,18 @@ Results (3.2 mm grid, 40 mm of water, friction 0.35), `plans/throw_c.json`:
 The table is placed where the bottle comes round, after the flight is known; the robot does not aim at a fixed table yet, and
 the amount of water is given to it. `runs/video/bottle-flip-clip1.mp4` (not in git) shows the 7 deg landing. The fingers'
 opening is drawn; the simulation releases at once. Files: `export_scene.py`, `render.py` (Blender), `finish.py` (labels).
+
+## Feeling the water (2026-12-27)
+
+`feel.py` lifts, tilts and shakes the bottle with the water simulated; `estimate.py` works out the water height from simulated
+wrist force and torque (assumed noise: the lab's "expected" force level, 0.010 N m torque). The estimator knows the bottle's
+shape, its own motion and simulations of six other heights (15, 24, 33, 48, 60, 75 mm, coarser grid); it is not given the height
+or the empty bottle's weight. One bottle was tested (40 mm). After lifting / tilting / shaking, 60 repeats with new noise
+and empty weights: typical error 4.2 / 1.3 / 0.9 mm; the 95% range held the truth in 93 / 95 / 97% of repeats.
+
+Same throw, same fixed table (`same_table.py`): landed at 40 and 42 mm; missed the table at 25, 38 and 39.9 mm; fell at 55 mm.
+At 39.9, 40 and 40.1 mm the release is almost the same, but the turn after 0.85 s is +84, -5 and +36 deg. So the landing is
+decided by details of the splash (or of its numerical solution) that a 1 mm estimate cannot resolve, and the estimate does
+NOT explain the landing. A throw that keeps landing over a range of water heights is still to be found.
+
+`story.py` joins reach, handling and throw in one take, `render.py` draws it, `compose.py` adds the readings and the estimate.
