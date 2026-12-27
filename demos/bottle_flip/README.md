@@ -81,4 +81,10 @@ the empty bottle's weight; 25-40 noisy repeats each):
   the answer by up to 1 mm: the splash differs between simulations. Next: more tilting, no use of the shake.
 - With four times as many readings of the same motion, by the end of the tilt: 0.5-0.6 mm (estimate, not simulated as a longer motion).
 - The test bottle and the references come from the same simulator, so a real robot would do worse.
-- Only a 26 g bottle has been thrown; whether the throw must change with the empty bottle's weight is not tested.
+
+**Longer tilting (both ways, twice; the shake is not used):** four new bottles (40, 41, 43, 44.3 mm), references every 3.5 mm, water and
+empty weight (16-40 g) both unknown, 40 noisy repeats each: water within 0.3-0.35 mm (typical error; all 160 within 1 mm), empty
+bottle within 1.2-1.4 g, the 95% range held the truth in 92-100%. Same simulator for bottle and references, so a best case.
+
+**The empty bottle's weight matters as much as the water.** The recipe for a 26 g bottle, thrown with a 20 g or 32 g bottle (40 and 42 mm of
+water): 0 of 4 landed; touchdown 10-13 deg short with 20 g, 14-16 deg past with 32 g. So the recipe has to use both.
