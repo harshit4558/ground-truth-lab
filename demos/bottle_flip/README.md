@@ -88,3 +88,19 @@ bottle within 1.2-1.4 g, the 95% range held the truth in 92-100%. Same simulator
 
 **The empty bottle's weight matters as much as the water.** The recipe for a 26 g bottle, thrown with a 20 g or 32 g bottle (40 and 42 mm of
 water): 0 of 4 landed; touchdown 10-13 deg short with 20 g, 14-16 deg past with 32 g. So the recipe has to use both.
+
+## The landing contact is not right yet (2026-12-27, evening)
+
+New goal: a low flip that starts and lands on the same table (`plan_low.py`, `plans/low_a.json`: table 0.28 m, mass centre rises about
+0.9 m, half of the motor torque). In a sweep of 35 low flips (5 fillings, 7 wrist angles, 3 table heights, stiff contact below) landings were scattered:
+bottles 1-2 deg from upright fell, one 21 deg short stayed up. Cause: the contact between bottle and table, not the throw.
+
+- Every landing reported above used 1e5 N/m at each of the 24 rim points, 2.4e6 N/m in total. Patent tests of 500 ml PET bottles give
+  324 N at 2.9 mm and 396 N at 2.3 mm: 1.1-1.7e5 N/m, so the simulated bottle was 14-21 times too stiff.
+- With 5e3 N/m per point and 4 N s/m a third-full bottle dropped with a 2 deg lean from only 5 cm still topples. The same drop with
+  the water frozen solid (separate code, same contact law) topples too, so the water solver is not the cause: the first edge to
+  touch throws the bottle back up and leaves it turning at 7-8 rad/s before the other edge arrives.
+- Stiffness from pressing on the whole bottle says little about one edge of the base. This needs a measurement on a real bottle
+  (how often it stays up when dropped with a small lean, and how high it bounces). **Until then no landing here, including the
+  clip `runs/video/bottle-flip-landed.mp4`, should be shown as realistic.** Flights are not affected.
+- `pebbles.py` has its own assumed contact values and needs the same check.
