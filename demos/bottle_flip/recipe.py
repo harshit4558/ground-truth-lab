@@ -1,6 +1,10 @@
 """The throw as a function of the water height: start from one planned throw, change swing speed and wrist angle.
 
-Tuned on 36, 38-42 and 44 mm (3.2 mm grid, 26 g bottle, table at 1.28 m); other heights are interpolated, not tuned.
+Version 2 (2026-12-27). Version 1 landed 1 of 4 test flips: it aimed at the edge of the landing range. This one aims for
+touchdown about 4 deg past upright, also when the guess is 1 mm off; fitted to touchdown angles measured at whole
+millimetres from 36 to 44 (3.2 mm grid, 26 g bottle, table at 1.28 m).
+Test fixed before running: guesses 37.5, 38.5, 40.5, 42.5 mm, true height 1 mm less, equal, 1 mm more (12 flips).
+Pass: all 4 with the right guess and at least 7 of the 8 others at rest upright.
 python recipe.py TRUE_MM GUESS_MM GRID_MM OUT.txt   throws a bottle holding TRUE_MM with the recipe for GUESS_MM"""
 
 import json
@@ -10,9 +14,9 @@ from pathlib import Path
 import numpy as np
 
 TABLE = 1.28
-WATER = [36, 38, 42, 44]  # mm
-SPEED = [0.948, 1.0, 1.0, 1.0]  # share of the planned joint speeds
-WRIST = [0.0, 0.0, 0.0, 9.7]  # degrees added to joint 7 at release
+WATER = [37, 38, 39, 40, 41, 42, 43]  # mm
+SPEED = [0.953, 0.958, 1.0, 1.0, 1.0, 1.0, 1.0]  # share of the planned joint speeds
+WRIST = [0.0, 0.0, 0.0, 0.0, 3.0, 6.0, 8.0]  # degrees added to joint 7 at release
 
 
 def throw_for(water):
