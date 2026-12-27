@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, X, FPS = 1920, 1080, 1240, 30
+GRIP = 0.2104  # m, from the last link to the middle of the fingertips (as in plan_throw.py)
 BG, INK, DIM, GRID = (17, 20, 24), (240, 243, 246), (150, 159, 170), (46, 52, 60)
 BLUE, ORANGE, GREEN, RED = (84, 172, 240), (240, 160, 80), (98, 208, 140), (236, 92, 84)
 RATES = dict(right=("67%", "60%"), wrong=("0%", "0%"))
@@ -30,6 +31,7 @@ class Film:
         c = json.load(open(cam))
         self.loc, self.rot, self.lens = np.array(c["loc"]), np.array(c["rot"]), c["lens"]
         self.F = self.D["frames"]
+        self.D["info"]["-"] = self.D["info"]["B"]  # pin B before it is felt: drawn as unknown
         self.at = {}
         for i, f in enumerate(self.F):
             self.at.setdefault(f["part"], []).append(i)
@@ -144,6 +146,26 @@ class Film:
             d.line([(36 + k, 146), (72 + k, 146)], fill=c, width=6)
             d.text((82 + k, 146), t, font=font(22), fill=INK, anchor="lm")
 
+    def gap_line(self, d, i, u):
+        """At the release: where the hand lets go, and the horizontal distance from there to the target's centre."""
+        p, R = self.F[i]["hand"]
+        g = p + R[:, 2] * GRIP
+        z = self.D["table"]
+        c = np.r_[self.D["target"], z]
+        a, b, t = self.px(np.array([g, [g[0], g[1], z], c]))
+        s = float(np.clip(u / 0.5, 0, 1))
+        for k in np.arange(0, 1, 0.1):  # dashed: straight down from the fingers to the height of the table
+            d.line([tuple(a + (b - a) * k), tuple(a + (b - a) * (k + 0.055))], fill=INK, width=3)
+        e = b + (t - b) * s
+        d.line([tuple(b), tuple(e)], fill=INK, width=5)
+        for q in (b, e):
+            d.line([(q[0], q[1] - 13), (q[0], q[1] + 13)], fill=INK, width=5)
+        d.ellipse([a[0] - 9, a[1] - 9, a[0] + 9, a[1] + 9], fill=ORANGE, outline=INK, width=2)
+        d.text((a[0] + 150, a[1]), "Lets go here", font=font(34, True), fill=INK, anchor="lm")
+        if s >= 1:
+            assert 0.49 < np.hypot(*(g - c)[:2]) < 0.53  # this frame is up to 1/60 s before the release
+            d.text(((b[0] + t[0]) / 2 + 20, b[1] + 44), "about 50 cm", font=font(36, True), fill=INK, anchor="mm")
+
     # timeline: list of drawing jobs
     def timeline(self):
         T, a = [], self.at
@@ -161,12 +183,20 @@ class Film:
 
         def throw(part, who, title, sub, end):
             ii = a[part][:152]
+            info = self.D["info"][part]
             for i in ii[::2]:
                 J("feel", i, who, 99, title, sub, "real speed")
             for _ in range(8):
                 J("feel", ii[-2], who, 99, title, sub, "real speed")
-            for i in ii[18:120]:
+            k = max(j for j, i in enumerate(ii) if self.F[i]["held"])  # last frame before the hand opens
+            for i in ii[18 : k + 1]:
                 J("feel", i, who, 99, title, sub, "replay, 0.5x")
+            for n in range(54):
+                J("release", ii[k], who, title, "The hand opens and the pin is free", n / FPS)
+            for i in ii[k + 1 : 120]:
+                down = self.F[i]["t"] >= info["release"] + info["hit"]
+                text = end if down else "The pin flies on its own while the arm moves out of its way"
+                J("feel", i, who, 99, title, text, "replay, 0.5x")
             for _ in range(22):
                 J("feel", ii[119], who, 99, title, end, "replay, 0.5x")
 
@@ -200,11 +230,12 @@ class Film:
         (kind, *x), _ = job
         if kind == "feel":
             i, who, now, title, sub, speed = x
-            self.D["info"].setdefault(
-                "-",
-                dict(t=self.D["info"]["B"]["t"], wrench=self.D["info"]["B"]["wrench"], est=self.D["info"]["B"]["est"]),
-            )
             return self.base(i, who, 0 if who == "-" else now, title, sub, speed)[0]
+        if kind == "release":
+            i, who, title, sub, u = x
+            im, d = self.base(i, who, 0 if who == "-" else 99, title, sub, "paused")
+            self.gap_line(d, i, u)
+            return im
         if kind == "ghost":
             i, who, u = x
             im, d = self.base(
