@@ -7,6 +7,19 @@ standing on a target 67 cm from the arm. A demonstration (exploratory, 2026-12-2
 **No learned world model is used.** The robot plans in a physics simulator (MuJoCo), the same one the throws are then run in, so model
 error is not tested. Nothing here uses the faulty water solver in `../bottle_flip`.
 
+## Version 2, in progress (2026-12-27): the pin flies across a fixed gap
+
+The target is now 1 m from the arm, 20 cm high, and the fingers let go 50 cm (horizontally) from it; both distances are fixed before
+planning. Throws: `plans/far_a.json`, `plans/far_b.json`. 200 throws each, solid fingers, errors not used in tuning:
+
+| | pin A | pin B |
+|---|---|---|
+| throw planned for A | 134/200 stand (67%) | 0/200 |
+| throw planned for B | 0/200 | 120/200 (60%) |
+
+Not yet done: sensitivity tests and independent review of this version. **Everything below describes version 1** (commit 676fbea,
+target 67 cm from the arm, throws `plans/throw_a.json` and `throw_b.json`).
+
 ## Results
 
 Feeling (`feel.py`): lift, tilt both ways, shake; wrist force and torque with assumed noise (0.2 N, 0.010 N m, constant offsets). The

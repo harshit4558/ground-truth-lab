@@ -1,6 +1,7 @@
 """Search a flip throw of the FR3 that puts a pin upright on a target, inside Franka's published limits.
 
-python plan.py COM_MM SEED SECONDS OUT.json [DIST_M TABLE_Z] [START.json ...]
+python plan.py COM_MM SEED SECONDS OUT.json [DIST_M TABLE_Z GAP_M] [START.json ...]   (0 = free)
+GAP: horizontal distance from the fingers at release to the landing point, across which the pin must fly.
 The pin's balance point is an input: the robot's own estimate, or the true value for a test. Flight is exact (rigid body
 turning about its short axis); the chance to stand comes from `land_map.py` simulations, blurred so that near misses count."""
 
@@ -76,7 +77,7 @@ def flight(s, table):
     )
 
 
-def evaluate(arm, chance, x, com, dist, table, full=False):
+def evaluate(arm, chance, x, com, dist, table, full=False, gap=None):
     q, qd, grip = x[:7], x[7:14], x[14]
     lo, up = P.speed_limits(q)
     pen = 5 * np.maximum(0, qd - P.MARGIN * up).sum() + 5 * np.maximum(0, P.MARGIN * lo - qd).sum()
@@ -95,15 +96,15 @@ def evaluate(arm, chance, x, com, dist, table, full=False):
     X = np.array([f["tilt"], f["spin"], f["fall"], f["drift"]])
     p = chance(X)
     air = np.degrees(2 * np.pi + f["tilt"] - f["past"])
-    C = np.array([-0.15, 6, 1.4, -0.2])
-    score = (
-        100 * p
-        - 12 * max(0, np.linalg.norm((X - C) / [0.35, 2.5, 0.8, 0.5]) - 1.0)
-        - 120 * max(0, abs(f["side"]) - 0.05)
-    )
+    C, D = np.array([-0.15, 6, 1.4, -0.2]), [0.35, 2.5, 0.8, 0.5]
+    if gap:  # a pin that crosses a gap drifts and falls faster
+        C, D = np.array([-0.15, 7, 2.0, 0.0]), [0.6, 4, 1.4, 1.8]
+    score = 100 * p - 12 * max(0, np.linalg.norm((X - C) / D) - 1.0) - 120 * max(0, abs(f["side"]) - 0.05)
     score -= 0.4 * max(0, 190 - air)
     r = np.hypot(*f["c"][:2])
     score -= 250 * max(0, abs(r - dist) - 0.01) if dist else 60 * max(0, 0.45 - r)
+    far = np.hypot(*(s["p"] - f["c"])[:2])
+    score -= 250 * max(0, abs(far - gap) - 0.005) if gap else 0
     pen += 5 * max(0, 0.03 - f["clear"] + table) * (f["T"] > 0) if f["clear"] < table + 0.03 else 0
     # the arm, while braking, must stay clear of the falling pin's column
     if pen < 2:
@@ -122,6 +123,7 @@ def evaluate(arm, chance, x, com, dist, table, full=False):
             chance=p,
             air=air,
             dist=r,
+            gap=far,
             swing=T0,
             hand=s["hand"],
             up=s["v"][2],
@@ -131,12 +133,12 @@ def evaluate(arm, chance, x, com, dist, table, full=False):
     return score - 60 * pen
 
 
-def search(com, seed, seconds, dist, table, start=()):
+def search(com, seed, seconds, dist, table, gap, start=()):
     rng, arm, chance = np.random.default_rng(seed), P.Arm(), Chance(com)
     grip = np.radians(135)  # the fingers close across the pin
     lo = np.r_[P.QMIN + 0.1, -P.VMAX, grip, 0.0]
     hi = np.r_[P.QMAX - 0.1, P.VMAX, grip, 0.6]
-    ev = lambda x: evaluate(arm, chance, x, com, dist, x[15] if table is None else table)  # noqa: E731
+    ev = lambda x: evaluate(arm, chance, x, com, dist, x[15] if table is None else table, gap=gap)  # noqa: E731
     best, t0 = (-1e9, None), time.time()
     while time.time() - t0 < seconds:
         if len(start):
@@ -159,7 +161,7 @@ def search(com, seed, seconds, dist, table, start=()):
         if fx > best[0]:
             best = (fx, x)
     x = best[1]
-    r = evaluate(arm, chance, x, com, dist, x[15] if table is None else table, True) or {}
+    r = evaluate(arm, chance, x, com, dist, x[15] if table is None else table, True, gap) or {}
     return dict(
         value=best[0],
         x=x.tolist(),
@@ -171,7 +173,8 @@ def search(com, seed, seconds, dist, table, start=()):
 
 if __name__ == "__main__":
     a = sys.argv
-    num = [float(v) for v in a[5:7]] if len(a) > 6 and not a[5].endswith("json") else [None, None]
+    num = [float(v) or None for v in a[5:] if not v.endswith("json")]
+    num += [None] * (3 - len(num))
     st = [np.array(json.load(open(f))["x"]) for f in a[5:] if f.endswith("json")]
     r = search(float(a[1]) / 1e3, int(a[2]), float(a[3]), *num, st)
     json.dump(r, open(a[4], "w"))

@@ -15,17 +15,22 @@ import sim
 from plan import P
 
 GAP, TABLE_GAP = 0.006, 0.015
+FELT = (0.0607, 0.0904)  # balance points as the robot felt them
 
 
 class Away:
     def __init__(self, x, belief):
         self.x, self.C, self.arm = np.array(x[:15]), refine.Clear(), P.Arm()
         self.f = sim.finger_points()[::3]
+        m, b = self.arm.m, self.arm.b  # the torque check includes the hand
+        w = P.M_HAND / (P.M_HAND + m.body_mass[b])
+        m.body_ipos[b] = (1 - w) * m.body_ipos[b] + w * np.array([0, 0, 0.14])
+        m.body_mass[b] += P.M_HAND
         self.T0 = np.abs(self.x[7:14]).max() / P.ACC
         self.t = np.arange(0.004, 0.45, 0.006)
         self.empty = P.model()
         self.fly = []
-        for c in pin.COM.values():  # the pin's path without any fingers
+        for c in FELT:  # the pin's path without any fingers
             r, L = sim.throw(self.x, c, belief, refine.TABLE, log=True, fingers=False)
             q = [k for k in L if k[1] is None and k[0] <= r["release"] + r["hit"]]
             T = np.array([k[0] - r["release"] for k in q])

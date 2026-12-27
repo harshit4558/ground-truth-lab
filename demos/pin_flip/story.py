@@ -73,14 +73,10 @@ def carry(a, b, move, seconds=35.0, gap=0.03):
         for k in Q:
             pts = C.points(k, True)
             g = min(
-                np.maximum(np.hypot(*(pts[:, :2] - xy).T) - refine.DISC, pts[:, 2] - refine.TABLE).min()
-                for xy in (sim.TARGET, feel.STAND)
+                np.maximum(np.hypot(*(pts[:, :2] - xy).T) - refine.DISC, pts[:, 2] - h).min()
+                for xy, h in ((sim.TARGET, refine.TABLE), (feel.STAND, feel.TABLE))
             )
-            o += (
-                10 * max(0, gap - g)
-                + 10 * max(0, arm.clearance(k))
-                + 10 * max(0, 0.05 - (pts[:, 2].min() - refine.TABLE + 0.83))
-            )
+            o += 10 * max(0, gap - g) + 10 * max(0, arm.clearance(k)) + 10 * max(0, 0.05 - (pts[:, 2].min() + 0.35))
         return o
 
     rng, t0 = np.random.default_rng(0), time.time()
@@ -221,8 +217,8 @@ def main(fa, fb, out):
             if f["held"] and f["phase"] not in ("look", "reach", "lift"):
                 pts.append(f["pos"] + f["R"][:, 2] * np.linspace(0, 0.2, 20)[:, None])
             q = np.concatenate(pts)
-            for j, xy in enumerate((tgt, feel.STAND)):
-                g[j] = min(g[j], np.maximum(np.hypot(*(q[:, :2] - xy).T) - refine.DISC, q[:, 2] - refine.TABLE).min())
+            for j, (xy, h) in enumerate(((tgt, refine.TABLE), (feel.STAND, feel.TABLE))):
+                g[j] = min(g[j], np.maximum(np.hypot(*(q[:, :2] - xy).T) - refine.DISC, q[:, 2] - h).min())
         print(f"{part}: gap to the target table {100 * g[0]:.1f} cm, to the start table {100 * g[1]:.1f} cm")
     m, geoms = S.m, []
     for g in range(m.ngeom):
@@ -246,6 +242,7 @@ def main(fa, fb, out):
             target=tgt,
             stand=feel.STAND,
             table=refine.TABLE,
+            stand_table=feel.TABLE,
             profile=pin.PROFILE,
             slug=slug,
             slug_size=(pin.SLUG_R, pin.SLUG_H),

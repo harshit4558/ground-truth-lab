@@ -137,7 +137,7 @@ tgt, stand, table = D["target"], D["stand"], D["table"]
 base_z = min((g["v"] @ F[0]["geoms"][g["i"]][1].T + F[0]["geoms"][g["i"]][0])[:, 2].min() for g in D["geoms"])
 floor = min(base_z, 0.0) - 0.35
 RINGW, RINGR = mat("ring white", (0.75, 0.74, 0.70), 0.7), mat("ring red", (0.45, 0.005, 0.01), 0.8)
-for xy, mark in ((tgt, True), (stand, False)):
+for xy, mark, table in ((tgt, True, D["table"]), (stand, False, D.get("stand_table", D["table"]))):
     R0 = 0.10
     put(
         obj("top", *lathe([(0.0001, -0.001), (R0 - 0.002, -0.001), (R0, -0.003), (R0, -0.02), (0.0001, -0.02)]), TOP),
@@ -158,6 +158,7 @@ for xy, mark in ((tgt, True), (stand, False)):
         (*xy, table),
         np.eye(3),
     )
+table = D["table"]
 put(obj("plinth", *lathe([(0.0001, base_z), (0.17, base_z), (0.17, floor)], 4 * 24), LEG), (0, 0, 0), np.eye(3))
 n = 60
 sweep = (
@@ -171,7 +172,11 @@ back = np.array(
 ).T  # x: away from the camera
 v = [(x, y, z) for x, z in sweep for y in (-7, 7)]
 bg = obj("floor", v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(sweep) - 1)], FLOOR)
-mid = np.array([0.24, 0.10, 0]) if not XRAY else np.array([*tgt, 0])
+mid = (
+    np.array([*(float(q) for q in os.environ.get("MID", "0.24,0.10").split(",")), 0])
+    if not XRAY
+    else np.array([*tgt, 0])
+)
 put(bg, mid + [0, 0, floor], back.T)
 
 aim = Vector((*mid[:2], float(os.environ.get("AIMZ", 0.52)))) if not XRAY else Vector((*tgt, table + 0.10))

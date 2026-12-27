@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, X, FPS = 1920, 1080, 1240, 30
 BG, INK, DIM, GRID = (17, 20, 24), (240, 243, 246), (150, 159, 170), (46, 52, 60)
 BLUE, ORANGE, GREEN, RED = (84, 172, 240), (240, 160, 80), (98, 208, 140), (236, 92, 84)
-RATES = dict(right=("70%", "89%"), wrong=("0%", "0%"))
+RATES = dict(right=("67%", "60%"), wrong=("0%", "0%"))
 NAMES = {"look": "looks at it", "reach": "reaches and grasps", "lift": "lifts", "hold": "holds still", "tilt": "tilts", "hold tilted": "holds it tilted",
          "tilt the other way": "tilts the other way", "back": "tilts back", "shake": "shakes", "move": "moves to the start of the throw"}  # fmt: skip
 
@@ -176,7 +176,7 @@ class Film:
             "throw A",
             "A",
             "Pin A, thrown for how it feels",
-            "Target: 67 cm from the arm, set before planning",
+            "Lets go 50 cm from the target, a distance set before planning",
             "It lands standing",
         )
         i0 = a["wrong B"][0]
