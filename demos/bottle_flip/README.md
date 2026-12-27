@@ -69,3 +69,16 @@ flip per case; "landed" = at rest upright 1.2 s after touchdown. Pass mark each 
 
 Limits: these tests only fixed the table's height, not its place; the landing spot moves by about 20 cm between 40 and 44 mm. The grip
 angle in `throw_a.json` is 10 deg off what the fingers can hold; `throw_d.json` has the same bottle motion with a holdable grip.
+
+Turning joint 1 (the arm's base) moves the landing spot without changing the flip: the spots for 40-44 mm lie 0.45-0.50 m from the
+base, so one table can serve them all (not simulated together yet; the arm's distance to the table is still to be checked).
+
+**Feeling the water, repeated with the corrected water** (four bottles: 40.4, 41.3, 42.2, 43.6 mm; the robot knows neither the water nor
+the empty bottle's weight; 25-40 noisy repeats each):
+- Reference simulations on the coarse 4.2 mm grid: typical error 1.2-1.8 mm. On the same 3.2 mm grid as the test bottle, every 2 mm of
+  water: 0.6-1.2 mm, empty bottle 3-5 g. The 95% range held the truth in 45-95% of repeats, so it is too confident for some bottles.
+- Without sensor noise the tilt alone gives the water within 0.15 mm (0.24 mm with other noise settings), but adding the shake moves
+  the answer by up to 1 mm: the splash differs between simulations. Next: more tilting, no use of the shake.
+- With four times as many readings of the same motion, by the end of the tilt: 0.5-0.6 mm (estimate, not simulated as a longer motion).
+- The test bottle and the references come from the same simulator, so a real robot would do worse.
+- Only a 26 g bottle has been thrown; whether the throw must change with the empty bottle's weight is not tested.
