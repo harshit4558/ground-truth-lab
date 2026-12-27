@@ -11,7 +11,7 @@
 > mass centre, which the grid loses, as a rigid motion added before the pressure solve. Same test (40 mm, 13.5 rad/s): 97-100% kept over
 > 0.6 s, was 67% (4.2 mm grid). Turned angle at 0.6 s: 341 deg (4.2 mm grid), 347 (half the time step), 333 (3.2 mm). The total size of
 > the corrections is 0.5-0.7 of the angular momentum, so the splash's details still depend on the grid. Fault 2 is not corrected. Still
-> water and slosh have not been checked again, and no throw has been redone.
+> water and slosh were checked again (weight exact, slosh frequency -0.7%); no throw has been redone.
 >
 > So every landing, and the finding that 0.1 mm of water decides the landing, must be redone after the solver is fixed. The
 > water estimate comes from slow handling, where the solver matched slosh theory within 3%, but it uses the same solver for the
