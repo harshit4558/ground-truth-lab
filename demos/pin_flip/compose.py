@@ -140,9 +140,9 @@ class Film:
                 a, b = q[-1]
                 r = 9 if g["chosen"] else 5
                 d.ellipse([a - r, b - r, a + r, b + r], fill=(*c, 255))
-        for k, (c, t) in enumerate(((GREEN, "would land"), (RED, "would miss or fall"), (INK, "chosen"))):
-            d.line([(36 + 190 * k, 146), (72 + 190 * k, 146)], fill=c, width=6)
-            d.text((82 + 190 * k, 146), t, font=font(22), fill=INK, anchor="lm")
+        for k, c, t in ((0, GREEN, "would land"), (190, RED, "would miss or fall"), (450, INK, "chosen")):
+            d.line([(36 + k, 146), (72 + k, 146)], fill=c, width=6)
+            d.text((82 + k, 146), t, font=font(22), fill=INK, anchor="lm")
 
     # timeline: list of drawing jobs
     def timeline(self):
