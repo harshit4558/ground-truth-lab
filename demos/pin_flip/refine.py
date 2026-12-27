@@ -14,7 +14,7 @@ import plan
 import sim
 from plan import P
 
-DIST, TABLE, DISC = 0.675, 0.48, 0.10  # target distance from the arm, table height and radius (m)
+DIST, TABLE, DISC = 0.67, 0.48, 0.10  # target distance from the arm, table height and radius (m)
 CLEAR = 0.015
 G1 = np.radians(135)  # the pin's direction in the fingers
 ARM = {}
@@ -116,7 +116,7 @@ class Clear:
         return out
 
 
-def main(start, com, sd, seconds, out, workers=6, n=60, lam=12):
+def main(start, com, sd, seconds, out, workers=4, n=100, lam=12):
     T = json.load(open(start))
     x = np.array(T["x"][:15])
     x[6] += (x[14] - G1 + np.pi) % (2 * np.pi) - np.pi
@@ -130,12 +130,12 @@ def main(start, com, sd, seconds, out, workers=6, n=60, lam=12):
         return 9.0 if r is None else r["pen"]
 
     def score(p, xy, x):
-        return p - 8 * max(0, abs(np.hypot(*xy) - DIST) - 0.004) - 15 * max(0, CLEAR - clear.gap(x, xy))
+        return p - 8 * max(0, abs(np.hypot(*xy) - DIST) - 0.003) - 15 * max(0, CLEAR - clear.gap(x, xy))
 
     with Pool(workers) as pool:
         p, xy = one((x, com, sd, range(n)))
         best, sig, t0 = score(p, xy, x), 0.02, time.time()
-        first, gen = p, 0
+        first, gen, tried = p, 0, []
         while time.time() - t0 < seconds:
             C = []
             while len(C) < lam:
@@ -147,11 +147,12 @@ def main(start, com, sd, seconds, out, workers=6, n=60, lam=12):
             F = [score(*r, y) for r, y in zip(R, C, strict=True)]
             i = int(np.argmax(F))
             gen += 1
+            tried += [dict(x=y.tolist(), lands=float(r[0])) for y, r in zip(C, R, strict=True)]
             if F[i] > best:
                 x, best, p, xy, sig = C[i], F[i], *R[i], min(sig * 1.15, 0.04)
             else:
                 sig = max(sig * 0.85, 0.001)
-    json.dump(dict(x=x.tolist(), com=com, sd=sd, table=TABLE, target=xy.tolist(), tuned=p), open(out, "w"))
+    json.dump(dict(x=x.tolist(), com=com, sd=sd, table=TABLE, target=xy.tolist(), tuned=p, tried=tried), open(out, "w"))
     print(
         f"{out.split('/')[-1]}: {gen} rounds, lands {first:.2f} -> {p:.2f} in the tuning set, target {np.hypot(*xy):.3f} m at {np.degrees(np.arctan2(*xy[::-1])):.0f} deg, table gap {100 * clear.gap(x, xy):.1f} cm",
         flush=True,

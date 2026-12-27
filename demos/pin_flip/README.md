@@ -11,25 +11,78 @@ error is not tested. Nothing here uses the faulty water solver in `../bottle_fli
 
 Feeling (`feel.py`): lift, tilt both ways, shake; wrist force and torque with assumed noise (0.2 N, 0.010 N m, constant offsets). The
 estimator knows the outside and its own motion, not the weight, balance point or inertia. 40 repeats per pin: typical error about 0.5 mm.
-In the video the pins are felt as 60.7 mm (true 60) and 90.4 mm (true 90).
+In the video the pins are felt as 60.7 mm (true 60) and 90.5 mm (true 90); the throws were planned for 60.7 and 90.4 mm.
+This is a best case: the first review measured 2-3 mm errors with a 3% torque scale error, sensor drift or a 2 mm grip error.
 
-Throwing (`sim.py`, round 20 cm tabletop, 200 throws each with random errors not used in tuning; throws planned from the felt values):
+The simulated readings come from the same equations the estimator fits, with the arm's motion known exactly and the hand's own weight
+removed, so this shows consistency, not robustness. The noise level assumes a separate force sensor at the wrist.
+
+**What the robot is told:** how the pins are built (300 g in total, a 200 g steel weight of known size on the axis). It feels only where
+the weight sits; the inertia used for planning follows from that. The inertia it feels directly is about 25-30% too low and is not used.
+
+Throwing (`trials.py`, solid fingers, round 20 cm tabletop, 200 throws each, random errors not used in tuning):
 
 | | pin A | pin B |
 |---|---|---|
-| throw planned for A | 145/200 stand | 0/200 |
-| throw planned for B | 7/200 | 144/200 |
+| throw planned for A | 139/200 stand (70%) | 0/200 |
+| throw planned for B | 0/200 | 178/200 (89%) |
 
-An earlier set of 200 on an endless table gave 134, 138, 10 and 0. The video shows the throws without random errors; all three
-outcomes (A stands, B falls with A's throw, B stands with its own) are what those runs gave.
+The second review repeated the table on other seeds: own throws 342/500 (A) and 179/200 (B), swapped 0/200 and 0/200.
+No pin touched a finger after the first 10 ms. Landings are 0.4-0.6 cm from the target centre on average.
+The video shows these throws without random errors; A stands, B falls with A's throw, B stands with its own.
+
+How the rates change (own throw on own pin):
+
+| changed (bounce: 200 throws at 0.1, 60 at the others; rows of 40 are uncertain by about 15 points) | A | B |
+|---|---|---|
+| bounce setting 0 / 0.1 / 0.2 / 0.3 (measured rebound about 0.15 / 0.25 / 0.33 / 0.40) | 83 / 70 / 45 / 17% | 88 / 89 / 85 / 70% |
+| each finger opens at 0.05 / 0.1 / 0.2 / 0.3 m/s (of 40) | 0 / 26 / 26 / 26 | 0 / 33 / 33 / 33 |
+| release 5 ms early / late (of 40) | 24 / 2 | 3 / 27 |
+| half the time step (of 40) | 24 | 33 |
+| true balance point 3 mm lower / higher (of 40) | 27 / 28 | 18 / 30 |
 
 ## Limits
 
-- Assumed, not measured: friction 0.5 +- 0.05, bounce about 0.25, rolling resistance 0.5 mm, and the random errors (release time 2 ms,
-  joints 0.0015 rad, grip height 1 mm). Other values change the rates.
-- The grip is rigid and opens at once; the fingers' opening is drawn. Contact between the leaving pin and the fingers is not simulated.
-- Reaching and carrying are planned motions; feeling, throwing, flight and landing are simulated. Motors stay below 40% of their limits.
-- Checks: 99.99% of the angular momentum is kept in flight; the fast check used for tuning gave the full simulation's verdict in 30 of 30.
+- Assumed, not measured: friction 0.5 +- 0.05, bounce setting 0.1 +- 0.05, rolling resistance 0.5 mm, and the random errors (release
+  time 2 ms, joints 0.0015 rad, grip height 1 mm).
+- The gripper is idealised: rigid grip, then each finger opens at 0.3 m/s. A Panda-era data sheet (2018) gives 0.05 m/s for the Franka
+  hand, and at that speed **both throws fail**. The pin turning between the fingers before release is not modelled.
+- Planning is offline and takes minutes. Position, speed, acceleration and torque limits hold in all filmed motion (torque at most 60%,
+  second review). Jerk and torque-rate limits are not met: acceleration jumps by up to 17 rad/s2 and torque by up to 31 N m at release.
+  The torque check inside `away.py` leaves out the hand's mass.
+- The random errors assume that the average bounce and friction are known exactly. Pin A's throw is the fragile one.
+- The pin turns by about 180 degrees in free flight (182 A, 187 B); the arm does the rest. It is a half-turn, not a full flip.
+- Reaching and carrying are planned motions; feeling, throwing, flight and landing are simulated. After release the arm follows its
+  planned path exactly; the pin can bounce off the fingers but does not push the arm.
+- The green and red paths in the video are 14 throws the tuner really tried, picked at random, shown before the final small aim change.
 
-Files: `pin.py`, `land_map.py`, `plan.py` (search), `refine.py` (tuning on landings), `feel.py`, `sim.py`, `story.py`, `texture.py`,
-`render.py` (Blender), `compose.py` (layout). Arm limits and models come from `../bottle_flip`.
+## Target and planning
+
+The target (67 cm from the arm, 53 degrees) is fixed in `sim.py`. `plan.py` started from random throws with the felt balance points;
+the landing maps it uses as a guide were made at the true 60 and 90 mm,
+with the earlier contact model. `refine.py` tunes on landings with random errors (seeds
+10,000-10,099), `away.py` turns the throw to the target and picks the arm's motion after release so that it
+clears the flight of both pins at their true balance points (this does not change the pin's path), `trials.py` tests on seeds from 70,000.
+
+## Review record (2026-12-27)
+
+A first independent review of an earlier version reproduced its table and found the physics sound, but found these faults:
+
+- Pin B passed through a finger after release. Fixed: fingers are solid in `sim.py`, and `away.py` keeps the hand clear.
+- The target was computed from the landings, although the video said it was chosen first. Fixed: it is now fixed before planning.
+- The drawn "tried" throws were random changes, not real candidates. Fixed.
+- Dependence on bounce, finger speed and sensor errors was missing. Added above; the video names the idealised gripper and
+  sensor, the finger speed, and the assumed bounce and friction.
+
+While fixing these, a further fault was found: MuJoCo's disc-on-disc contact was unreliable for nearly flat landings on the round
+tabletop. The base edge is now 48 small balls: same verdict on round table and endless plane in 400 of 400 drops, and 390 of 400
+against the former solid base on the plane. Older tables in the git history used the earlier models.
+
+A second independent review (fresh reviewer, final version) reproduced the table, found limits, clearances, release, contact model and
+continuity of the filmed motion sound, and asked for no new frames. It asked for these text changes, all made: say that the throws fail
+at the real hand's speed, say what the robot is told about the pins, correct the torque figure (55% was wrong), rename the plotted
+torque, call the drawn paths final adjustments, and disclose the use of true values in `away.py`. Left as is: the drawn neck overlaps
+the drawn fingers by up to 1 mm while held.
+
+Files: `pin.py`, `land_map.py`, `plan.py` (search), `refine.py` (tuning), `away.py`, `feel.py`, `sim.py`, `trials.py`, `sensitivity.py`,
+`story.py`, `texture.py`, `render.py` (Blender), `compose.py` (layout). Arm limits and models come from `../bottle_flip`.

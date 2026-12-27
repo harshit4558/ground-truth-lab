@@ -40,10 +40,20 @@ def props(com):
     return dict(m=M, com=com, It=t, Ia=Ia + M_SLUG * SLUG_R**2 / 2, slug=zs)
 
 
+RIM_R, RIM_N = (
+    0.0005,
+    48,
+)  # the edge of the base as small balls: exact contact with any table (disc on disc is not, when nearly flat)
+
+
+def rim():
+    a = 2 * np.pi * np.arange(RIM_N) / RIM_N
+    return (PROFILE[0, 1] - RIM_R) * np.stack([np.cos(a), np.sin(a)], 1)
+
+
 def body_xml(p, name="pin"):
     """Free body with its origin at the centre of the base."""
-    P = PROFILE
-    g = [f'<geom type="cylinder" size="{P[0, 1]} 0.004" pos="0 0 0.004" class="pin"/>']
+    g = [f'<geom type="sphere" size="{RIM_R}" pos="{x:.6f} {y:.6f} {RIM_R}" class="pin"/>' for x, y in rim()]
     g += ['<geom type="ellipsoid" size="0.035 0.035 0.061" pos="0 0 0.0645" class="pin"/>']
     g += ['<geom type="capsule" size="0.013" fromto="0 0 0.11 0 0 0.165" class="pin"/>']
     g += ['<geom type="ellipsoid" size="0.019 0.019 0.024" pos="0 0 0.176" class="pin"/>']

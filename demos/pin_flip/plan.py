@@ -133,8 +133,9 @@ def evaluate(arm, chance, x, com, dist, table, full=False):
 
 def search(com, seed, seconds, dist, table, start=()):
     rng, arm, chance = np.random.default_rng(seed), P.Arm(), Chance(com)
-    lo = np.r_[P.QMIN + 0.1, -P.VMAX, -np.pi, 0.0]
-    hi = np.r_[P.QMAX - 0.1, P.VMAX, np.pi, 0.6]
+    grip = np.radians(135)  # the fingers close across the pin
+    lo = np.r_[P.QMIN + 0.1, -P.VMAX, grip, 0.0]
+    hi = np.r_[P.QMAX - 0.1, P.VMAX, grip, 0.6]
     ev = lambda x: evaluate(arm, chance, x, com, dist, x[15] if table is None else table)  # noqa: E731
     best, t0 = (-1e9, None), time.time()
     while time.time() - t0 < seconds:

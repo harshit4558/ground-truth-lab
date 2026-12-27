@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, X, FPS = 1920, 1080, 1240, 30
 BG, INK, DIM, GRID = (17, 20, 24), (240, 243, 246), (150, 159, 170), (46, 52, 60)
 BLUE, ORANGE, GREEN, RED = (84, 172, 240), (240, 160, 80), (98, 208, 140), (236, 92, 84)
-RATES = dict(right=("72%", "72%"), wrong=("4%", "0%"))
+RATES = dict(right=("70%", "89%"), wrong=("0%", "0%"))
 NAMES = {"look": "looks at it", "reach": "reaches and grasps", "lift": "lifts", "hold": "holds still", "tilt": "tilts", "hold tilted": "holds it tilted",
          "tilt the other way": "tilts the other way", "back": "tilts back", "shake": "shakes", "move": "moves to the start of the throw"}  # fmt: skip
 
@@ -52,7 +52,7 @@ class Film:
         I = self.D["info"][who]  # noqa: E741
         n = int(np.searchsorted(I["t"], now))
         x0, x1, y0, y1 = X + 80, W - 36, 512, 640
-        d.text((X + 32, 468), "Wrist torque (N·m)", font=font(22, True), fill=INK)
+        d.text((X + 32, 468), "Simulated torque at the grip (N·m)", font=font(22, True), fill=INK)
         tq = np.linalg.norm(I["wrench"][:, 3:], axis=1)
         k = 10
         m = len(tq) // k
@@ -104,11 +104,16 @@ class Film:
         d.rectangle([0, H - 76, X - 3, H], fill=(*BG, 170))
         d.text(
             (36, H - 62),
-            "Physics simulation, Franka FR3 arm. The robot plans in a physics simulator,",
+            "Physics simulation. Franka FR3 arm, idealised gripper and force sensor. Throws are planned offline in a",
             font=font(19),
             fill=INK,
         )
-        d.text((36, H - 36), "not in a learned world model. Example throws, chosen from many.", font=font(19), fill=INK)
+        d.text(
+            (36, H - 36),
+            "physics simulator, not by a learned world model. Shown without random errors; success rates at the end.",
+            font=font(19),
+            fill=INK,
+        )
         d.text((X + 18, 404), "Close-up", font=font(22, True), fill=INK)
         self.panel(d, who, now)
         d.text((W - 30, 1040), "Ground Truth Lab", font=font(22, True), fill=INK, anchor="ra")
@@ -171,7 +176,7 @@ class Film:
             "throw A",
             "A",
             "Pin A, thrown for how it feels",
-            "Target: 67 cm from the arm, chosen before it touched the pin",
+            "Target: 67 cm from the arm, set before planning",
             "It lands standing",
         )
         i0 = a["wrong B"][0]
@@ -197,7 +202,12 @@ class Film:
         if kind == "ghost":
             i, who, u = x
             im, d = self.base(
-                i, who, 99, f"Pin {who}: which throw?", "The robot tries throws in its simulator", "paused"
+                i,
+                who,
+                99,
+                f"Pin {who}: which throw?",
+                "Some of the final adjustments tried in its simulator",
+                "paused",
             )
             self.ghosts(d, who, u)
             return im
@@ -223,12 +233,17 @@ class Film:
         v = X + 48
         if u > 2.4:
             d.text((v, 70), "How often it lands standing", font=font(32, True), fill=INK)
-            d.text((v, 116), "200 throws each, with small random errors", font=font(22), fill=DIM)
-            d.text((v + 330, 182), "Pin A", font=font(26, True), fill=INK, anchor="ma")
-            d.text((v + 500, 182), "Pin B", font=font(26, True), fill=INK, anchor="ma")
+            d.text(
+                (v, 116),
+                "In simulation: 200 throws each, small random\nerrors, assumed bounce and friction",
+                font=font(22),
+                fill=DIM,
+            )
+            d.text((v + 330, 206), "Pin A", font=font(26, True), fill=INK, anchor="ma")
+            d.text((v + 500, 206), "Pin B", font=font(26, True), fill=INK, anchor="ma")
             for y, name, key, c in (
-                (240, "Throw for this pin", "right", GREEN),
-                (322, "Other pin's throw", "wrong", RED),
+                (262, "Throw for this pin", "right", GREEN),
+                (340, "Other pin's throw", "wrong", RED),
             ):
                 d.text((v, y + 10), name, font=font(25), fill=INK)
                 for q, dx in zip(RATES[key], (330, 500), strict=True):
@@ -236,14 +251,14 @@ class Film:
         if u > 4.6:
             d.text(
                 (v, 470),
-                "Objects have\nhidden physics.\nA robot can feel it,\nthen act on it.",
+                "Objects have\nhidden physics.\nA robot could feel it,\nthen act on it.",
                 font=font(46, True),
                 fill=INK,
                 spacing=14,
             )
             d.text(
-                (v, 760),
-                "Next: replace the simulator with a\nlearned world model. Not built yet.",
+                (v, 750),
+                "Next: replace the simulator with a\nlearned world model. Not built yet.\n\nNeeds a faster gripper: at the listed\nspeed of Franka's hand, both throws fail.",
                 font=font(28),
                 fill=DIM,
                 spacing=10,

@@ -17,17 +17,17 @@ from plan import P
 
 FPS = 60
 OPEN, SHUT = 0.040, 0.0135
-LOOK, REACH, CLOSE, MOVE, REST = 0.7, 1.5, 0.4, 1.9, 0.3
-BEARING = np.radians(53)
+LOOK, REACH, CLOSE, REST = 0.7, 1.5, 0.4, 0.3
+MOVE = dict(A=1.9, B=3.4)  # s, from the end of the feeling to the start of the throw
 
 
 def turn(T):
-    """Turn joint 1 so that both throws share one target; everything else stays the same."""
+    """Turn joint 1 so that the throw points at the target; everything else stays the same."""
     x, xy = np.array(T["x"]), np.array(T["target"])
-    d = BEARING - np.arctan2(xy[1], xy[0])
+    d = np.arctan2(*sim.TARGET[::-1]) - np.arctan2(xy[1], xy[0])
     x[0] += d
     c, s = np.cos(d), np.sin(d)
-    return dict(T, x=x, target=np.array([[c, -s], [s, c]]) @ xy)
+    return dict(T, x=x, target0=T["target"], target=np.array([[c, -s], [s, c]]) @ xy)
 
 
 class Scene:
@@ -50,6 +50,57 @@ class Scene:
 
 def pick(L, t):
     return L[int(np.argmin(np.abs(np.array([q[0] for q in L]) - t)))]
+
+
+def carry(a, b, move, seconds=35.0, gap=0.03):
+    """The move from joint pose a to b with a smooth detour w, clear of both tables and of the arm itself, within limits."""
+    import time
+
+    C, arm, u = refine.Clear(), P.Arm(), np.linspace(0, 1, 25)
+    line, bump = a + (b - a) * np.array([feel.smooth(v) for v in u])[:, None], 64 * u**3 * (1 - u) ** 3
+    fine = np.linspace(0, 1, 400)
+    base, fb = np.array([feel.smooth(v) for v in fine]), 64 * fine**3 * (1 - fine) ** 3
+
+    def bad(w):  # 0 when everything is satisfied
+        Q = line + bump[:, None] * w
+        q = a + (b - a) * base[:, None] + fb[:, None] * w
+        v = np.gradient(q, fine, axis=0) / move
+        acc = np.gradient(v, fine, axis=0) / move
+        o = max(0, 0.05 - np.minimum(P.QMAX - q, q - P.QMIN).min()) + 0.1 * max(0, np.abs(acc).max() - P.ACC)
+        for i in range(0, 400, 20):
+            lo, up = P.speed_limits(q[i])
+            o += max(0, (v[i] - 0.95 * up).max(), (0.95 * lo - v[i]).max())
+        for k in Q:
+            pts = C.points(k, True)
+            g = min(
+                np.maximum(np.hypot(*(pts[:, :2] - xy).T) - refine.DISC, pts[:, 2] - refine.TABLE).min()
+                for xy in (sim.TARGET, feel.STAND)
+            )
+            o += (
+                10 * max(0, gap - g)
+                + 10 * max(0, arm.clearance(k))
+                + 10 * max(0, 0.05 - (pts[:, 2].min() - refine.TABLE + 0.83))
+            )
+        return o
+
+    rng, t0 = np.random.default_rng(0), time.time()
+    w = best = np.zeros(7)
+    f = fbest = bad(w)
+    sig = 0.5
+    while fbest > 0 and time.time() - t0 < seconds:
+        y = w + sig * rng.normal(size=7) * (rng.random(7) < 0.5)
+        g = bad(y)
+        if g < f:
+            w, f, sig = y, g, min(1.3 * sig, 0.8)
+        else:
+            sig *= 0.97
+        if f < fbest:
+            best, fbest = w, f
+        if sig < 0.02:
+            w = rng.normal(size=7) * 0.8
+            f, sig = bad(w), 0.5
+    print("move to the throw: detour", best.round(2), "remaining violation", round(fbest, 4))
+    return best
 
 
 def feeling(S, part, pin_name, path, start, seed):
@@ -80,9 +131,12 @@ def feeling(S, part, pin_name, path, start, seed):
     # carry the pin to where the throw begins
     m = refine.sim.arm(c, pin.HOLD, feel.GRIP)
     d = mujoco.MjData(m)
-    a, b = L[-1][1], start
-    for u in np.arange(0, MOVE + REST, 1 / FPS):
-        d.qpos[:] = a + (b - a) * feel.smooth(u / MOVE)
+    a, b = np.array(L[-1][1]), np.array(start)
+    move = MOVE[pin_name]
+    w = carry(a, b, move)
+    for u in np.arange(0, move + REST, 1 / FPS):
+        v = min(u / move, 1)
+        d.qpos[:] = a + (b - a) * feel.smooth(v) + 64 * v**3 * (1 - v) ** 3 * w
         mujoco.mj_kinematics(m, d)
         i = m.body("pin").id
         S.add(part, t0 + path.T + u, d.qpos, d.xpos[i], d.xmat[i].reshape(3, 3), SHUT, True, phase="move", feel=path.T)
@@ -102,7 +156,7 @@ def throwing(S, part, pin_name, T, disc):
             q,
             k[2],
             k[3],
-            SHUT + (OPEN - SHUT) * np.clip((u - rel) / 0.05, 0, 1),
+            min(SHUT + sim.OPEN_SPEED * max(u - rel, 0), OPEN),
             k[1] is not None,
             phase="throw" if u < rel else "flight",
             feel=99.0,
@@ -111,14 +165,11 @@ def throwing(S, part, pin_name, T, disc):
 
 
 def ghosts(T, n=14, seed=3):
-    """Other throws tried in the robot's simulator, with the balance point it felt: path of the balance point, landed or not."""
+    """Throws the planner really tried while tuning, simulated with the balance point it felt; the chosen one comes first."""
     rng, out = np.random.default_rng(seed), []
-    scale = np.r_[P.QMAX - P.QMIN, 2 * P.VMAX] / 2
-    for i in range(n + 1):
-        x = np.array(T["x"], float)
-        if i:
-            x[:14] += 0.012 * scale * rng.normal(size=14) * (rng.random(14) < 0.5)
-        r, L = sim.throw(x, T["com"], T["com"], T["table"], log=True)
+    pick = rng.permutation(len(T["tried"]))[:n]
+    for i, x in enumerate([T["x"]] + [turn(dict(T, x=T["tried"][k]["x"], target=T["target0"]))["x"] for k in pick]):
+        r, L = sim.throw(x, T["com"], T["com"], T["table"], log=True, fingers=i == 0)
         A = np.array(
             [k[2] + k[3][:, 2] * T["com"] for k in L if k[0] <= r["release"] + r["hit"] + 0.02 and k[1] is None][::4]
         )
@@ -129,7 +180,7 @@ def ghosts(T, n=14, seed=3):
 def main(fa, fb, out):
     TA, TB = turn(json.load(open(fa))), turn(json.load(open(fb)))
     S, info = Scene(), {}
-    tgt = (TA["target"] + TB["target"]) / 2
+    tgt = sim.TARGET
     path = feel.Path(sim.ref(TA["x"], 0)[0])
     info["A"] = feeling(S, "feel A", "A", path, sim.ref(TA["x"], 0)[0], 0)
     info["throw A"] = throwing(S, "throw A", "A", TA, tgt)
@@ -148,6 +199,8 @@ def main(fa, fb, out):
         print(
             k,
             "stands" if r["stands"] else "falls",
+            "touched a finger:",
+            r["touch"],
             "at",
             r["xy"].round(3),
             f"{np.hypot(*r['xy']):.3f} m, motors {100 * r['peak']:.0f}%",
