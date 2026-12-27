@@ -182,9 +182,10 @@ class Bottle:
             )
         return self._cp
 
-    def free(self, dt, table=None, mu=0.35, k=1e5, c=50.0, gravity=G):
+    def free(self, dt, table=None, mu=0.35, k=5e3, c=18.0, gravity=G):
         """The bottle flies or stands on a table at height `table`. Contact: springs with damping and friction, implicit in
-        time and solved together with the water. k, c (per point) and mu are assumed values, not measured."""
+        time and solved together with the water. Per point: k from patent press tests of 500 ml bottles; c chosen so that the
+        lowest point keeps about 0.2 of its speed, as filmed in real flips (arXiv 2502.12946, fig. 5a). mu is assumed."""
         R = self.R
         g = R.T @ np.array([0, 0, -gravity])
         v, om, L = self.v.copy(), self.om.copy(), self.I * self.om

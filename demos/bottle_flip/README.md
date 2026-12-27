@@ -104,3 +104,19 @@ bottles 1-2 deg from upright fell, one 21 deg short stayed up. Cause: the contac
   (how often it stays up when dropped with a small lean, and how high it bounces). **Until then no landing here, including the
   clip `runs/video/bottle-flip-landed.mp4`, should be shown as realistic.** Flights are not affected.
 - `pebbles.py` has its own assumed contact values and needs the same check.
+
+### Contact matched to filmed flips (2026-12-27, night)
+
+- Source: arXiv 2502.12946 (over 200 filmed flips, 400 frames/s): at 0.3-0.33 full the lowest point keeps about 0.2 of its speed
+  (fig. 5a); flips that stood touched down from about 33 deg short to 2 deg past upright (fig. 5b, read off the plot).
+- Rule fixed before running: damping is chosen only from that bounce ratio; landing angles are the test. Result: 5e3 N/m and
+  18 N s/m per point, now the default in `bottle.py`. The spring value comes from the press tests above; friction is still assumed.
+- Test (`runs/bottle_flip/scripts/real_match.py`, 55 mm water, 2.5 m/s down, 0.5 m/s sideways, 7 rad/s): stands at -20, -10 and
+  0 deg; falls at -45, -33, -28, +5, +12, +20, +30. Real bottles also stand at -28 (public video) and about -33, so the match is partial and
+  the simulated bottle is harder to land there. Water starts level in this test, not spread out as after a real flip. The -20 deg
+  case was also the one used to choose the damping.
+- Low throw `low_a`, 3.2 mm grid, tables 0.27/0.28/0.29 m: 50 mm water landed 9 of 9 (wrist -2, 0, +2). 115 mm landed 2 of 3 at
+  wrist +4 (the third was still rocking at 5 deg) and 0 of 9 at 0, +6 and +8: too narrow. Swapped: the 115 mm bottle fell 3 of 3 with
+  wrist 0; the 50 mm bottle landed 1 of 3 with wrist +6.
+- `pebbles.py` now uses the same force law per point (small time step on the table). No filmed pebble flips were found to check it.
+- `bottle-flip-landed.mp4` still uses the old contact and should not be shown.

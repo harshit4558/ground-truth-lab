@@ -7,7 +7,7 @@ import throw as T
 from bottle import G, Bottle, rot_quat
 
 
-def drop(tilt, fall, side=0.0, spin=0.0, c=50.0, k=1e5, mu=0.35, fill=0.045, h=0.0042, T_end=0.45):
+def drop(tilt, fall, side=0.0, spin=0.0, c=18.0, k=5e3, mu=0.35, fill=0.045, h=0.0042, T_end=0.45):
     b = Bottle(fill, h=h)
     vol = b.volume0
     b.quat = rot_quat([0, np.radians(tilt), 0])

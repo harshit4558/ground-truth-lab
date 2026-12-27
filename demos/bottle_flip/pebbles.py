@@ -15,6 +15,7 @@ import plan_throw as P
 from bottle import PROFILE, SHELL_MASS, WALL, G, shell_inertia
 
 DT = 5e-4
+FINE = 8e-5  # time step while the bottle touches the table
 MU_TABLE = float(os.environ.get("MU", 0.35))  # as for the water bottle
 PANELS, THICK = 20, 0.004
 ROCK = 2600.0  # kg/m3
@@ -80,7 +81,7 @@ def bottle_xml(count, seed=0, profile=PROFILE):
 <default class="stone"><geom type="ellipsoid" contype="2" conaffinity="3" density="{ROCK}" friction="0.5 0.002 0.0001"
  solref="0.0025 1"/></default></default>
 <worldbody><body name="table" mocap="true" pos="0 0 -5"><geom name="table" type="box" size="3 3 0.02" pos="0 0 -0.02"
- contype="4" conaffinity="0" friction="{MU_TABLE} 0.002 0.0001"/></body>
+ contype="0" conaffinity="0" friction="{MU_TABLE} 0.002 0.0001"/></body>
 <body name="hand" mocap="true"/>
 <body name="bottle"><freejoint/><inertial pos="0 0 0" mass="{SHELL_MASS}" diaginertia="{I}"/>{"".join(g)}</body>
 {layers}</worldbody>
@@ -119,6 +120,8 @@ class Pebbles:
         self.d = mujoco.MjData(self.m)
         self.b = self.m.body("bottle").id
         self.va = self.m.jnt_dofadr[self.m.body_jntadr[self.b]]
+        skin = (self.m.geom_bodyid == self.b) & (self.m.geom_type == mujoco.mjtGeom.mjGEOM_SPHERE)
+        self.pts = self.m.geom_pos[skin].copy()
         self.stones = np.arange(self.b + 1, self.m.nbody)
         self.load = float(self.m.body_mass[self.b :].sum())
         self.p0, self.R0 = self.s.pose(0)
@@ -226,15 +229,40 @@ class Pebbles:
             0
         )
 
-    def land(self, state, z, settle=1.2):
+    def press(self, z, k=5e3, c=18.0):
+        """Table force on the shell: the same spring, damping and friction per point as `Bottle.free` (matched to filmed
+        flips of water bottles). Explicit, so it needs the small time step `FINE`."""
+        d = self.d
+        R = self.R
+        r = self.pts @ R.T
+        pen = z - (d.xpos[self.b] + r)[:, 2]
+        d.xfrc_applied[self.b] = 0
+        hit = pen > 0
+        if not hit.any():
+            return
+        r, v, w = r[hit], d.qvel[self.va : self.va + 3], R @ d.qvel[self.va + 3 : self.va + 6]
+        u = v + np.cross(w, r)
+        fn = np.maximum(0.0, k * pen[hit] - c * u[:, 2])
+        f = np.minimum(MU_TABLE * fn / np.maximum(np.hypot(u[:, 0], u[:, 1]), 1e-9), c)
+        F = np.stack([-f * u[:, 0], -f * u[:, 1], fn], 1)
+        d.xfrc_applied[self.b] = np.r_[F.sum(0), np.cross(r, F).sum(0)]
+
+    def land(self, state, z, settle=0.8):
         mujoco.mj_setState(self.m, self.d, state, mujoco.mjtState.mjSTATE_INTEGRATION)
         self.d.mocap_pos[0] = [0, 0, z]
         up = 1.0
-        for _ in range(int(settle / DT)):
+        low = []
+        self.m.opt.timestep = FINE
+        for _ in range(int(settle / FINE)):
+            low.append((self.d.xpos[self.b] + self.pts @ self.R.T)[:, 2].min())
+            self.press(z)
             mujoco.mj_step(self.m, self.d)
             up = self.R[2, 2]
             if up < 0.35:
                 break
+        self.d.xfrc_applied[self.b] = 0
+        self.m.opt.timestep = DT
+        self.low = np.array(low) - z
         w = float(np.linalg.norm(self.d.qvel[self.va + 3 : self.va + 6]))
         tilt = float(np.degrees(np.arccos(np.clip(up, -1, 1))))
         return dict(tilt=tilt, spin=w, landed=bool(tilt < 4 and w < 1.0))
@@ -266,7 +294,7 @@ if __name__ == "__main__":
                 if abs(k) < 60:
                     r = b.land(S[i][4], Z[i])
                     out.append(
-                        f"  table {z:.2f}: {A[i]:.0f} deg turned ({k:+.0f}), spin {S[i][3]:.1f} -> tilt {r['tilt']:.0f} {'LANDED' if r['landed'] else 'fell'}"
+                        f"  table {z:.2f}: {A[i]:.0f} deg turned ({k:+.0f}), spin {S[i][3]:.1f} -> hop {b.low.max() * 1e3:.0f} mm, sinks {-b.low.min() * 1e3:.1f}, tilt {r['tilt']:.0f} {'LANDED' if r['landed'] else 'fell'}"
                     )
     out.append(f"  total {time.time() - t0:.0f} s")
     print("\n".join(out), flush=True)
