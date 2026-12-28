@@ -7,7 +7,7 @@ Revision notes, filled in one task at a time. The full plan is in [`20_CONTEXTWO
 | # | Task | Hidden thing | Notes |
 |---|---|---|---|
 | 1 | Speed | How far the dot moves per command | [Done](#task-1-speed) |
-| 2 | Action delay | How late the dot reacts | To do |
+| 2 | Action delay | How late the dot reacts | [Done](#task-2-action-delay) |
 | 3 | Door | Whether the door lets the dot through | To do |
 | 4 | Portal exit | Which exit the portal leads to | To do |
 | 5 | Pusher displacement | How far the pusher moves per command | To do |
@@ -152,3 +152,99 @@ We have not opened the Speed data yet. The facts above come from the authors' se
 - How long each training clip is.
 - How varied the commands really are.
 - Which speeds the practice exam uses.
+
+---
+
+## Task 2: Action delay
+
+### Quick revision
+- The same dot and two rooms as Speed, but now the dot **reacts late**, like lag in a video game.
+- The secret is the lag: **0 to 10 steps**. The dot's speed is the same in every clip.
+- **1 step = 1 command.** A picture is taken every 5 steps, on a fixed clock. It does not wait for the dot.
+- A late dot has not gone as far when the picture is taken. **Missing distance = lag.**
+- The model watches **7 pictures** and predicts the **8th**.
+- After 5 presses: **distance = 5 - lag**, never below 0.
+- A question scores a point if the guess is **closest to the true ending**.
+- Best known result: 100 % accuracy, 0.006 NRE. We can only tie the accuracy and try to beat the NRE.
+
+### What the lag does
+Commands wait in a queue. With a lag of 3, each one happens 3 steps later, in the same order. None are lost.
+
+If I press right and then switch to up, a late dot keeps going right for a while and overshoots the turn. That waiting time is the action delay.
+
+### How a picture shows the lag
+Example with made-up distances: I press up 5 times, then nothing. Each press moves the dot 1.
+
+| Step | Command | Dot with no lag | Dot with lag 2 |
+|---|---|---|---|
+| 0 | | **Picture 1: at 0** | **Picture 1: at 0** |
+| 1 | up | 1 | waiting |
+| 2 | up | 2 | waiting |
+| 3 | up | 3 | 1 |
+| 4 | up | 4 | 2 |
+| 5 | up | **Picture 2: at 5** | **Picture 2: at 3** |
+
+The late dot is 2 short, so its lag is 2. For lags above 5, Picture 2 shows no movement, so the model needs the later pictures. That is the likely reason this task gives 7 pictures and not 3.
+
+### What data we get
+
+| Pile | What is in it |
+|---|---|
+| Training | 5,120 scenes x 11 lags = 56,320 clips |
+| Ordinary clips | The same 10,000 two-room clips as in Speed |
+| Test (real exam) | 300 new scenes x 11 lags = 3,300 questions |
+
+**One scene = 11 clips.** They have the same starting point and the same commands. Only the lag changes.
+
+> Pic 1 → 5 cmds → Pic 2 → 5 cmds → ... → Pic 7 (now) → 5 cmds → Pic 8 = ?
+
+The model sees the pictures and commands. It never sees the lag.
+
+### Training and exam
+1. The model watches pictures 1 to 7 and the commands.
+2. It guesses picture 8.
+3. **Training only:** we reveal the real picture 8, and it learns from its mistake.
+
+One full pass through the clips is an **epoch**. The paper's setup uses 10. When training stops, the model at that moment is the finished model.
+
+### How it is marked
+By picture 7 the dot is back at its start, standing still, with no old commands waiting. So the current picture gives nothing away. Then come 5 presses, up or down.
+
+| Lag | 0 | 1 | 2 | 3 | 4 | 5 to 10 |
+|---|---|---|---|---|---|---|
+| Distance moved | 5 | 4 | 3 | 2 | 1 | 0 |
+
+There are only 6 different endings. If the true lag is 2, the right answer is 3:
+
+| The model guesses | Closest ending | Point? |
+|---|---|---|
+| 2.8 | 3 | Yes |
+| 4.1 | 4 | No |
+
+- Each of the 6 endings counts equally. Always giving the same answer scores about 1 in 6.
+- **Different from Speed:** Speed compares three pasts against one real ending. Action delay compares one guess against all the possible endings.
+- The exam also asks for pictures 9 and 10, but the main accuracy uses only picture 8.
+
+### Quotes that made it click
+Quotes marked "me" have the spelling tidied.
+
+> "From the point I want it to go up I will command up, but because of lag it won't get to the up for some time. That time is the action delay." (me)
+
+> "One scene has 11 clips, each with a different lag, but the same starting point and commands." (me)
+
+> "1 command is given in 1 step." (me)
+
+> "It doesn't wait for the dot to move or finish." (Claude, on the camera)
+
+> "It's like a flashcard: the answer is on the back, but you guess before you flip it." (Claude, on training)
+
+### Easy to mix up
+- **"Speed and Action delay use the same clips."** No. Each has its own clips, with one secret each. They share only the ordinary clips.
+- **"The picture is taken when the dot stops."** No. It is taken right after the 5th command.
+- **"The model can't predict picture 8 in training because it is in the clip."** We hide it first, then reveal it.
+- **"The last clip gives the answer."** No. Every clip improves the model a little.
+
+### Still to check
+We have not opened this data yet. The facts come from the authors' settings, code and dataset page.
+- The exact commands in the pictures the model watches.
+- How long each training clip is.
