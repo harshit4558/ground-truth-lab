@@ -116,6 +116,7 @@ src/gt/analysis/   Phase 0 analysis (identifiability, ambiguity): in progress
 tests/             test suite
 scripts/           study scripts (e.g. contact stability sweep)
 reports/p0/        Phase 0 findings and reports
+reports/cw/        ContextWorld reports and pre-registrations
 docs/planning/     full research and engineering plan (21 documents) and decision log
 docs/archive/      superseded plans
 context/           original project vision documents

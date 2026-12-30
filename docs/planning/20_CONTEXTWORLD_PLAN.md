@@ -13,21 +13,23 @@ The product is a **predictor**: pictures and actions in, next state out, in the 
 **At the end we have:** the trained model and code; scores on all nine tasks; our harder friction test; a demo with two identical-looking objects and two correct, different predictions; the paper.
 
 ## 2. Targets
-Best known Test result per measure, from any model. All are REPORTED. "Copy" is the no-learning trick of repeating the second history picture.
+Best known Test result per measure, from any model. All are REPORTED. "Copy" is the no-learning trick of repeating the second history picture, on Development, with the official scorer and pictures averaged over 2 x 2 px.
 
 | Task | Accuracy | History | NRE (lower is better) | What winning means |
 |---|---|---|---|---|
 | Motion damping | 79.88 | 81.84 | 0.237 | Beat all three. **Main target** |
 | Contact friction | **91.0** (COJA; paper 86.13) | 92.77 | **0.297** (COJA; paper 0.429) | Beat all three |
-| Arm mass | 91.02 | 93.55 | 0.031 | Beat all three |
-| Gripper carry | 76.37 (copy: 99.6) | 84.57 | 0.271 (copy: 0.54) | Beat all three **and** the copy trick |
+| Arm mass | 91.02 (copy: 50.4) | 93.55 | 0.031 | Beat all three. No shortcut found |
+| Gripper carry | 76.37 (copy: 98.6) | 84.57 (copy: 99.8) | 0.271 (copy: 0.41) | Beat all three **and** the copy trick |
 | Pusher displacement | 98.63 | 99.80 | 0.101 (Phys-ICL: **0.016**, see note) | Beat; little room |
 | Speed | 98.44 | 98.44 | 0.030 | Beat; little room |
 | Portal exit | 100 (copy: 100) | 100 | 0.128 (copy: 0.00) | Tie accuracy, beat the learned models' NRE. The copy trick cannot be beaten |
 | Door | 100 | 100 | 0.022 | Tie accuracy, beat NRE |
-| Action delay | 100 | 100 | 0.006 | Tie accuracy, beat NRE |
+| Action delay | 100 (copy: **100**, found in CW0) | 100 | 0.006 (copy: **0.00**) | Tie accuracy, beat the learned models' NRE. The copy trick cannot be beaten |
 
-**Note, 2026-12-30:** [Phys-ICL](https://arxiv.org/abs/2612.10457) (7 December) reports four tasks: displacement NRE 0.016; accuracy 78.7 on arm mass, 74.2 on damping, 51.0 on friction (REPORTED). Its scoring may differ: it counts ties as failures and gives a friction ceiling of 66 %. Check whether the scores are comparable before changing a target.
+**Note, 2026-12-30:** [Phys-ICL](https://arxiv.org/abs/2612.10457) (7 December) reports four tasks: displacement NRE 0.016; accuracy 78.7 on arm mass, 74.2 on damping, 51.0 on friction (REPORTED). **Checked in CW0: we cannot confirm that it is comparable** (`reports/cw/cw0_report.md` §8), so no target changes.
+
+**NRE warning (MEASURED in CW0, report §6):** the same predictions can score several times better or worse in NRE depending on the space it is measured in, while accuracy moves by up to 6 points and history by up to 11. NRE values of different models are not directly comparable. How it counts towards winning is an open owner decision (D-170).
 
 Rules for every claim:
 1. The mean of at least 3 training runs, with the spread. Most of the best scores above are single runs.
@@ -52,7 +54,7 @@ Rules for every claim:
 | Allowed | Standard building blocks and libraries, with sources cited. The official ContextWorld scorer and data |
 | Main risk | We start from zero and may not reach the bar. The 125-hour check (§6) limits the cost |
 
-The model design does not exist yet. Writing it is part of CW0.
+**Design v3 (PROPOSED):** [`21_OWN_MODEL_DESIGN.md`](21_OWN_MODEL_DESIGN.md). It adds a fourth part to the list below: the **split S**, a two-step prediction in which the history part learns only what a history-free first guess got wrong.
 
 ## 4. Our candidate parts (hypotheses, nothing tested)
 
@@ -64,7 +66,7 @@ The model design does not exist yet. Writing it is part of CW0.
 
 **Not ours:** learning a property from one episode and using it in another is already done in [Scaling to Adapt](https://arxiv.org/abs/2611.38657). The ContextWorld authors also tried two versions on damping, and both failed (REPORTED). We may use the idea with credit.
 
-A focused novelty check on O1 to O3 comes before the pre-registration.
+**Novelty check done 2026-12-30** (`21_…` §5): O1 is a sensible part but not new. The belief in O2 exists in three recent papers; testing whether its confidence is right appears open. For O3 and for the exact form of S we found no match, though S has close relatives.
 
 **Inputs:** hidden values, simulator state and pair identifiers never enter the predictor (a ContextWorld rule). Any use of labels in a *training loss* is stated. The headline result uses none.
 
@@ -75,7 +77,7 @@ A focused novelty check on O1 to O3 comes before the pre-registration.
 
 **Checks before use:** the copy trick, the current picture alone and the action alone must all score about 50 %; the difference must be visible in the pictures; a method given true positions must be able to solve it. No model is needed for any of these.
 
-It is an extra test. It never replaces the official score.
+It is an extra test. It never replaces the official score. **Built in CW0:** six sets of 256 pairs; results of the checks in `reports/cw/cw0_report.md` §5.
 
 ## 6. Stages and gates
 
@@ -92,6 +94,7 @@ It is an extra test. It never replaces the official score.
 
 **If it goes wrong:**
 - CW1 fails twice: stop and report why.
+- **Open proposals that would change the table above (not approved):** CW1 passes if the plain model **or** version B beats guessing (D-172); O3 moves out of CW2 into its own later test (part of D-171). The full rules are in `reports/cw/prereg_cw1_cw2.md`.
 - CW2: two honest redesigns at most. At the 125-hour check, report plainly how far we are from the best scores; the owner chooses to continue, change or stop.
 - Someone publishes a better score: update the targets table; keep the harder test and the confidence results.
 - All nine cannot be won: report every task anyway. No task is dropped quietly.

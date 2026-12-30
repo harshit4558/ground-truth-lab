@@ -25,5 +25,5 @@ Read `HANDOVER.md` first: it has the current state and the exact next step.
 ## Layout
 - `src/gt/lab/`: spec, MJCF builder, LabSim, primitives, runner (layered logs, R-CONT replay), generator.
 - `src/gt/analysis/`: `noise.py` (sensor-noise model), `estimators.py` (MDN + ABC-reg, SBC, contraction, verdicts), `validation_problems.py` (known-answer problems).
-- `scripts/`: study scripts (`p0_*`). `reports/p0/`: findings log, study reports, noise model.
-- `docs/planning/00–20`: plan; **20 = ContextWorld plan (main)**; 15 = roadmap; 17 = decision log; 18 = identifiability method; 19 = Phase 0 spec (§10 = what is left).
+- `scripts/`: study scripts (`p0_*`; ContextWorld preparation `cw0_*`, run with `runs/contextworld/cwenv`). `reports/p0/`: findings log, study reports, noise model. `reports/cw/`: ContextWorld reports and pre-registrations.
+- `docs/planning/00–21`: plan; **20 = ContextWorld plan (main)**; 21 = our own model design (PROPOSED); 15 = roadmap; 17 = decision log; 18 = identifiability method; 19 = Phase 0 spec (§10 = what is left).

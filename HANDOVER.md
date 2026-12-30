@@ -3,16 +3,19 @@
 ## Current state
 **Main goal: beat ContextWorld with our own model, built from zero** (D-164 to D-169; no LeWM or COJA inside). Read `docs/planning/20_CONTEXTWORLD_PLAN.md`, then `brainstorms/contextworld/contextworld-v1.md`.
 - Nothing has been trained. The Test splits have not been opened.
-- Checked so far (Development, five of nine tasks): copying the second history picture solves gripper carry and portal exit; it scores 50 % on friction, damping and pusher displacement.
-- Local working files (not in git): `runs/contextworld/` has the ContextWorld code, practice data and our scripts `probe.py`, `div.py`, `tr.py`.
+- **CW0 (laptop preparation) is done except the owner's decisions below.** Report: `reports/cw/cw0_report.md` (numbers in `cw0_results.json`). In short:
+  - Copying the second history picture solves portal exit, gripper carry and **action delay** (new). No shortcut on the other six.
+  - The hidden property can be read from the pictures on all nine tasks. Our recount agrees with the official scorer.
+  - NRE depends on each model's own internal space, so values of different models are not directly comparable.
+  - The harder friction test is built: six sets and a control, 256 pairs each. Three of them keep a weak hint in the starting layout (report §5): never use that generator for training data without fixing this.
+- Our own model: `docs/planning/21_OWN_MODEL_DESIGN.md` (PROPOSED). Rules for the first training: `reports/cw/prereg_cw1_cw2.md` (**not frozen**).
+- Local working files (not in git): `runs/contextworld/` has the ContextWorld code, Development data for all nine tasks, its own Python environment `cwenv/` (numpy pinned to 2.2.6, because the official speed scorer crashes with 2.6), and `cw0/` with all outputs. `cw0/hard_v4/` holds the final harder friction sets (hashes in `cw0_results.json`). The measuring scripts for report §3, §6 and §7 are only there; tidy them and move them to `scripts/` before the paper. To rebuild and check them: `runs/contextworld/cw0/build_hard.sh OUT_DIR`, or `scripts/cw0_harder_friction.py` and `scripts/cw0_harder_check.py`.
 
-## Exact next step: CW0 (laptop, no training)
-1. **P0-CW1/CW2:** download the Development split for arm mass, door and action delay (about 0.6 GB) and speed (3.1 GB); run the shortcut and "is the clue there?" checks on all nine.
-2. **P0-CW3:** run the official scorer; confirm it agrees with our copy-trick numbers.
-3. **P0-CW4:** design and build the harder friction test (`20_…` §5).
-4. **Design our own model** (`20_…` §3).
-5. **P0-CW5:** novelty check on O1 to O3, then the pre-registration, then an independent review.
-6. Check whether Phys-ICL's scores (arXiv 2612.10457) are comparable with the official ones (`20_…` §2 note).
+## Exact next step
+1. Owner decides D-170 (how NRE counts), D-171 (model design) and D-172 (CW1 pass mark).
+2. Freeze the pre-registration.
+3. Build the confidence set named in the pre-registration §2 (laptop, no training).
+4. With a confirmed GPU and the owner's "go": CW1. The GPU machine needs numpy 2.2.6 too.
 
 Alongside, for Paper 1 (`19_…` §10): relations with sensors, smallest sensor set, confirmatory test.
 
