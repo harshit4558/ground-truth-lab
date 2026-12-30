@@ -1,15 +1,15 @@
 # 15 — Execution Roadmap
 
-**Revision 3 (2026-12-27):** rebuilt around beating ContextWorld (D-164 to D-168). The old roadmap is in `docs/archive/2026-12-27_before_contextworld/`. Details and targets: [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md).
+**Revision 3 (2026-12-27):** rebuilt around beating ContextWorld (D-164 to D-168); updated 2026-12-30 for our own model only (D-169). The old roadmap is in `docs/archive/2026-12-27_before_contextworld/`. Details and targets: [`20_CONTEXTWORLD_PLAN.md`](20_CONTEXTWORLD_PLAN.md).
 
 ## 1. Order of work
 
 | Step | Content | Where | Done when |
 |---|---|---|---|
-| **1. CW0 Prepare** | Shortcut checks, official scorer, harder friction test, novelty check, pre-registration | Laptop | Independent review passed |
+| **1. CW0 Prepare** | Shortcut checks, official scorer, harder friction test, design of our own model, novelty check, pre-registration | Laptop | Independent review passed |
 | **2. Phase 0 finish** | Only what Paper 1 needs (`19_…` §10) | Laptop, alongside steps 1 and 3 | Paper 1 results reviewed |
-| **3. CW1 Reproduce** | Time a run; reproduce baseline and COJA | GPU | Close to reported numbers |
-| **4. CW2 Compare ideas** | Tracks A and B on damping and friction | GPU | A winner on Development |
+| **3. CW1 First build** | Time a run; train our own plain model on friction | GPU | Trains stably and clearly beats guessing |
+| **4. CW2 Improve** | Our ideas on damping and friction | GPU | Stop-or-continue check at about 125 hours, on Development; the owner decides |
 | **5. CW3 All nine tasks** | Best version, 3 runs each | GPU | Recipe frozen |
 | **6. CW4 Final exam** | Test opened once; harder friction test | GPU | Claims reviewed |
 | **7. CW5 Finish** | Demo, release, Paper 2 | Laptop | Owner approves publishing |
@@ -17,7 +17,7 @@
 If the two laptop jobs compete, CW0 goes first.
 
 ## 2. Needed from the owner
-- GPU: which one, and how many hours.
+- GPU: which one, and approval of the budget (working figure: 360 A10 hours).
 - One "go" before the first training run.
 - D-116 (licence) before releasing the model.
 - Approval before anything is published outside GitHub.

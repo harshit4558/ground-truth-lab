@@ -3,9 +3,9 @@
 Read `HANDOVER.md` first: it has the current state and the exact next step.
 
 ## Owner rules (binding)
-- **Main goal: beat ContextWorld** (owner, 2026-12-27; D-164 to D-168). The plan is `docs/planning/20_CONTEXTWORLD_PLAN.md`; it wins over older planning documents. Don't start postponed work unless asked.
+- **Main goal: beat ContextWorld** (owner, 2026-12-27; D-164 to D-169) **with our own model, built from zero: no LeWM or COJA inside** (owner, 2026-12-30). The plan is `docs/planning/20_CONTEXTWORLD_PLAN.md`; it wins over older planning documents. Don't start postponed work unless asked.
 - **No model training yet.** It starts only when CW0 has passed, the GPU is confirmed and the owner says go. No paid infra without approval. Large data goes on the GPU machine, not the laptop.
-- **ContextWorld rules:** choose on Development only; don't download or open any `test/` split before stage CW4; always report the copy trick and COJA beside our scores; credit COJA.
+- **ContextWorld rules:** choose on Development only; don't download or open any `test/` split before stage CW4; always report the copy trick and COJA's published scores beside ours.
 - Don't make major strategic decisions for the owner; propose and log them in `docs/planning/17_DECISION_LOG.md`.
 - Never fabricate references or present assumptions as facts. Label VERIFIED / ESTIMATE / PROPOSED.
 - **Pre-register** study criteria in the report *before* running. Never change criteria after seeing results; log deviations with reasons.

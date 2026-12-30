@@ -1,6 +1,6 @@
 # 20 — ContextWorld Plan (main goal)
 
-**Status:** goal and two-track approach DECIDED by the owner (2026-12-27; D-164 to D-168). Numbers, gates and budgets below are PROPOSED until the pre-registration is reviewed. **Where this document and 00 to 16 disagree, this one wins.**
+**Status:** goal DECIDED by the owner (2026-12-27; D-164, D-166 to D-168). **One track, our own model, DECIDED 2026-12-30 (D-169); it replaces the two tracks of D-165.** Numbers, gates and budgets below are PROPOSED until the pre-registration is reviewed. **Where this document and 00 to 16 disagree, this one wins.**
 **Evidence:** [`brainstorms/contextworld/contextworld-v1.md`](../../brainstorms/contextworld/contextworld-v1.md). Labels: MEASURED (by us), REPORTED (by others, unchecked), ESTIMATE, PROPOSED.
 
 ---
@@ -21,41 +21,44 @@ Best known Test result per measure, from any model. All are REPORTED. "Copy" is 
 | Contact friction | **91.0** (COJA; paper 86.13) | 92.77 | **0.297** (COJA; paper 0.429) | Beat all three |
 | Arm mass | 91.02 | 93.55 | 0.031 | Beat all three |
 | Gripper carry | 76.37 (copy: 99.6) | 84.57 | 0.271 (copy: 0.54) | Beat all three **and** the copy trick |
-| Pusher displacement | 98.63 | 99.80 | 0.101 | Beat; little room |
+| Pusher displacement | 98.63 | 99.80 | 0.101 (Phys-ICL: **0.016**, see note) | Beat; little room |
 | Speed | 98.44 | 98.44 | 0.030 | Beat; little room |
 | Portal exit | 100 (copy: 100) | 100 | 0.128 (copy: 0.00) | Tie accuracy, beat the learned models' NRE. The copy trick cannot be beaten |
 | Door | 100 | 100 | 0.022 | Tie accuracy, beat NRE |
 | Action delay | 100 | 100 | 0.006 | Tie accuracy, beat NRE |
 
+**Note, 2026-12-30:** [Phys-ICL](https://arxiv.org/abs/2612.10457) (7 December) reports four tasks: displacement NRE 0.016; accuracy 78.7 on arm mass, 74.2 on damping, 51.0 on friction (REPORTED). Its scoring may differ: it counts ties as failures and gives a friction ceiling of 66 %. Check whether the scores are comparable before changing a target.
+
 Rules for every claim:
 1. The mean of at least 3 training runs, with the spread. Most of the best scores above are single runs.
 2. "Beats" needs a gap larger than the uncertainty; the exact test is fixed in the pre-registration. Otherwise we say "matches".
 3. One recipe for all nine tasks, trained once per task as the paper does. Any exception is stated.
-4. Normal planning must not get clearly worse than the matching baseline.
-5. Always show the copy trick and COJA beside our result.
+4. Normal planning must not get clearly worse than with the plain version of our own model.
+5. Always show the copy trick and COJA's published result beside ours.
 6. Choose on Development. Open Test once, after freezing.
 7. NRE is measured in each model's own internal space, so it is reported with accuracy, never alone.
-8. The COJA friction result comes from the authors' August notes. Until we know its test files match the release, our own COJA run is the fair comparison.
+8. The COJA friction result comes from the authors' August notes. Until we know its test files match the release, any friction comparison with it carries that warning. Running COJA ourselves would be fairer; it costs extra hours and needs the owner's approval.
 
 **Secondary:** predicting several steps ahead. Reported models are worse than guessing the average future on nearly every task, so this is open ground.
 
-## 3. Two tracks
+## 3. One track: our own model (D-169)
+**DECIDED:** we design the model and train it from zero. No LeWM or COJA inside it: no borrowed model, no released weights, and no twin-world loss.
 
-| | Track A: COJA + ours | Track B: ours only |
-|---|---|---|
-| Base | LeWM (MIT), released PushT weights | Same base, so the comparison is fair |
-| Twin-world loss | Yes, credited to its authors | **No** |
-| Our parts (§4) | Added on top | Do all the work |
-| Question | Do our parts improve the strongest known method? | Can we win without the twin trick? |
-| Main risk | The gain is mostly COJA's | May not reach the bar |
+| | |
+|---|---|
+| Built by us | Picture encoder, history and belief part, predictor, training recipe |
+| Other models | **Scores to beat only.** We use their published numbers |
+| Our own control | A plain version of our model without O1 to O3, trained with the same data, steps and seeds. It shows whether our parts help |
+| Allowed | Standard building blocks and libraries, with sources cited. The official ContextWorld scorer and data |
+| Main risk | We start from zero and may not reach the bar. The 125-hour check (§6) limits the cost |
 
-Both are compared with the plain baseline and with COJA alone, under the same data, steps and seeds. Without "COJA alone", Track A could not show that our parts help.
+The model design does not exist yet. Writing it is part of CW0.
 
 ## 4. Our candidate parts (hypotheses, nothing tested)
 
 | ID | Idea | Why it might work | Honest status |
 |---|---|---|---|
-| **O1 Fine motion** | Feed the predictor small local changes between history pictures, not only one summary vector per picture | The clue is 1 to 2 px while the encoder reads 14 px patches (MEASURED gap) | Local features are common; novelty unchecked |
+| **O1 Fine motion** | Feed the predictor small local changes between history pictures, not only one summary vector per picture | The clue is 1 to 2 px while LeWM's encoder reads 14 px patches (MEASURED gap). Our own encoder can be built for finer detail | Local features are common; novelty unchecked |
 | **O2 Belief** | Turn the history into a short belief about the hidden physics, with uncertainty, and condition the prediction on it | Carries on our Phase 0 work; gives the readout and confidence | Context codes exist (LeMémoire, PhysiCalWorld); the calibrated uncertainty is the part to test |
 | **O3 Informative data** | Use the Phase 0 method to choose training pushes that reveal the property, instead of repeating one push | The released friction data is one repeated push (MEASURED on 2,000 training episodes) | Closest to our own work. Adds data, so it is always reported separately from the released-data result |
 
@@ -63,7 +66,7 @@ Both are compared with the plain baseline and with COJA alone, under the same da
 
 A focused novelty check on O1 to O3 comes before the pre-registration.
 
-**Inputs:** hidden values, simulator state and pair identifiers never enter the predictor (a ContextWorld rule). Any use of labels in a *training loss* is stated. The headline Track B result uses none.
+**Inputs:** hidden values, simulator state and pair identifiers never enter the predictor (a ContextWorld rule). Any use of labels in a *training loss* is stated. The headline result uses none.
 
 ## 5. Harder friction test (D-168)
 **Why:** the released task is one push shown at different places and angles, so a high score could be memory of that push.
@@ -78,10 +81,10 @@ It is an extra test. It never replaces the official score.
 
 | Stage | Where | Work | Pass before moving on |
 |---|---|---|---|
-| **CW0 Prepare** (part of Phase 0) | Laptop | Check all nine tasks for shortcuts; run the official scorer; build the harder friction test; novelty check; write the pre-registration | Independent review done; scorer reproduces the copy-trick result |
-| **CW1 Reproduce** | GPU | Time one short run; plain LeWM, frozen encoder and COJA on friction | Close to the reported numbers. If not, fix this first |
-| **CW2 Compare ideas** | GPU | Damping and friction, short runs: baseline, COJA, B with O1, O2, O1+O2, then A | At least one version beats COJA alone on damping, on Development |
-| **CW3 All nine tasks** | GPU | Best version, 3 runs per task, plus baselines where needed | Recipe frozen on Development |
+| **CW0 Prepare** (part of Phase 0) | Laptop | Check all nine tasks for shortcuts; run the official scorer; build the harder friction test; **design our own model**; novelty check; write the pre-registration | Independent review done; scorer reproduces the copy-trick result |
+| **CW1 First build** | GPU | Time one short run; train our plain model, small, on friction only | It trains stably and clearly beats guessing on Development. If not, fix this first |
+| **CW2 Improve** | GPU | Damping and friction, short runs: plain model, then O1, O2, O1+O2, O3 | **Stop-or-continue check at about 125 hours:** on track to beat the best known scores, on Development. The owner decides |
+| **CW3 All nine tasks** | GPU | Best version, 3 runs per task, plus our plain model where needed | Recipe frozen on Development |
 | **CW4 Final exam** | GPU | Open Test once; harder friction test; independent review of the claims | Numbers support each claim |
 | **CW5 Finish** | Laptop | Demo, model release, paper | Owner approves publishing |
 
@@ -89,12 +92,12 @@ It is an extra test. It never replaces the official score.
 
 **If it goes wrong:**
 - CW1 fails twice: stop and report why.
-- CW2: two honest redesigns at most. If neither beats COJA, continue with the best version and say so.
+- CW2: two honest redesigns at most. At the 125-hour check, report plainly how far we are from the best scores; the owner chooses to continue, change or stop.
 - Someone publishes a better score: update the targets table; keep the harder test and the confidence results.
 - All nine cannot be won: report every task anyway. No task is dropped quietly.
 
 ## 7. Compute (ESTIMATE; replace after CW1 timing)
-Working assumption: 200 hours on one A10. **This is not confirmed.**
+Working budget: **360 hours on one A10** (range 270 to 500), or very roughly 100 hours on an RTX 5090. **The GPU, the money and any rental are not approved yet.** The earlier 200-hour figure was for building on LeWM.
 
 Basis: an outside LeWM run of about 7.8M examples took "a few hours" on one rented GPU ([2608.10145](https://arxiv.org/abs/2608.10145)). We read that as 3 to 6 hours; its speed relative to an A10 is unknown.
 
@@ -103,9 +106,9 @@ Basis: an outside LeWM run of about 7.8M examples took "a few hours" on one rent
 | Short (8,192 steps of 128) | about 1M | 0.4 to 0.8 | 11 to 22 h |
 | Paper's mixed stage (34,830 steps of 1,024) | about 36M | 14 to 28 | **370 to 740 h** |
 
-**So 200 hours cannot pay for the paper's full recipe on all nine tasks.** The short recipe fits easily, but COJA on friction reached 81 % with it against 91 % with the full one (REPORTED; the starting point also differed). CW1 and CW2 must find the cheapest recipe that keeps most of the gain. The harder tasks get the longer runs.
+**So 360 hours cannot pay for the paper's full recipe on all nine tasks with 3 runs each.** These timings are for LeWM; ours are unknown until CW1. The short recipe fits easily, but COJA on friction reached 81 % with it against 91 % with the full one (REPORTED; the starting point also differed). CW1 and CW2 must find the cheapest recipe that keeps most of the gain. The harder tasks get the longer runs.
 
-Proposed split: CW1 25 h, CW2 65 h, CW3 90 h, reserve 20 h.
+Proposed split: CW1 45 h, CW2 80 h (check at 125 h in total), CW3 200 h (27 runs, about 7 h each), reserve 35 h, which also covers CW4.
 
 **Data on the GPU machine:** ContextWorld about 54 GB, original environments about 87 GB compressed. Start with friction, damping and PushT (about 24 GB). Never open the Test folders before CW4.
 
