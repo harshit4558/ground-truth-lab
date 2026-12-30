@@ -2,7 +2,7 @@
 
 > **Scope (S4).** The Phase 0 and CW0 results behind this plan describe what can be learned **in principle** from the simulator. They are not evidence that a model can learn it. CW1 and CW2 are the first tests of that.
 
-**Status:** DRAFT 3, 2026-12-30, rewritten after two independent reviews (§9). **Not frozen.** **Training is not approved:** it needs CW0 passed, a confirmed GPU and the owner's "go".
+**Status:** DRAFT 4, 2026-12-30, after two independent reviews and a re-check (§9). **Not frozen.** **Training is not approved:** it needs CW0 passed, a confirmed GPU and the owner's "go".
 **Model and versions A, B0, B, C, D:** `docs/planning/21_OWN_MODEL_DESIGN.md` §4. **Plan:** `docs/planning/20_CONTEXTWORLD_PLAN.md`.
 
 ## 1. Questions
@@ -40,7 +40,7 @@
 1. **Primary: Accuracy** on Development from the official scorer, mean of 3 seeds.
 2. **Secondary: History**, same scorer. Inside a pair the current picture and the push are identical, so **anything above 50 % on either measure can only come from using the history.**
 3. **NRE** in our own numbers, compared only between versions **with the same seed** (each seed has its own eye). We also decode our predictions into pictures and compute NRE on pictures averaged over 2 x 2 px. NRE depends on the space it is measured in (CW0 report §6), so against other models it is shown but proves nothing on its own.
-4. For versions B0 to D also: the first guess's own error on held-out pairs. As a wiring check, the score with a blank history, which must be exactly chance.
+4. For versions B0 to D also: the first guess's own error on held-out pairs. As a wiring check, the scores with a blank history: accuracy must be exactly 50 % and history 0 %.
 5. Beside every table: the copy trick and COJA's published scores.
 6. **Uncertainty:** two-sided 95 % intervals from 10,000 bootstrap draws over whole pairs, seeds averaged inside each pair. This covers the choice of clips, **not** training luck, so every seed's score is always listed too.
 
@@ -54,7 +54,7 @@
 | **Stable** | All 3 seeds of A and of B finish with valid numbers and predict held-out pairs with less error than "nothing moves" |
 | **Beats guessing** | Friction accuracy of **A or B**, short recipe: lower 95 % limit above 60 % |
 
-- **Control for the readout:** the same readout is trained on the raw pictures. If even that misses a limit, the readout is too weak, not the eye. The limit then becomes "no more than 2 points, or 20 % more error, behind the raw pictures". All three eyes must pass.
+- **The readout is chosen first, on the raw pictures**, before any eye is scored. It must meet all the limits above there; if it does not, the readout is made stronger, not the limits weaker. Then it is fixed, trained afresh on each eye's grids, and the same limits apply. All three eyes must pass.
 - **Why A or B:** the authors' short run without their extra training term reached only 53.5 % on friction (REPORTED), so the plain model A will probably fail. That failure is the known problem S is meant to fix. The plan (`20_…` §6) names only the plain model, so this wording needs the owner's yes (D-172).
 - The friction runs of A and B in CW1 are reused in CW2.
 
@@ -67,7 +67,9 @@ A part is **shown to help** only if all four hold:
 
 Otherwise the result is **"not shown"**. It is not proof that the part is useless.
 
-**If a task gives no information:** if every version is within 3 points of 50 % on one task, that task cannot separate them. The rule then uses the other task alone, asking for at least 4 points, and we report the chance-level task as a failure. This is a real possibility on damping (`21_…` §2).
+**If a task gives no information:** if **both versions being compared** are within 3 points of 50 % on one task, that task cannot separate them. That comparison then uses the other task alone, asking for at least 4 points, and we report the chance-level task as a failure. Step 4 then uses the other task alone too. This is a real possibility on damping (`21_…` §2).
+
+**Failed runs** (§3) count as 50 % for that seed, in every comparison.
 
 | Step | Comparison | Question | Next |
 |---|---|---|---|
@@ -77,7 +79,7 @@ Otherwise the result is **"not shown"**. It is not proof that the part is useles
 | 4 | D = base + belief, against base | Can **O2** be kept? | Keep if the lower 95 % limit of the change is above −5 points |
 
 - If the base after step 2 is A, the match table is added to A's input, and D is not run, because A has no code to replace.
-- **"Best version"** means the last base on this path, or D if it is kept.
+- **"Best version"** always means the last base on this path, or D if it is kept, also when nothing is shown to help.
 
 **How reliable is this rule?** ESTIMATE, from a simple simulation (clip noise of 30 points per pair and task, 3 seeds, training luck independent between tasks):
 
@@ -86,13 +88,13 @@ Otherwise the result is **"not shown"**. It is not proof that the part is useles
 | 1 point | 4 % | 95 % | 100 % | 90 % | 95 % |
 | 3 points | 9 % | 79 % | 100 % | 71 % | 87 % |
 | 5 points | 12 % | 56 % | 92 % | 51 % | 78 % |
-| 10 points | 11 % | 31 % | 58 % | 28 % | not computed |
+| 10 points | 11 % | 31 % | 58 % | 28 % | about 66 % |
 
-The real spread is read from CW1. Small gains can be missed, and one false "helps" among several comparisons is possible. **These are Development findings about our recipe.** They become claims about Test only if the version without the part is also run in CW3 and scored in CW4.
+With only one usable task, a harmless belief is kept about 62 to 74 % of the time (computed by the reviewer). The real spread is read from CW1. Small gains can be missed, and one false "helps" among several comparisons is possible. **These are Development findings about our recipe.** They become claims about Test only if the version without the part is also run in CW3 and scored in CW4.
 
 **Confidence test (O2).** Separate from whether D is kept. It decides only whether we may say that the model **knows how sure it is**.
-- **Readout, the same steps for D and for the base:** on half A, fit a logistic readout of friction (penalty chosen by 5-fold cross-validation inside half A), then one temperature. For D the readout sees the 16 means, and its probability is averaged over the curves (1,000 draws). For the base it sees the 32 numbers. Probabilities are kept between 0.001 and 0.999.
-- **Test on half B. Pass if all hold:**
+- **Readout, the same steps for D and for the base:** on half A, fit a logistic readout of friction (0.05 or 0.8, the released values; penalty chosen by 5-fold cross-validation inside half A, pairs kept whole), then one temperature on the held-out folds. For D the readout sees the 16 means, and its probability is averaged over the curves (1,000 draws). For the base it sees the 32 numbers. Probabilities are kept between 0.001 and 0.999.
+- **Test on half B. Pass if all hold.** Point 1 uses the log-loss averaged over the 3 seeds inside each pair; points 2 and 3 must hold in at least 2 of the 3 seeds.
   1. D's log-loss is lower than the base's, with the whole 95 % interval of the difference below 0;
   2. the calibration slope (logistic regression of the truth on the log-odds) is between 0.7 and 1.4;
   3. on clips with no clue, the median distance of "probability of slippery" from 50 % is at most 15 points.
@@ -125,7 +127,8 @@ At most **two redesigns** in CW1 and CW2 together (`21_…` §6). After a redesi
 | Still unstable | If only A fails, continue without A and report that A failed. If B fails, stop and report | |
 | Neither A nor B beats guessing | First time: next unused redesign, then repeat CW1. Second time: stop and report, as the plan says | Yes |
 | B0, C or D is unstable in CW2 | It counts as "not shown". No rerun | No |
-| Nothing helps in CW2 | The best version is the one with the highest mean accuracy. Go to the long run | No |
+| A or B is unstable on damping in CW2 | Failed seeds count as 50 %. No rerun | No |
+| Redesign 2 is needed (eye and predictor trained together) | The versions no longer share one fixed eye, so §3 to §5 need a written, reviewed amendment **before** it runs | Yes |
 
 ## 6. What "beats" will mean in CW4 (pending the owner's decision D-170)
 **Test used:** the mean of 3 seeds, as a number of pairs out of 256 and rounded down, against the published score with an exact one-sided binomial test at 5 %. This is on the careful side, because it ignores that each pair gives two decisions and that three seeds are averaged.
@@ -192,3 +195,14 @@ Every change is listed here with its date and reason. None may be made after see
 | 8 | Evidence against us on damping was missing | Cited in `21_…` §2 and §7 here; rule for a chance-level task |
 | 9 | The eye test left room to tune | Eye recipe fixed; control on raw pictures |
 | 10 | Minor points | Fixed: stable check, blank-history check, thresholds, Test size, intervals, references |
+
+**Re-check of draft 3 (2026-12-30, same reviewer as review 2):** the three blockers are gone. Freeze "yes" once three text gaps are closed and the owner has decided D-171 and D-172 (D-170 can stay open, because §6 covers both options). Closed in draft 4:
+
+| # | Gap | Fix |
+|---|---|---|
+| N1 | A weak readout made the eye test easier | Readout chosen on raw pictures first; the limits never move |
+| N2 | Some choices were still open after seeing results | One definition of "best version"; chance-level rule per comparison; failed seeds count as 50 %; redesign 2 needs a reviewed amendment |
+| N3 | How the 3 seeds combine in the confidence test | Defined; pairs stay whole; friction values named |
+| | The up-weighting in S does almost nothing with this optimiser | Removed from the design |
+
+**Before freezing:** a short check that draft 4 matches these fixes.

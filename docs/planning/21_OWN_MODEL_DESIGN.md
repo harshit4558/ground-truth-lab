@@ -49,7 +49,7 @@ A transformer on the current grid (14 x 14 tokens) and the next push. Six layers
 
 ### 3.4 Correction (uses history) and the split rule, **S**
 - A transformer (four layers, width 256) on the current grid, the push and the code. Its output starts at zero.
-- **The rule S:** its target is **what the first guess got wrong**, with no learning signal flowing back into the first guess. The loss of the correction is weighted up by the typical size of that leftover over the last 100 batches, so a small leftover still gives a full-size learning signal. The target itself is not rescaled, so nothing has to be undone when scoring.
+- **The rule S:** its target is **what the first guess got wrong**, with no learning signal flowing back into the first guess. The correction and the reader have their own parameters and their own loss, so the easy part cannot drown them. No extra weighting is needed: the optimiser (AdamW) already evens out the overall size of a loss.
 - **Head start:** the first guess trains alone for the first 25 % of the steps, then both train together. This is part of S.
 - **Same for every version:** ContextWorld clips and original clips are weighted by the typical size of the change they show, so that neither drowns the other.
 - Final prediction = current + first guess + correction.
@@ -65,7 +65,7 @@ Feed the prediction back in and keep the code. Trained with one step first. More
 |---|---|---|
 | **A** Plain | One transformer that sees the current grid, the earlier grids and all pushes. One ordinary loss. Size within 5 % of B | |
 | **B0** Two parts, ordinary training | First guess + reader + correction, trained together with one ordinary loss on the sum | The **structure** only |
-| **B** Two parts, split rule | The same modules as B0 | The **training rule S** only (separate targets, weighting of the leftover, head start) |
+| **B** Two parts, split rule | The same modules as B0 | The **training rule S** only (separate target, head start) |
 | **C** | B (or B0) + match table | **O1** only |
 | **D** | The best so far, with the belief instead of the plain code | **O2** only |
 
@@ -77,7 +77,7 @@ All versions use the same eye within a seed. **O3 (chosen training pushes)** cha
 
 | Part | Closest work found | What seems to be left for us |
 |---|---|---|
-| **S split rule** | The ContextWorld authors routed the learning signal to a separate branch (log, section 5.16; small effect). [FlowMo-WM](https://arxiv.org/abs/2606.13817) has a "zero-context" base plus a context part, but trains both together. [Res-JEPA](https://arxiv.org/abs/2612.30832) predicts changes instead of full states, without a history split. [ReDRAW](https://arxiv.org/abs/2504.02252) corrects a trained simulator model for the real world | Training the history part **only on the up-weighted leftovers** of a history-free part, and explaining why with the measured shares. The structure and the routing idea are **not** new |
+| **S split rule** | The ContextWorld authors routed the learning signal to a separate branch (log, section 5.16; small effect). [FlowMo-WM](https://arxiv.org/abs/2606.13817) has a "zero-context" base plus a context part, but trains both together. [Res-JEPA](https://arxiv.org/abs/2612.30832) predicts changes instead of full states, without a history split. [ReDRAW](https://arxiv.org/abs/2504.02252) corrects a trained simulator model for the real world | Training the history part **only on the leftovers** of a history-free part, and explaining why with the measured shares. The structure and the routing idea are **not** new |
 | **O1 fine motion** | [Phys-ICL](https://arxiv.org/abs/2612.10457) feeds picture differences and reports that they help. Local match tables are standard in optical flow | Little. A sensible part, **not a claim** |
 | **O2 belief** | [JaCA](https://arxiv.org/abs/2612.16033) builds a bell-curve estimate that sharpens with evidence. [IMPULSE](https://arxiv.org/abs/2610.23968) has a Bayesian contact memory. [PLUME](https://arxiv.org/abs/2606.11396) carries a belief over parameters | The belief itself is **not new**. A search of their text found no coverage or calibration-error test, so a tested confidence appears open |
 | **O3 chosen data** | [ASID](https://arxiv.org/abs/2404.12308) and [others](https://arxiv.org/abs/2505.14266) choose informative actions to measure a real system. [Context and Diversity Matter](https://arxiv.org/abs/2509.22353) shows that varied training worlds matter | Choosing **training** pushes with an identifiability test. Not found in our searches |

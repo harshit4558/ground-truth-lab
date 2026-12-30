@@ -12,8 +12,8 @@
 - Local working files (not in git): `runs/contextworld/` has the ContextWorld code, Development data for all nine tasks, its own Python environment `cwenv/` (numpy pinned to 2.2.6, because the official speed scorer crashes with 2.6), and `cw0/` with all outputs. `cw0/hard_v4/` holds the final harder friction sets (hashes in `cw0_results.json`). The measuring scripts for report §3, §6 and §7 are only there; tidy them and move them to `scripts/` before the paper. To rebuild and check them: `runs/contextworld/cw0/build_hard.sh OUT_DIR`, or `scripts/cw0_harder_friction.py` and `scripts/cw0_harder_check.py`.
 
 ## Exact next step
-1. Owner decides D-170 (how NRE counts), D-171 (model design) and D-172 (CW1 pass mark).
-2. Freeze the pre-registration.
+1. Owner decides D-171 (model design) and D-172 (CW1 pass mark). D-170 (how NRE counts) is needed before CW3.
+2. A short check that draft 4 of the pre-registration matches the last fixes (its §9), then freeze it.
 3. Build the confidence set named in the pre-registration §2 (laptop, no training).
 4. With a confirmed GPU and the owner's "go": CW1. The GPU machine needs numpy 2.2.6 too.
 
