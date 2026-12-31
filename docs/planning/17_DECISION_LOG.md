@@ -111,7 +111,8 @@ Decisions from the archived pushing plan (`docs/archive/2026-12-16_v1_tabletop_p
 - 2026-12-30: D-170 to D-172 proposed (outcome of CW0).
 - 2026-12-31: D-171 and D-172 decided. D-170 stays open until CW3. Training, GPU and spending are still not approved.
 - 2026-12-31: CW0 report §6 corrected for damping (wrong block shape). The bar for "clearly beat" on damping rises from 84.4 / 85.9 to 86.7 / 88.3, because its 256 pairs are only 128 separate scenes.
-- 2026-12-31: The rules for CW1 and CW2 (`reports/cw/prereg_cw1_cw2.md`) are **frozen**, after three independent reviews and a code review.
+- 2026-12-31: The rules for CW1 and CW2 (`reports/cw/prereg_cw1_cw2.md`) are **frozen** (tag `freeze-cw1-cw2`), after three independent reviews and a code review.
+- 2026-12-31: The authors will publish new test sets for portal exit and gripper carry (`20_…` §2). No decision needed now; both targets are provisional.
 
 ## 4. Change procedure
 New decisions get new IDs. Superseded rows are kept and marked. Any metric/threshold change after a `freeze-*` tag is disclosed in the report.

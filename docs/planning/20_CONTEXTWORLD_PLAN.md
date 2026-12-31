@@ -29,6 +29,11 @@ Best known Test result per measure, from any model. All are REPORTED. "Copy" is 
 
 **Note, 2026-12-30:** [Phys-ICL](https://arxiv.org/abs/2612.10457) (7 December) reports four tasks: displacement NRE 0.016; accuracy 78.7 on arm mass, 74.2 on damping, 51.0 on friction (REPORTED). **Checked in CW0: we cannot confirm that it is comparable** (`reports/cw/cw0_report.md` §8), so no target changes.
 
+**Note, 2026-12-31: portal exit and gripper carry will change (REPORTED).** On 30 December the authors [confirmed the copy trick](https://github.com/Anguo-star/ContextWorld/issues/1) on Test for both tasks (512 of 512 and 510 of 512). They plan new test sets beside the old ones, new scores and corrected notes; no date is given. They also say that every Portal Test episode has a match in Training. The data was still revision `7333a70` when we looked today. For us:
+- Friction and damping (CW1, CW2) are not affected, and neither are the frozen rules.
+- The targets for these two tasks are provisional. We check again before CW3 and before opening any Test split.
+- Their reply does not mention action delay, where CW0 found the same trick on Development.
+
 **NRE warning (MEASURED in CW0, report §6):** the same predictions can score several times better or worse in NRE depending on the space it is measured in, while accuracy moves by up to 6 points and history by up to 11. NRE values of different models are not directly comparable. How it counts towards winning is an open owner decision (D-170).
 
 Rules for every claim:
