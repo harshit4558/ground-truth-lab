@@ -60,11 +60,11 @@ Full list with evidence: [`reports/p0/findings_log.md`](reports/p0/findings_log.
 - Sliding friction is within 4% of μg under the provisional settings. Physics runs at about 40–57k steps/s; 96 px rendering at about 243 fps.
 
 ### Next
-Check all nine ContextWorld tasks for shortcuts, build the harder friction test, and fix the success criteria before training. Alongside this, finish the Phase 0 study of which touches reveal which hidden properties.
+The nine ContextWorld tasks are checked for shortcuts, the harder friction test is built, and our model and its training code are written and tested ([report](reports/cw/cw0_report.md), [rules for the first training](reports/cw/prereg_cw1_cw2.md)). Next is the first training run on friction. Alongside this, finish the Phase 0 study of which touches reveal which hidden properties.
 Spec: [`docs/planning/19_PHASE_0_SPECIFICATION.md`](docs/planning/19_PHASE_0_SPECIFICATION.md) §10.
 
 ### Planned (not started)
-Reproduce the published baselines → compare our two approaches → train on all nine tasks → final test → demo, model release and paper.
+First training (friction) → test which of our parts help → train on all nine tasks → final test → demo, model release and paper.
 Roadmap: [`docs/planning/15_EXECUTION_ROADMAP.md`](docs/planning/15_EXECUTION_ROADMAP.md).
 
 ---

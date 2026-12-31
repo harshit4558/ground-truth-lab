@@ -164,7 +164,7 @@ Frozen results do not change. The scope boundary in §9 is replaced as follows: 
 | **P0-CW4** | Harder friction test | Does friction skill survive new pushes? | All checks in `20_…` §5 pass |
 | **P0-CW5** | Novelty check and pre-registration | Is the plan fair and fixed in advance? | Independent review done before freezing |
 
-**Progress, 2026-12-30:** all five studies have been run; see `reports/cw/cw0_report.md` §1. The pre-registration is written and reviewed but not frozen, because it waits for the owner's decisions D-170 to D-172.
+**Progress, 2026-12-30:** all five studies have been run; see `reports/cw/cw0_report.md` §1. The pre-registration is written and reviewed; the owner decided D-171 and D-172 on 2026-12-31 (D-170 can wait until CW3).
 
 ### Kept, for Paper 1
 - Relations with the richer sensors; the smallest sensor set; one confirmatory test of it (D-160).

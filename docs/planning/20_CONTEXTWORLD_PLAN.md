@@ -54,7 +54,7 @@ Rules for every claim:
 | Allowed | Standard building blocks and libraries, with sources cited. The official ContextWorld scorer and data |
 | Main risk | We start from zero and may not reach the bar. The 125-hour check (§6) limits the cost |
 
-**Design v3 (PROPOSED):** [`21_OWN_MODEL_DESIGN.md`](21_OWN_MODEL_DESIGN.md). It adds a fourth part to the list below: the **split S**, a two-step prediction in which the history part learns only what a history-free first guess got wrong.
+**Design v3 (DECIDED 2026-12-31, D-171):** [`21_OWN_MODEL_DESIGN.md`](21_OWN_MODEL_DESIGN.md). It adds a fourth part to the list below: the **split S**, a two-step prediction in which the history part learns only what a history-free first guess got wrong.
 
 ## 4. Our candidate parts (hypotheses, nothing tested)
 
@@ -84,8 +84,8 @@ It is an extra test. It never replaces the official score. **Built in CW0:** six
 | Stage | Where | Work | Pass before moving on |
 |---|---|---|---|
 | **CW0 Prepare** (part of Phase 0) | Laptop | Check all nine tasks for shortcuts; run the official scorer; build the harder friction test; **design our own model**; novelty check; write the pre-registration | Independent review done; scorer reproduces the copy-trick result |
-| **CW1 First build** | GPU | Time one short run; train our plain model, small, on friction only | It trains stably and clearly beats guessing on Development. If not, fix this first |
-| **CW2 Improve** | GPU | Damping and friction, short runs: plain model, then O1, O2, O1+O2, O3 | **Stop-or-continue check at about 125 hours:** on track to beat the best known scores, on Development. The owner decides |
+| **CW1 First build** | GPU | Time one short run; train our plain model **and** version B, small, on friction only | Both train stably, and **at least one** clearly beats guessing on Development (D-172). If not, fix this first |
+| **CW2 Improve** | GPU | Damping and friction, short runs: plain model, then the split S, then O1, then O2. O3 has its own later test (D-171) | **Stop-or-continue check at about 125 hours:** on track to beat the best known scores, on Development. The owner decides |
 | **CW3 All nine tasks** | GPU | Best version, 3 runs per task, plus our plain model where needed | Recipe frozen on Development |
 | **CW4 Final exam** | GPU | Open Test once; harder friction test; independent review of the claims | Numbers support each claim |
 | **CW5 Finish** | Laptop | Demo, model release, paper | Owner approves publishing |
@@ -94,7 +94,7 @@ It is an extra test. It never replaces the official score. **Built in CW0:** six
 
 **If it goes wrong:**
 - CW1 fails twice: stop and report why.
-- **Open proposals that would change the table above (not approved):** CW1 passes if the plain model **or** version B beats guessing (D-172); O3 moves out of CW2 into its own later test (part of D-171). The full rules are in `reports/cw/prereg_cw1_cw2.md`.
+- The full rules for CW1 and CW2 are in `reports/cw/prereg_cw1_cw2.md`.
 - CW2: two honest redesigns at most. At the 125-hour check, report plainly how far we are from the best scores; the owner chooses to continue, change or stop.
 - Someone publishes a better score: update the targets table; keep the harder test and the confidence results.
 - All nine cannot be won: report every task anyway. No task is dropped quietly.

@@ -1,0 +1,19 @@
+# The ContextWorld environment (Python 3.12): our model, the official scorer and the friction clips.
+# numpy stays at 2.2.6: the official speed scorer crashes with 2.6.
+gymnasium==1.4.0
+h5py==3.16.0
+hdf5plugin==7.1.0
+huggingface_hub
+jsonschema
+numpy==2.2.6
+pillow==13.0.0
+pyarrow==27.0.0
+pygame-ce==2.5.9
+pylance==15.0.0
+pymunk==7.4.0
+pytest==9.2.0
+pyyaml
+scikit-learn==1.10.0
+scipy==1.18.1
+shapely==2.2.0
+torch==2.16.0

@@ -2,9 +2,9 @@
 
 > **Scope (S4).** These checks describe the exam and what can be learned from it **in principle**, in the simulator. They are not evidence that a model can learn it. **No model was trained.**
 
-**Status:** Final, 2026-12-30, after an independent review (§9).
+**Status:** Final, 2026-12-30, after an independent review (§9). **Corrected 2026-12-31:** the damping half of §6 (§10, last points).
 **Data:** Development split only, pinned revision `7333a70`, official code `7eb8481`. No Test file was downloaded or opened.
-**Numbers:** the tables come from `cw0_results.json` beside this file. **Scripts:** `scripts/cw0_*.py`; the small measuring scripts for §3, §6 and §7 are still local (`runs/contextworld/cw0/`).
+**Numbers:** the tables come from `cw0_results.json` beside this file. **Scripts:** `scripts/cw0_*.py`; the small measuring scripts for §3 and §7 are still local (`runs/contextworld/cw0/`).
 **Labels:** everything in the tables is MEASURED by us unless marked otherwise.
 
 ## 1. Short answers
@@ -93,20 +93,20 @@ So the hint is weaker after selection but **not gone**. Our models never train o
 - Selected pairs are fairer, but less natural than random pushes.
 
 ## 6. How exact must a model be?
-We took the true answers, moved and turned the block by a random error, redrew the picture and used the official formula (all 256 pairs, average of 5 random draws; single draws differ from the average by up to about 5 points). The error is independent in the two worlds; errors shared by both worlds cost less. "Typical" is the median.
+We took the true answers, moved and turned the block by a random error, redrew the picture and used the official formula (all 256 pairs, average of 5 random draws; single draws differ from the average by up to about 5 points). Friction shows a T, damping a square of size 40. The error is independent in the two worlds; errors shared by both worlds cost less. "Typical" is the median.
 
 | Typical error: centre (px) / turn (degrees) | Friction: accuracy | history | NRE in three spaces | Damping: accuracy | history | NRE in three spaces |
 |---|---|---|---|---|---|---|
-| 0.12 / 0.13 | 100.0 | 100.0 | 0.14 / 0.10 / 0.02 | 100.0 | 100.0 | 0.16 / 0.10 / 0.04 |
-| 0.23 / 0.26 | 100.0 | 100.0 | 0.31 / 0.23 / 0.09 | 99.1 | 99.7 | 0.34 / 0.24 / 0.17 |
-| 0.36 / 0.37 | 99.9 | 99.1 | 0.54 / 0.43 / 0.21 | 95.2 | 96.4 | 0.55 / 0.43 / 0.36 |
-| 0.47 / 0.51 | 99.5 | 95.0 | 0.81 / 0.73 / 0.38 | 90.0 | 89.1 | 0.83 / 0.74 / 0.67 |
-| 0.60 / 0.62 | 97.5 | 88.5 | 1.15 / 1.12 / 0.62 | 85.4 | 81.9 | 1.12 / 1.09 / 1.08 |
-| 0.70 / 0.77 | 94.3 | 82.4 | 1.44 / 1.53 / 0.87 | 79.8 | 76.5 | 1.45 / 1.53 / 1.52 |
-| 0.83 / 0.88 | 91.5 | 77.2 | 1.75 / 1.98 / 1.14 | 76.7 | 71.8 | 1.72 / 1.94 / 2.02 |
-| 0.93 / 1.01 | 89.2 | 73.5 | 2.10 / 2.55 / 1.51 | 74.2 | 68.1 | 2.06 / 2.54 / 2.66 |
-| 1.16 / 1.31 | 82.9 | 66.1 | 2.78 / 3.95 / 2.35 | 70.0 | 63.0 | 2.73 / 3.75 / 4.11 |
-| 2.33 / 2.55 | 67.1 | 54.8 | 5.89 / 14.05 / 9.62 | 59.6 | 53.3 | 5.63 / 13.26 / 16.80 |
+| 0.12 / 0.13 | 100.0 | 100.0 | 0.14 / 0.10 / 0.02 | 100.0 | 100.0 | 0.13 / 0.08 / 0.04 |
+| 0.23 / 0.26 | 100.0 | 100.0 | 0.31 / 0.23 / 0.09 | 99.6 | 99.9 | 0.27 / 0.18 / 0.14 |
+| 0.36 / 0.37 | 99.9 | 99.1 | 0.54 / 0.43 / 0.21 | 96.6 | 97.8 | 0.44 / 0.32 / 0.30 |
+| 0.47 / 0.51 | 99.5 | 95.0 | 0.81 / 0.73 / 0.38 | 92.9 | 93.8 | 0.62 / 0.49 / 0.54 |
+| 0.60 / 0.62 | 97.5 | 88.5 | 1.15 / 1.12 / 0.62 | 88.4 | 87.3 | 0.85 / 0.73 / 0.86 |
+| 0.70 / 0.77 | 94.3 | 82.4 | 1.44 / 1.53 / 0.87 | 83.8 | 81.2 | 1.13 / 1.04 / 1.26 |
+| 0.83 / 0.88 | 91.5 | 77.2 | 1.75 / 1.98 / 1.14 | 81.0 | 76.3 | 1.36 / 1.31 / 1.64 |
+| 0.93 / 1.01 | 89.2 | 73.5 | 2.10 / 2.55 / 1.51 | 78.4 | 72.1 | 1.65 / 1.70 / 2.18 |
+| 1.16 / 1.31 | 82.9 | 66.1 | 2.78 / 3.95 / 2.35 | 75.0 | 65.5 | 2.23 / 2.69 / 3.48 |
+| 2.33 / 2.55 | 67.1 | 54.8 | 5.89 / 14.05 / 9.62 | 60.2 | 54.4 | 4.75 / 9.54 / 13.35 |
 | *Best published, per measure (REPORTED)* | *91.0* | *92.8* | *0.297* | *79.9* | *81.8* | *0.237* |
 
 The three spaces are: pictures averaged over 2 x 2 px, pictures averaged over 16 x 16 px, and the positions of the block's corners. Accuracy and history are given for the first.
@@ -115,10 +115,12 @@ The last row takes the best Test score for each measure, so it can mix models: o
 
 **What a model needs** (typical centre error in px of 224; turn error in degrees is about 1.1 times that):
 
-| | To equal the best accuracy | To equal the best history | To clearly beat both (exact test, 256 pairs) | To equal the best NRE |
+| | To equal the best accuracy | To equal the best history | To clearly beat both (exact test) | To equal the best NRE |
 |---|---|---|---|---|
 | Friction | 0.85 | 0.51 | 0.45 | 0.22 |
-| Damping | 0.70 | 0.59 | 0.52 | 0.17 |
+| Damping | 0.87 | 0.69 | 0.57 | 0.21 |
+
+"Clearly beat" means 94.1 / 95.7 on friction (256 independent pairs) and 86.7 / 88.3 on damping. The 256 damping pairs are only 128 separate scenes: pairs 2k and 2k + 1 show the same scene with the block sliding opposite ways. So damping needs a larger lead to be sure.
 
 - **NRE depends on the space it is measured in.** The same friction predictions (smallest error) score 0.14, 0.10 or 0.02, depending only on how a picture is turned into numbers. Each model uses its own internal space, so **NRE values of different models are not directly comparable.** We tested three simple spaces, not a trained one.
 - **The other two scores depend on it too, but less:** accuracy by up to 6 points and history by up to 11 between pictures and corner positions. Between the two picture spaces both differ by about 2 points at most.
@@ -167,5 +169,7 @@ The pre-registration had its own two reviews (`prereg_cw1_cw2.md` §9). The scri
   - After the reviews: every exam clip is used once (before, about 165 different clips in 256 pairs), and the goal marker sits where the released clips have it.
 - **The checks changed too, not only the generator:** the solver now compares both history pictures (before, only the second, so it failed on the `exam_` sets); its noise also covers the pusher; a flag shows whether the first pictures are identical; the hint is measured on the pool before selection and with two methods the selection never used. Without the first change the `exam_` sets could not be judged at all; the others make the checks stricter or clearer.
 - **Drawing bug, ours, found and fixed.** Our pictures of a stored state set the block's position before its angle. In this physics library that moves the block, so blocks were drawn about 3 px off after a 10 degree turn, and up to 39 px off at worst. It affected every harder-friction picture before the final build and an early version of the §6 table; both were redone. While searching for it we first blamed rounding and tried a wrong fix, which we removed. Simulated positions, the official scores (§2), the clue checks (§3) and the replay (§4) never used that code. The replay check now also tests that a picture depends only on the state (400 of 400 pass).
+- **Wrong block in the damping half of §6 (found 2026-12-31, after this report was final).** We had redrawn the damping answers with a T. The block there is a square. An independent reviewer noticed the square while checking the CW1 rules; we then found our own mistake. Redone with `scripts/cw0_precision.py`: damping is more forgiving than we said (0.87 px instead of 0.70 to equal the best accuracy). Two friction rows were repeated as a control and agree with the old ones. Nothing else used that drawing.
+- **New facts about damping (2026-12-31):** the block has two sizes. In a sample, 121 of 150 Training clips show size 30 and 29 show size 40, but all 60 Development clips show size 40. So most of the Training clips look different from the exam.
 - Raw-pixel numbers in the older notes (for example friction copy NRE 2.89) differ slightly because pictures are now averaged over 2 x 2 px.
 - The official speed scorer crashes with numpy 2.6. We pin numpy 2.2.6; the GPU machine needs the same.

@@ -1,6 +1,6 @@
-# 21 — Our Own Model: Design v3 (PROPOSED)
+# 21 — Our Own Model: Design v3
 
-**Status:** PROPOSED (2026-12-30, CW0; D-171). Version 3, after two independent reviews (`reports/cw/prereg_cw1_cw2.md` §9). Nothing here is built or trained. It follows D-169: designed by us, trained from zero, no LeWM or COJA inside, no released weights, no twin-world loss.
+**Status:** DECIDED by the owner (2026-12-31, D-171). Version 3, after two independent reviews (`reports/cw/prereg_cw1_cw2.md` §9). Nothing here has been trained. It follows D-169: designed by us, trained from zero, no LeWM or COJA inside, no released weights, no twin-world loss.
 **Evidence:** `reports/cw/cw0_report.md`. Labels: MEASURED (by us), REPORTED (by others), ESTIMATE, PROPOSED.
 
 ---
@@ -13,7 +13,7 @@ The model looks at the current picture, the earlier pictures and the pushes betw
 | We measured (Development) | So the model needs |
 |---|---|
 | Only 5.0 % of the pixel change in friction depends on the history, 9.0 % in damping, 3.2 % in arm mass and 1.7 % in gripper carry (report §7; that this is *why* models ignore it is our hypothesis) | A training rule where the history part is not drowned by the easy part (**S**) |
-| Equalling the best accuracy needs a typical block error of about 0.85 px on friction and 0.70 px on damping. Clearly beating accuracy and history needs about 0.45 and 0.52 px (report §6) | A fine encoder, and a motion part that sees small shifts (**O1**) |
+| Equalling the best accuracy needs a typical block error of about 0.85 px on friction and 0.87 px on damping. Clearly beating accuracy and history needs about 0.45 and 0.57 px (report §6, corrected 2026-12-31) | A fine encoder, and a motion part that sees small shifts (**O1**) |
 | Simple methods read the property from the history in 90 to 100 % of cases (report §3) | The clue is there. No bigger input or extra sensor is needed |
 | Copying a history picture wins or nearly wins delay, portal exit and gripper carry (report §2) | Scores there say little about understanding. Always show the copy trick beside ours |
 
@@ -50,14 +50,14 @@ A transformer on the current grid (14 x 14 tokens) and the next push. Six layers
 ### 3.4 Correction (uses history) and the split rule, **S**
 - A transformer (four layers, width 256) on the current grid, the push and the code. Its output starts at zero.
 - **The rule S:** its target is **what the first guess got wrong**, with no learning signal flowing back into the first guess. The correction and the reader have their own parameters and their own loss, so the easy part cannot drown them. No extra weighting is needed: the optimiser (AdamW) already evens out the overall size of a loss.
-- **Head start:** the first guess trains alone for the first 25 % of the steps, then both train together. This is part of S.
+- **Head start:** the first guess trains alone for the first 25 % of the steps, then both train together. This is part of S, and so is a separate gradient limit for each of the two losses.
 - **Same for every version:** ContextWorld clips and original clips are weighted by the typical size of the change they show, so that neither drowns the other.
 - Final prediction = current + first guess + correction.
 
 ### 3.5 Several steps ahead
 Feed the prediction back in and keep the code. Trained with one step first. More steps are an option for CW3.
 
-**Size (ESTIMATE):** first guess 4.7M, correction 3.2M, history reader about 1M, eye about 4M with decoder. About 13M in total. Hours are not estimated here; CW1 measures them.
+**Size (MEASURED in the code, `src/gt/cw/`):** first guess 4.82M, correction 3.39M, history reader 1.15M, eye 3.62M with decoder. About 13M in total. Version A has 12 layers and 9.60M. Hours are not estimated here; CW1 measures them.
 
 ## 4. The versions
 
@@ -65,7 +65,7 @@ Feed the prediction back in and keep the code. Trained with one step first. More
 |---|---|---|
 | **A** Plain | One transformer that sees the current grid, the earlier grids and all pushes. One ordinary loss. Size within 5 % of B | |
 | **B0** Two parts, ordinary training | First guess + reader + correction, trained together with one ordinary loss on the sum | The **structure** only |
-| **B** Two parts, split rule | The same modules as B0 | The **training rule S** only (separate target, head start) |
+| **B** Two parts, split rule | The same modules as B0 | The **training rule S** only (separate target, head start, a gradient limit per loss) |
 | **C** | B (or B0) + match table | **O1** only |
 | **D** | The best so far, with the belief instead of the plain code | **O2** only |
 
